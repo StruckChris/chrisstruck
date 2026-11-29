@@ -14,6 +14,12 @@ The research develops through nine connected papers. The earlier studies establi
 
 This repository provides an overview of the connections and direct links to the Zenodo preprints. The papers folder and index provides the same detail that can be found on Zenodo. [Read all nine papers on the local GitHub website](https://struckchris.github.io/chrisstruck/)
 
+## Modern Mathematics
+
+This free textbook draws on published mathematics and physics from many authors and applies the nonlinear calculus method in worked examples across physics. The text credits its sources and identifies material developed for the textbook.
+
+[Read Modern Mathematics v5 (PDF)](https://struckchris.github.io/chrisstruck/Modern_Mathematics_v5.pdf)
+
 ## Paper Index
 
 | Paper | Research focus | Zenodo DOI |
@@ -137,6 +143,13 @@ Solid deformation supplies a separate geometric application. Integrated departur
 The applications include an analytically integrated, volume-preserving warping map and a separate seven-block stress formulation coupling solid motion, internal strain, and heat. Worked gravitational and articulated five-body examples show how omitted physical structure can alter inferred parameters. In a controlled, noise-free gravity comparison, replacing resolved body volumes with point centers shifts fitted masses by up to 3.205%, without improving predictions over the wider held-out configuration range. A second-moment correction reduces the maximum mass bias to 0.236%, while the full resolved-volume model recovers the known masses near the observed numerical resolution. These examples extend the shared integration methodology while making the consequences of omitted contributions measurable. The central result is the fully resolved matrix, which closes the complete physical balance and recovers the known parameters with no error beyond the observed numerical resolution.
 
 The progression is therefore concrete: a shared integration foundation, precise rigidity conditions, dynamical envelopes, and worked physical applications.
+
+## Futures Forecasting Dashboard
+
+This seven-stage study tests whether PCA, ARIMA, and weak-form integration can improve rolling forecasts for five futures markets. The dashboard compares forecasts with carrying the last settlement forward and shows where the methods helped and where they fell short.
+
+- [Open the Futures Forecasting Dashboard](https://struckchris.github.io/chrisstruck/futures-forecasting.html)
+- [View the companion Jupyter notebook](Futures_Results_Companion.ipynb)
 
 ## AI-Assisted Exploration and Mathematical Checking
 
