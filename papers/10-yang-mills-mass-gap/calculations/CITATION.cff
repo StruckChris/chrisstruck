@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the author and title when referring to this calculation package."
+title: "Nonlinear Calculus in Practice III: Estimating the Yang-Mills Mass Gap Using a Quantum Color Field - companion calculations"
+type: software
+authors:
+  - family-names: Struck
+    given-names: Christopher M.
+version: "0.1.0"

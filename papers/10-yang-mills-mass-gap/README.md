@@ -8,6 +8,7 @@
 - [Read original post on Zenodo](https://zenodo.org/records/24791558)
 - [Read Local PDF](Quantum_Mass_Gap_Estimate_CMS.pdf)
 - [Open the GitHub Pages paper page](https://struckchris.github.io/chrisstruck/papers/10-yang-mills-mass-gap/index.html)
+- [Companion calculations and run instructions](calculations/README.md)
 
 ## Overview
 
