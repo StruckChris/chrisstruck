@@ -151,7 +151,7 @@ The progression is therefore concrete: a shared integration foundation, precise 
 
 The paper bounds the first excitation of a continuous-time pure SU(2) color field above its interacting vacuum. At squared bare coupling 20 and full chromomagnetism, the interval is 29.123492–30.876508 lattice energy units on every periodic cube at least eight links wide. Assigning one femtometer per link converts the interval to 5.746–6.093 GeV/c². The paper also uses signed integration to recover excitation energies on open patches and separates changes in preparation and probe response from changes in energy levels.
 
-[Read original post on Zenodo](https://zenodo.org/records/24791558) · [Read Local PDF](papers/10-yang-mills-mass-gap/Quantum_Mass_Gap_Estimate_CMS.pdf) · [Paper 10 page](https://struckchris.github.io/chrisstruck/papers/10-yang-mills-mass-gap/index.html)
+[Read original post on Zenodo](https://zenodo.org/records/24791558) · [Read Local PDF](papers/10-yang-mills-mass-gap/Quantum_Mass_Gap_Estimate_CMS.pdf) · [Paper 10 page](https://struckchris.github.io/chrisstruck/papers/10-yang-mills-mass-gap/index.html) · [Companion calculations and run instructions](papers/10-yang-mills-mass-gap/calculations/README.md)
 
 ## Futures Forecasting Dashboard
 
