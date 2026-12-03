@@ -1,7 +1,7 @@
 # Binary Measure, Arithmetic Half-Frequency, and Spectral Statistics: Finite Dyadic Pushforwards, Deterministic Sign Records, and Zeta-Zero Comparisons
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 2 of 9  
+**Paper:** 2 of 10  
 **Document date:** 2026-08-28  
 **Pages:** 13  
 **Zenodo DOI:** [10.5281/zenodo.22165136](https://doi.org/10.5281/zenodo.22165136)

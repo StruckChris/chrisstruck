@@ -1,7 +1,7 @@
 # Nonlinear Calculus in Practice 2: Rigidity, Lebesgue, Solid Deformation, and Multibody Dynamics
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 9 of 9  
+**Paper:** 9 of 10  
 **Document date:** 2026-10-26  
 **Pages:** 36  
 **Zenodo DOI:** [10.5281/zenodo.23671648](https://doi.org/10.5281/zenodo.23671648)
@@ -37,6 +37,7 @@ The central result of the resolved-volume comparison is the fully resolved matri
 - [Paper 4: Nonlinear Calculus and Solving Three-Dimensional Navier-Stokes: Cross-System Derivation, Universal Matrix of Error, and Coordinate-Robust Validation](../04-nonlinear-calculus-and-navier-stokes/README.md)
 - [Paper 5: Two-Component Continuation Control in Navier-Stokes: The Matrix-of-Error Framework and Smoothly Forced Breakdown](../05-navier-stokes-continuation/README.md)
 - [Paper 8: Nonlinear Calculus in Practice: The Matrix of Error and Cross-System Integration](../08-nonlinear-calculus-in-practice/README.md)
+- [Paper 10: Nonlinear Calculus in Practice III: Estimating the Yang–Mills Mass Gap Using a Quantum Color Field](../10-yang-mills-mass-gap/README.md)
 
 ## Cite this preprint
 

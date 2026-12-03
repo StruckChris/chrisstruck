@@ -1,7 +1,7 @@
 # Two-Component Continuation Control in Navier-Stokes: The Matrix-of-Error Framework and Smoothly Forced Breakdown
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 5 of 9  
+**Paper:** 5 of 10  
 **Document date:** 2026-09-09  
 **Pages:** 9  
 **Zenodo DOI:** [10.5281/zenodo.22680119](https://doi.org/10.5281/zenodo.22680119)

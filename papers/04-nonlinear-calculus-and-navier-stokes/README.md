@@ -1,7 +1,7 @@
 # Nonlinear Calculus and Solving Three-Dimensional Navier-Stokes: Cross-System Derivation, Universal Matrix of Error, and Coordinate-Robust Validation
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 4 of 9  
+**Paper:** 4 of 10  
 **Document date:** 2026-09-05  
 **Pages:** 55  
 **Zenodo DOI:** [10.5281/zenodo.22432312](https://doi.org/10.5281/zenodo.22432312)

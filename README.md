@@ -10,9 +10,9 @@ How can an integration method connect binary probability, nonlinear fluid dynami
 
 My research examines these connections through nonlinear calculus and the Matrix of Error: a framework for identifying, retaining, and calculating physical contributions that a simpler description may omit. The methodology develops exact integral identities, closed-form results for specified systems, and explicit dynamical envelopes. Navier–Stokes provides a demanding stepping stone: the rigidity analysis develops its integrated balance into equality, stability, and threshold results. Richer physical models can become more tractable when their specified time dependence and constraints supply the structure needed to close and evaluate those calculations.
 
-The research develops through nine connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics.
+The research develops through ten connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field.
 
-This repository provides an overview of the connections and direct links to the Zenodo preprints. The papers folder and index provides the same detail that can be found on Zenodo. [Read all nine papers on the local GitHub website](https://struckchris.github.io/chrisstruck/)
+This repository provides an overview of the connections and direct links to the Zenodo preprints. The papers folder and index provides the same detail that can be found on Zenodo. [Read all ten papers on the local GitHub website](https://struckchris.github.io/chrisstruck/)
 
 ## Modern Mathematics
 
@@ -22,7 +22,7 @@ This free textbook draws on published mathematics and physics from many authors 
 
 ## Paper Index
 
-| Paper | Research focus | Zenodo DOI |
+| Paper | Research focus | Zenodo |
 | --- | --- | --- |
 | 1 | Binary symmetry and Lebesgue measure | [10.5281/zenodo.21705119](https://doi.org/10.5281/zenodo.21705119) |
 | 2 | Binary measure, half-frequency, and spectral statistics | [10.5281/zenodo.22165136](https://doi.org/10.5281/zenodo.22165136) |
@@ -33,6 +33,7 @@ This free textbook draws on published mathematics and physics from many authors 
 | 7 | Relativity and the interpretation behind the methods | [10.5281/zenodo.22682490](https://doi.org/10.5281/zenodo.22682490) |
 | 8 | Methods bridge across Papers 1–7 | [10.5281/zenodo.23343429](https://doi.org/10.5281/zenodo.23343429) |
 | 9 | Rigidity, Lebesgue integration, and worked applications | [10.5281/zenodo.23671648](https://doi.org/10.5281/zenodo.23671648) |
+| 10 | [Yang–Mills mass gap and quantum color-field energy](papers/10-yang-mills-mass-gap/index.html) | [Zenodo record 24791558](https://zenodo.org/records/24791558) |
 
 ## The Matrix of Error and Nonlinear Integration
 
@@ -144,6 +145,14 @@ The applications include an analytically integrated, volume-preserving warping m
 
 The progression is therefore concrete: a shared integration foundation, precise rigidity conditions, dynamical envelopes, and worked physical applications.
 
+### Paper 10: The Yang–Mills Mass Gap on a Spatial Lattice
+
+**[Nonlinear Calculus in Practice III: Estimating the Yang–Mills Mass Gap Using a Quantum Color Field](https://zenodo.org/records/24791558)**
+
+The paper bounds the first excitation of a continuous-time pure SU(2) color field above its interacting vacuum. At squared bare coupling 20 and full chromomagnetism, the interval is 29.123492–30.876508 lattice energy units on every periodic cube at least eight links wide. Assigning one femtometer per link converts the interval to 5.746–6.093 GeV/c². The paper also uses signed integration to recover excitation energies on open patches and separates changes in preparation and probe response from changes in energy levels.
+
+[Read original post on Zenodo](https://zenodo.org/records/24791558) · [Read Local PDF](papers/10-yang-mills-mass-gap/Quantum_Mass_Gap_Estimate_CMS.pdf) · [Paper 10 page](https://struckchris.github.io/chrisstruck/papers/10-yang-mills-mass-gap/index.html)
+
 ## Futures Forecasting Dashboard
 
 This seven-stage study tests whether PCA, ARIMA, and weak-form integration can improve rolling forecasts for five futures markets. The dashboard compares forecasts with carrying the last settlement forward and shows where the methods helped and where they fell short.
@@ -161,7 +170,7 @@ Throughout the series, analytical identities, numerical examples, conditional re
 
 ## Where to Begin
 
-Start with Paper 8 for the practical method and its connections across the earlier research. Continue to Paper 9 for the mathematical developments and worked applications.
+Start with Paper 8 for the practical method and its connections across the earlier research. Continue to Paper 9 for the mathematical developments and worked applications. Read Paper 10 for the quantum color-field calculation and its fixed-spacing mass-gap estimate.
 
 For the original three-dimensional fluid treatment, read Paper 4, followed by Paper 5 on continuation control.
 

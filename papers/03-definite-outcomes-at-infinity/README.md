@@ -1,7 +1,7 @@
 # Definite Outcomes at Infinity: The Bare Binary Biconditional, Repeated QND Measurement, and the Quantum Convergence Conjecture
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 3 of 9  
+**Paper:** 3 of 10  
 **Document date:** 2026-08-28  
 **Pages:** 14  
 **Zenodo DOI:** [10.5281/zenodo.22165280](https://doi.org/10.5281/zenodo.22165280)

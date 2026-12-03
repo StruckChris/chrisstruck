@@ -1,7 +1,7 @@
 # Gravitational Density: Massive States, Mimetic Matter, and Vacuum Stress
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 6 of 9  
+**Paper:** 6 of 10  
 **Document date:** 2026-09-09  
 **Pages:** 22  
 **Zenodo DOI:** [10.5281/zenodo.22682488](https://doi.org/10.5281/zenodo.22682488)

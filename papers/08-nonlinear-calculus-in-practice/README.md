@@ -1,7 +1,7 @@
 # Nonlinear Calculus in Practice: The Matrix of Error and Cross-System Integration
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 8 of 9  
+**Paper:** 8 of 10  
 **Document date:** 2026-10-09  
 **Pages:** 17  
 **Zenodo DOI:** [10.5281/zenodo.23343429](https://doi.org/10.5281/zenodo.23343429)
@@ -34,6 +34,7 @@ Main methods bridge: explains the execution, interpretation, and connections of 
 - [Paper 6: Gravitational Density: Massive States, Mimetic Matter, and Vacuum Stress](../06-gravitational-density/README.md)
 - [Paper 7: Extended Relativity: Space, Time, and the Interpretation Behind Nonlinear Calculus](../07-extended-relativity/README.md)
 - [Paper 9: Nonlinear Calculus in Practice 2: Rigidity, Lebesgue, Solid Deformation, and Multibody Dynamics](../09-rigidity-and-multibody-dynamics/README.md)
+- [Paper 10: Nonlinear Calculus in Practice III: Estimating the Yang–Mills Mass Gap Using a Quantum Color Field](../10-yang-mills-mass-gap/README.md)
 
 ## Cite this preprint
 

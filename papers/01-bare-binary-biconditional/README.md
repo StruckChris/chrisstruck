@@ -1,7 +1,7 @@
 # The Bare Binary Biconditional: Its Quantum-Calculus Correspondence and Implications for the Equal-Weight Envariance Gap
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 1 of 9  
+**Paper:** 1 of 10  
 **Document date:** 2026-07-29  
 **Pages:** 15  
 **Zenodo DOI:** [10.5281/zenodo.21705119](https://doi.org/10.5281/zenodo.21705119)
