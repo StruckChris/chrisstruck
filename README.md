@@ -22,7 +22,7 @@ This free textbook draws on published mathematics and physics from many authors 
 
 ## Paper Index
 
-| Paper | Research focus | Zenodo |
+| Paper | Research focus | Zenodo DOI |
 | --- | --- | --- |
 | 1 | Binary symmetry and Lebesgue measure | [10.5281/zenodo.21705119](https://doi.org/10.5281/zenodo.21705119) |
 | 2 | Binary measure, half-frequency, and spectral statistics | [10.5281/zenodo.22165136](https://doi.org/10.5281/zenodo.22165136) |
@@ -33,7 +33,7 @@ This free textbook draws on published mathematics and physics from many authors 
 | 7 | Relativity and the interpretation behind the methods | [10.5281/zenodo.22682490](https://doi.org/10.5281/zenodo.22682490) |
 | 8 | Methods bridge across Papers 1–7 | [10.5281/zenodo.23343429](https://doi.org/10.5281/zenodo.23343429) |
 | 9 | Rigidity, Lebesgue integration, and worked applications | [10.5281/zenodo.23671648](https://doi.org/10.5281/zenodo.23671648) |
-| 10 | [Yang–Mills mass gap and quantum color-field energy](papers/10-yang-mills-mass-gap/index.html) | [Zenodo record 24791558](https://zenodo.org/records/24791558) |
+| 10 | Yang–Mills mass gap and quantum color-field energy | [10.5281/zenodo.24791558](https://doi.org/10.5281/zenodo.24791558) |
 
 ## The Matrix of Error and Nonlinear Integration
 
@@ -147,11 +147,11 @@ The progression is therefore concrete: a shared integration foundation, precise 
 
 ### Paper 10: The Yang–Mills Mass Gap on a Spatial Lattice
 
-**[Nonlinear Calculus in Practice III: Estimating the Yang–Mills Mass Gap Using a Quantum Color Field](https://zenodo.org/records/24791558)**
+**[Nonlinear Calculus in Practice III: Estimating the Yang–Mills Mass Gap Using a Quantum Color Field](https://doi.org/10.5281/zenodo.24791558)**
 
 The paper bounds the first excitation of a continuous-time pure SU(2) color field above its interacting vacuum. At squared bare coupling 20 and full chromomagnetism, the interval is 29.123492–30.876508 lattice energy units on every periodic cube at least eight links wide. Assigning one femtometer per link converts the interval to 5.746–6.093 GeV/c². The paper also uses signed integration to recover excitation energies on open patches and separates changes in preparation and probe response from changes in energy levels.
 
-[Read original post on Zenodo](https://zenodo.org/records/24791558) · [Read Local PDF](papers/10-yang-mills-mass-gap/Quantum_Mass_Gap_Estimate_CMS.pdf) · [Paper 10 page](https://struckchris.github.io/chrisstruck/papers/10-yang-mills-mass-gap/index.html) · [Companion calculations and run instructions](papers/10-yang-mills-mass-gap/calculations/README.md)
+[Read original post on Zenodo](https://doi.org/10.5281/zenodo.24791558) · [Read Local PDF](papers/10-yang-mills-mass-gap/Quantum_Mass_Gap_Estimate_CMS.pdf) · [Paper 10 page](https://struckchris.github.io/chrisstruck/papers/10-yang-mills-mass-gap/index.html) · [Companion calculations and run instructions](papers/10-yang-mills-mass-gap/calculations/README.md)
 
 ## Futures Forecasting Dashboard
 
