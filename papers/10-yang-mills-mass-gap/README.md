@@ -3,9 +3,10 @@
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
 **Paper:** 10 of 10  
 **Document date:** 3 December 2026  
-**PDF length:** 40 pages
+**PDF length:** 40 pages  
+**Zenodo DOI:** [10.5281/zenodo.24791558](https://doi.org/10.5281/zenodo.24791558)
 
-- [Read original post on Zenodo](https://zenodo.org/records/24791558)
+- [Read original post on Zenodo](https://doi.org/10.5281/zenodo.24791558)
 - [Read Local PDF](Quantum_Mass_Gap_Estimate_CMS.pdf)
 - [Open the GitHub Pages paper page](https://struckchris.github.io/chrisstruck/papers/10-yang-mills-mass-gap/index.html)
 - [Companion calculations and run instructions](calculations/README.md)
@@ -33,4 +34,4 @@ The GeV/c² conversion assumes a lattice spacing. The paper gives a separate phy
 
 ## Cite this preprint
 
-Struck, C. M. (2026). *Nonlinear Calculus in Practice III: Estimating the Yang–Mills Mass Gap Using a Quantum Color Field*. Zenodo. [Record 24791558](https://zenodo.org/records/24791558).
+Struck, C. M. (2026). *Nonlinear Calculus in Practice III: Estimating the Yang–Mills Mass Gap Using a Quantum Color Field*. Zenodo. [10.5281/zenodo.24791558](https://doi.org/10.5281/zenodo.24791558).
