@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Millennium Problems Across the Research Program | Christopher M. Struck</title>
+  <meta name="description" content="How Christopher M. Struck’s research connects Navier–Stokes continuation, computational certification, a Yang–Mills mass-gap estimate, and Riemann symmetry.">
+  <meta name="author" content="Christopher M. Struck">
+  <link rel="canonical" href="https://struckchris.github.io/chrisstruck/millennium-problems.html">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .progression {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    .progression th,
+    .progression td {
+      padding: 0.65rem 0.9rem;
+      border: 1px solid #d6dee5;
+      text-align: left;
+      vertical-align: top;
+    }
+    .progression thead th {
+      background: #edf2f6;
+    }
+    .progression tbody th {
+      font-weight: 650;
+    }
+    .paper-status {
+      display: block;
+      color: #536879;
+      font-size: 0.88rem;
+    }
+    .program-topics dt {
+      margin-top: 1.1rem;
+      font-weight: 750;
+    }
+    .program-topics dd {
+      max-width: 80ch;
+      margin: 0.25rem 0 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <p><a class="brand" href="index.html">Christopher M. Struck / Mathematics Preprints</a> · <span aria-current="page">Millennium Problems</span></p>
+  </header>
+  <main id="content">
+    <article class="paper-body">
+      <h1>Millennium Problems Across the Research Program</h1>
+      <p>I originally proposed nonlinear calculus as a way to study nonlinear dynamical systems through linear algebra and recover the signed contributions to their behavior. Navier&ndash;Stokes and Yang&ndash;Mills became direct applications of the method. The broader work also led to a certification question related to P versus NP and connected binary symmetry to the role of &frac12; in the Riemann hypothesis.</p>
+
+      <p>The research program starts with quantum binary measure and uses Lebesgue measure to explain how quantum measurement connects to calculus. Lebesgue integration also provides the basis for recovering signed contributions to nonlinear dynamics. The resulting nonlinear calculus method is applied to Navier&ndash;Stokes flows, quantum dynamics in Yang&ndash;Mills, and multibody systems in gravity and robotics. The full relativistic treatment of space and time guides the physical interpretation.</p>
+      <p><a href="papers/08-nonlinear-calculus-in-practice/index.html">Paper 8</a> connects the earlier work and explains the nonlinear calculus method used across these applications. <a href="papers/09-rigidity-and-multibody-dynamics/index.html">Paper 9</a> carries the method into solid deformation and multibody dynamics, and <a href="papers/10-yang-mills-mass-gap/index.html">Paper 10</a> applies it to quantum color-field dynamics and the Yang&ndash;Mills mass-gap estimate. Modeling the same function in systems of different dimensions brings different interactions into view.</p>
+
+      <section aria-labelledby="progression-heading">
+        <h2 id="progression-heading">The Navier–Stokes Progression</h2>
+        <p class="lead"><strong>What can mathematics establish about an entire class of behavior from calculations performed on individual systems?</strong></p>
+        <table class="progression" aria-labelledby="progression-heading">
+          <thead>
+            <tr><th scope="col">Paper</th><th scope="col">Contribution</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="papers/04-nonlinear-calculus-and-navier-stokes/index.html">Paper 4</a></th>
+              <td>Recovers the physical contributions governing nonlinear behavior.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="papers/05-navier-stokes-continuation/index.html">Paper 5</a></th>
+              <td>Establishes a mathematical criterion for smooth continuation.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="papers/09-rigidity-and-multibody-dynamics/index.html">Paper 9</a></th>
+              <td>Distinguishes exact rigidity from physically meaningful finite-time behavior.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="papers/11-navier-stokes-flow-families/index.html">Paper 11</a></th>
+              <td>Explains the limits of the continuation criterion and introduces the computational certification question.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="program-heading">
+        <h2 id="program-heading">The Broader Program</h2>
+        <dl class="program-topics">
+          <dt>Navier–Stokes</dt>
+          <dd>Understand how flows behave over finite intervals and determine which conclusions about individual solutions extend to a family of flows or to all admissible flows.</dd>
+
+          <dt>P versus NP</dt>
+          <dd>Use families of Navier–Stokes flows to investigate the relationship between computing a result and efficiently checking a certificate for it. <a href="papers/11-navier-stokes-flow-families/index.html">Paper 11</a> asks what such a certificate would have to establish across a family of flows.</dd>
+
+          <dt id="yang-mills">Yang–Mills</dt>
+          <dd>Use signed integration to investigate how interacting fields carry and exchange energy, and use a Hamiltonian bound to estimate the mass gap.
+            <p>Start with <a href="Modern_Mathematics_v5.pdf">Modern Mathematics</a> (F9) for the spectral-gap question, then read <a href="papers/10-yang-mills-mass-gap/index.html">Paper 10</a> for the estimate and supporting calculations. <a href="papers/12-yang-mills-spatial-refinement/index.html">Paper 12</a> strengthens that lattice bound and compares finer grids on a common physical scale.</p>
+            <p><a href="papers/06-gravitational-density/index.html">Paper 6</a> on gravitational density and <a href="papers/07-extended-relativity/index.html">Paper 7</a> on extended relativity connect to the Yang&ndash;Mills work at a high level.</p>
+          </dd>
+
+          <dt>Riemann</dt>
+          <dd>
+            <p>My foundational work on binary probability and quantum behavior established that <strong>½ is the only probability unchanged by exchanging the two outcome labels</strong>. The reflection of the zeta zeros fixes the same real coordinate. Papers 1&ndash;3 explain why &frac12; matters in the Riemann hypothesis and where the same symmetry appears in related settings. A proof of the hypothesis lies outside the scope of these three papers. <a href="papers/01-bare-binary-biconditional/index.html">Paper 1</a> &middot; <a href="papers/02-binary-measure-and-spectral-statistics/index.html">Paper 2</a> &middot; <a href="papers/03-definite-outcomes-at-infinity/index.html">Paper 3</a></p>
+            <p>Alpöge’s later Lean-verified proof uses this reflection in its final step, after excluding zeros to the right of ½, to place every nontrivial zero on the critical line. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean verification</a> · <a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Proof explanation</a></p>
+          </dd>
+        </dl>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <p>Christopher M. Struck · <a href="index.html">Collection overview</a></p>
+  </footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Integrations in Nonlinear Calculus and 3D Navier–Stokes: Research and Applications
+# Integrations in Nonlinear Calculus: Using Approaches for 3D Navier–Stokes to Evaluate and Estimate the Yang–Mills Mass Gap
 
 *Christopher M. Struck's preprints on the Matrix of Error, Lebesgue measure, rigidity, fluid dynamics, relativity, and quantum foundations.*
 
@@ -10,9 +10,11 @@ How can an integration method connect binary probability, nonlinear fluid dynami
 
 My research examines these connections through nonlinear calculus and the Matrix of Error: a framework for identifying, retaining, and calculating physical contributions that a simpler description may omit. The methodology develops exact integral identities, closed-form results for specified systems, and explicit dynamical envelopes. Navier–Stokes provides a demanding stepping stone: the rigidity analysis develops its integrated balance into equality, stability, and threshold results. Richer physical models can become more tractable when their specified time dependence and constraints supply the structure needed to close and evaluate those calculations.
 
-The research develops through ten connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field.
+The research develops through twelve connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field. Paper 11 returns to Navier–Stokes to study finite-window guarantees for families of flows. Paper 12 strengthens the Yang–Mills lattice bound and compares grids under spatial refinement.
 
-This repository provides an overview of the connections and direct links to the Zenodo preprints. The papers folder and index provides the same detail that can be found on Zenodo. [Read all ten papers on the local GitHub website](https://struckchris.github.io/chrisstruck/)
+This repository provides an overview of the connections and direct links to the Zenodo preprints. The papers folder and index provides the same detail that can be found on Zenodo. [Read all twelve papers on the local GitHub website](https://struckchris.github.io/chrisstruck/)
+
+[Millennium Problems Across the Research Program](https://struckchris.github.io/chrisstruck/millennium-problems.html)
 
 ## Modern Mathematics
 
@@ -34,6 +36,8 @@ This free textbook draws on published mathematics and physics from many authors 
 | 8 | Methods bridge across Papers 1–7 | [10.5281/zenodo.23343429](https://doi.org/10.5281/zenodo.23343429) |
 | 9 | Rigidity, Lebesgue integration, and worked applications | [10.5281/zenodo.23671648](https://doi.org/10.5281/zenodo.23671648) |
 | 10 | Yang–Mills mass gap and quantum color-field energy | [10.5281/zenodo.24791558](https://doi.org/10.5281/zenodo.24791558) |
+| 11 | Navier–Stokes finite windows and certification of flow families | [10.5281/zenodo.25643356](https://doi.org/10.5281/zenodo.25643356) |
+| 12 | Yang–Mills lattice bounds and spatial refinement | [10.5281/zenodo.25643468](https://doi.org/10.5281/zenodo.25643468) |
 
 ## The Matrix of Error and Nonlinear Integration
 
@@ -153,6 +157,22 @@ The paper bounds the first excitation of a continuous-time pure SU(2) color fiel
 
 [Read original post on Zenodo](https://doi.org/10.5281/zenodo.24791558) · [Read Local PDF](papers/10-yang-mills-mass-gap/Quantum_Mass_Gap_Estimate_CMS.pdf) · [Paper 10 page](https://struckchris.github.io/chrisstruck/papers/10-yang-mills-mass-gap/index.html) · [Companion calculations and run instructions](papers/10-yang-mills-mass-gap/calculations/README.md)
 
+### Paper 11: Navier–Stokes Finite Windows and Flow Families
+
+**[Nonlinear Calculus and the Navier–Stokes Equations: From Solving Individual Flows to Certifying Entire Families](https://doi.org/10.5281/zenodo.25643356)**
+
+The paper studies what a calculation for one fluid flow can establish about a family of flows. Separating viscous loss from vortex stretching gives conditions on the initial data that guarantee smoothness over a finite observation window. A worked three-wave family meets that test even where the all-time energy–enstrophy test is inconclusive. The paper also asks what evidence would certify a guarantee for the whole family.
+
+[Read original post on Zenodo](https://doi.org/10.5281/zenodo.25643356) · [Read Local PDF](papers/11-navier-stokes-flow-families/Navier_Stokes_Finite_Windows_and_Flow_Families.pdf) · [Paper 11 page](https://struckchris.github.io/chrisstruck/papers/11-navier-stokes-flow-families/index.html)
+
+### Paper 12: The Yang–Mills Mass Gap under Spatial Refinement
+
+**[Nonlinear Calculus and the Yang–Mills Mass Gap: Relating the Lattice Mass Estimate to OpenAI’s Continuum Construction](https://doi.org/10.5281/zenodo.25643468)**
+
+The paper strengthens Paper 10's lower bound for the energy required to excite a pure SU(2) color field above its vacuum. At the same assumed 1 fm spacing, the mass equivalent of the lower endpoint rises from approximately 5.75 to 5.79 GeV/c². The paper uses string tension to compare grids on a common physical scale and identifies what must be controlled to carry the bound to the spatial continuum.
+
+[Read original post on Zenodo](https://doi.org/10.5281/zenodo.25643468) · [Read Local PDF](papers/12-yang-mills-spatial-refinement/Yang_Mills_Excitations_and_Spatial_Refinement.pdf) · [Paper 12 page](https://struckchris.github.io/chrisstruck/papers/12-yang-mills-spatial-refinement/index.html)
+
 ## Futures Forecasting Dashboard
 
 This seven-stage study tests whether PCA, ARIMA, and weak-form integration can improve rolling forecasts for five futures markets. The dashboard compares forecasts with carrying the last settlement forward and shows where the methods helped and where they fell short.
@@ -170,9 +190,9 @@ Throughout the series, analytical identities, numerical examples, conditional re
 
 ## Where to Begin
 
-Start with Paper 8 for the practical method and its connections across the earlier research. Continue to Paper 9 for the mathematical developments and worked applications. Read Paper 10 for the quantum color-field calculation and its fixed-spacing mass-gap estimate.
+Start with Paper 8 for the practical method and its connections across the earlier research. Continue to Paper 9 for the mathematical developments and worked applications. Read Paper 10 for the quantum color-field calculation and its fixed-spacing mass-gap estimate. Continue with Paper 12 for the stronger lattice bound and the comparison across spatial resolutions.
 
-For the original three-dimensional fluid treatment, read Paper 4, followed by Paper 5 on continuation control.
+For the original three-dimensional fluid treatment, read Paper 4, followed by Paper 5 on continuation control. Paper 11 develops the finite-window guarantees and the certification question for flow families.
 
 Papers 1–3 develop the probability-and-measure foundations. Papers 6–7 develop the gravitational-density comparison and its relativistic interpretation.
 
