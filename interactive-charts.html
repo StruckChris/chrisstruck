@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interactive Charts | Christopher M. Struck</title>
-  <meta name="description" content="Six interactive experiments connect Christopher M. Struck’s mathematics preprints with the Math Arcade, from Mercury’s orbit to the Matrix of Error.">
+  <meta name="description" content="Seven interactive experiments connect Christopher M. Struck’s mathematics preprints with the Math Arcade, from Mercury’s orbit to five-body gravity and robotics.">
   <link rel="canonical" href="https://struckchris.github.io/chrisstruck/interactive-charts.html">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/explorations.css">
@@ -24,6 +24,7 @@
       <a href="#flow">Fluid flow</a>
       <a href="#grid">Refinement</a>
       <a href="#matrix">Matrix of Error</a>
+      <a href="#five-body">Five bodies</a>
     </nav>
     <noscript>Enable JavaScript to change the experiments. The explanations, games and papers are available below.</noscript>
     <section id="mercury" class="experiment" aria-labelledby="mercury-question">
@@ -44,7 +45,7 @@
       <div class="research-links">Related research: <a href="papers/01-bare-binary-biconditional/index.html" title="The Bare Binary Biconditional: Its Quantum-Calculus Correspondence and Implications for the Equal-Weight Envariance Gap">Paper 1</a> · <a href="papers/02-binary-measure-and-spectral-statistics/index.html" title="Binary Measure, Arithmetic Half-Frequency, and Spectral Statistics: Finite Dyadic Pushforwards, Deterministic Sign Records, and Zeta-Zero Comparisons">Paper 2</a> · <a href="papers/03-definite-outcomes-at-infinity/index.html" title="Definite Outcomes at Infinity: The Bare Binary Biconditional, Repeated QND Measurement, and the Quantum Convergence Conjecture">Paper 3</a> · <a href="millennium-problems.html#paper-3">Research network</a></div>
       <aside class="game-bridge" aria-label="Related game">
         <img width="600" height="320" data-arcade data-preview="math-arcade/dead-reckoning/preview.png" alt="" hidden>
-        <p>In the Quantum Ghost encounter, can you predict where the ghost will appear before the detector settles it?</p>
+        <p>Here, all four sites are equally likely. In Quantum Ghost, the locations can have different probabilities. Which location is most likely, and where will the ghost actually appear?</p>
         <a class="button" data-arcade href="math-arcade/dead-reckoning/index.html">Play Dead Reckoning</a>
       </aside>
     </section>
@@ -90,6 +91,26 @@
         <img width="600" height="320" data-arcade data-preview="math-arcade/star-drift/preview.png" alt="" hidden>
         <p>You have one more scan. Where will it tell you which force pushed the ship off course?</p>
         <a class="button" data-arcade href="math-arcade/star-drift/index.html">Play Star Drift</a>
+      </aside>
+    </section>
+    <section id="five-body" class="experiment" aria-labelledby="five-question">
+      <h2 id="five-question">Can a model fit the data and still get the masses wrong?</h2>
+      <div class="lab" hidden></div>
+      <p class="meaning">Paper 9 tests five known masses in two ways. The gravity test uses the mutual pull between five blocks in different poses. The robotics test adds joint motion, inertia, external gravity and applied torques. In both, the model can compensate for missing geometry by changing the masses it estimates.</p>
+      <noscript><p>The largest mass error with point centers was 3.205% for gravity and 0.197% for robotics. A quadrupole correction reduced the gravity result to 0.236%. Full volumes recovered the masses to numerical precision in both tests.</p></noscript>
+      <details class="five-method">
+        <summary>Test data and error measures</summary>
+        <p>These are controlled, noise-free numerical tests in model units. The known masses, in order, are 0.4, 1.1, 0.7, 1.8 and 0.9. Each bar shows 100 × (fitted mass − known mass) / known mass. A positive value means the fit made the body too heavy. The largest error ignores the sign.</p>
+        <p><strong>Gravity.</strong> The fit used 12 poses of the five blocks. Two independent sets of eight poses tested the gravity model: one in the training range (±0.45 radians) and one drawn from a wider range (±0.75 radians). Prediction error compares the vector of generalized gravitational forces with the reference vector, relative to its size. The quadrupole correction uses the blocks’ shape and orientation.</p>
+        <p><strong>Robotics.</strong> A five-link mechanism followed one prescribed motion for fitting and another for testing. Each supplied three time windows and 15 balance equations. Error measures the residual of the integrated mechanical balance relative to its target. Only the model of mutual gravity changes. The quadrupole fit was tested for gravity alone.</p>
+        <p>The reference uses order-10 volume integration and the full-volume fit uses order 8. Their tiny discrepancies reflect numerical resolution, not measurement precision. The motion replays are separate examples from Sections 5 and 6, sampled at 33 times. Section 8 reports the mass fits and held-out tests.</p>
+      </details>
+      <div class="research-links">Source: <a href="papers/09-rigidity-and-multibody-dynamics/index.html">Paper 9, Sections 5, 6 and 8</a> · <a href="millennium-problems.html#paper-9">Research network</a></div>
+      <p class="five-reference">Two-link reference: <a href="https://underactuated.mit.edu/acrobot.html">MIT’s Acrobot equations</a> provided an independent check on the robotics model. <a href="https://underactuated.mit.edu/acrobot/acrobot.ipynb">MIT Acrobot simulation notebook (.ipynb)</a></p>
+      <aside class="game-bridge" aria-label="Related game">
+        <img width="600" height="320" data-arcade data-preview="math-arcade/space-salvage/preview.png" alt="" hidden>
+        <p>The hook lines up from one angle. Turn the cargo. Does the same mass still explain the pull?</p>
+        <a class="button" data-arcade href="math-arcade/space-salvage/index.html">Play Space Salvage</a>
       </aside>
     </section>
   </main>
