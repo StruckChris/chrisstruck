@@ -8,6 +8,8 @@
   <meta name="author" content="Christopher M. Struck">
   <link rel="canonical" href="https://struckchris.github.io/chrisstruck/millennium-problems.html">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/explorations.css">
+  <script defer src="assets/network.js"></script>
   <style>
     .progression {
       width: 100%;
@@ -45,7 +47,7 @@
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header>
-    <p><span class="brand">Christopher M. Struck / Mathematics Preprints</span> &middot; <a href="index.html">Back to main page</a> · <span aria-current="page">Millennium Problems</span></p>
+    <p><span class="brand">Christopher M. Struck / Mathematics Preprints</span> &middot; <a href="index.html">Back to main page</a> · <span aria-current="page">Millennium Problems</span> · <a href="#research-network">Research network</a> · <a href="interactive-charts.html">Interactive Charts</a></p>
   </header>
   <main id="content">
     <article class="paper-body">
@@ -145,6 +147,24 @@
         <p>The Riemann hypothesis offers another example of midpoint symmetry. The nontrivial zeta zeros are symmetric about the line with real part &frac12;. Alpöge’s later Lean-verified proof uses that symmetry in its final step. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean verification</a> · <a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Proof explanation</a></p>
       </section>
     </article>
+
+    <section class="network" id="research-network" aria-labelledby="network-heading">
+      <h2 id="network-heading">Research Connections</h2>
+      <p>How does a calculation about fluid motion lead to a question about computation? The network connects the thirteen preprints to four Millennium problems. Each number represents a paper.</p>
+      <noscript>The tables above trace the main connections. <a href="index.html">Browse all thirteen preprints</a> or <a href="interactive-charts.html">visit the interactive charts</a>.</noscript>
+      <div id="network-tools" hidden>
+        <div class="network-line">
+          <div class="edge-key"><span>Research progression</span><span>Shared idea</span><span>Open question</span></div>
+          <label>Focus <select id="network-focus"><option value="research-network">All connections</option></select></label>
+        </div>
+        <div class="graph-view">
+          <nav class="constellation" aria-label="Research connections">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </nav>
+          <div class="network-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer>
     <p>Christopher M. Struck · <a href="index.html">Collection overview</a></p>
