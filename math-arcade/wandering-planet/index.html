@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d102b">
+  <title>Gold Rush | Math Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-link.css">
+  <link rel="stylesheet" href="../league.css">
+  <script defer src="../league.js"></script>
+  <script defer src="orbit.js"></script>
+  <script defer src="space.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <!-- Lucide interface icons. See LICENSE.txt. -->
+  <defs>
+    <path id="speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+    <g id="volume"><use href="#speaker"/><path d="M16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728"/></g>
+    <g id="muted"><use href="#speaker"/><path d="m16 9 6 6m0-6-6 6"/></g>
+    <path id="expand" d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+    <path id="shrink" d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>
+    <path id="restart" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/>
+    <g id="help"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+    <g id="cross"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+    <g id="ccw"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.74 3.03L3 8m0-5v5h5"/></g>
+    <g id="cw"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 6.74 3.03L21 8m0-5v5h-5"/></g>
+    <g id="next"><path d="M5 12h14m-7-7 7 7-7 7"/></g>
+    <g id="pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></g>
+    <path id="play" d="m6 3 14 9-14 9z"/>
+  </defs>
+</svg>
+
+<main>
+  <canvas id="scene" aria-label="Gold asteroid, reference orbit and magnetic capture reticle"></canvas>
+  <header>
+    <div id="hud">
+      <canvas id="hearts" width="49" height="13" role="img"></canvas>
+      <div><span id="levelName">Level</span> <b id="level">01</b></div>
+      <button hidden id="probe" aria-label="Sample the asteroid pull" title="Take two readings at different distances">Sample</button>
+    </div>
+    <div class="mast">
+      <h1><canvas width="246" height="44" id="logo" aria-label="Gold Rush"></canvas></h1>
+      <div id="outcome" role="status" hidden>
+        <strong id="verdict"></strong>
+        <span id="error"></span>
+      </div>
+    </div>
+    <nav aria-label="Game controls">
+      <a class="arcade-home" href="../index.html" title="Math Arcade" aria-label="Math Arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
+      <button id="guide" title="Flight notes" aria-label="Flight notes"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#help"/></svg></button>
+      <button id="sound" title="Enable sound" aria-label="Enable sound"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#muted"/></svg></button>
+      <button id="stop" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pause"/></svg></button>
+      <button id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#expand"/></svg></button>
+    </nav>
+  </header>
+  <footer>
+    <div class="controls" id="steer">
+      <button id="left" aria-label="Turn counterclockwise" title="Turn counterclockwise (A or left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ccw"/></svg></button>
+      <div class="angle">Ship aim<b id="aim">0&deg;</b></div>
+      <button id="right" aria-label="Turn clockwise" title="Turn clockwise (D or right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cw"/></svg></button>
+    </div>
+    <div class="meter">
+      <div class="label"><span>Orbit shift <b id="drift">0&deg;</b></span><b id="timing"></b></div>
+      <div id="track" aria-hidden="true">
+        <div id="window"></div><div id="tick"></div><div id="needle"></div>
+      </div>
+      <div id="state" aria-live="polite"></div>
+    </div>
+    <button id="action" title="Fire tether (Space)">
+      <canvas id="magnet" width="28" height="26" aria-hidden="true"></canvas>
+      <svg viewBox="0 0 24 24" hidden aria-hidden="true"><use href="#next"/></svg>
+      <span>Fire tether</span>
+    </button>
+  </footer>
+</main>
+<dialog id="menu" aria-labelledby="menuTitle">
+  <button id="close" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg></button>
+  <h2 id="menuTitle">Paused</h2>
+  <div id="stats"></div>
+  <div class="expedition">
+    <button id="prospect">Prospect</button><button id="binary">Twin suns</button><button id="classic">Classic</button>
+  </div>
+  <p>Prospect: six shots. Cycle docks to meet the rock early, near or late. Match the mint diamond and fire in the green band. Early and late pay one extra. Consecutive hits grow the reward. Twin suns adds a moving companion.</p>
+  <section id="notes" hidden>
+    <p><b>Rendezvous.</b> The dashed ellipse is the previous orbit. The gold trail is the asteroid's current path. The planet sits at one focus, so the ellipse has a unique nearest point.</p>
+    <p><b>Precession.</b> The direction of that point turns between orbits. Orbit shift measures the turn. A positive angle is clockwise on this display. Matching the ship's aim to the shift puts the magnetic field at the new closest point.</p>
+    <p><b>Radar echo.</b> The blue return and its trail show where the asteroid was. The middle tick is the echo's closest approach. Lead it by the displayed delay: the green band is earlier because the real asteroid arrives first. Firing reveals both positions.</p>
+    <p><b>Capture.</b> Aim between the stops at the asteroid's closest approach and fire in the green time window. First the numerical guide fades, then the alignment light, then the gold bearing marker. The trail and the old orbit remain. Watching another pass is free.</p>
+    <p><b>Sample.</b> Take a reading far from the planet and another up close. The toy sensor combines a steady inverse-square pull with a correction: F = A/r² + B/r³. Multiplying by r² leaves A + B/r. Comparing two distances isolates B, the shift in degrees on this arcade dial.</p>
+    <p><b>Double pass.</b> On level four and selected later passes, the mint diamond tracks one of two rocks. Swap targets at any time. The faster one pays three gold but requires a closer aim and a narrower timing window. Swapping does not rewind either rock.</p>
+    <p><b>Later orbits.</b> A nearly round orbit has a faint bearing marker. On three-pass runs, two fast scouting laps mark the previous approaches. The same small turn repeats each lap. Catch the asteroid on the third.</p>
+    <p><b>Retry.</b> Firing reveals the shift. A miss costs one heart, but restores the bearing marker and alignment light for the same pass.</p>
+    <p class="credit">Paper 13, Section 7: <i>An Introduction to Function Theory</i>. The shift is exaggerated, the view is tilted and the approach is in slow motion.</p>
+  </section>
+  <div class="actions">
+    <button id="resume"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg>Resume</button>
+    <button id="reset" title="Restart run" aria-label="Restart run"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#restart"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>
