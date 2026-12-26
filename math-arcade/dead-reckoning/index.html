@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d102b">
+  <title>Dead Reckoning | Math Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-link.css">
+  <link rel="stylesheet" href="../league.css">
+  <script defer src="../league.js"></script>
+  <script defer src="pixel.js"></script>
+  <script defer src="ruins.js"></script>
+  <script defer src="encounters.js"></script>
+  <script defer src="vapor.js"></script>
+  <script defer src="machinery.js"></script>
+  <script defer src="locks.js"></script>
+  <script defer src="arcade.js"></script>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <!-- Lucide interface icons. See LICENSE.txt. -->
+  <defs>
+    <path id="speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+    <g id="volume"><use href="#speaker"/><path d="M16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728"/></g>
+    <g id="muted"><use href="#speaker"/><path d="m16 9 6 6m0-6-6 6"/></g>
+    <path id="expand" d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+    <path id="shrink" d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>
+    <path id="restart" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/>
+    <g id="help"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+    <g id="cross"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+    <path id="prev" d="m15 18-6-6 6-6"/>
+    <path id="next" d="m9 18 6-6-6-6"/>
+    <g id="pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></g>
+    <path id="play" d="m6 3 14 9-14 9z"/>
+  </defs>
+</svg>
+
+<main>
+  <canvas id="scene" aria-label="Dead Reckoning: the Captain in the Industrial Ruins"></canvas>
+  <header>
+    <div id="hud">
+      <canvas id="hearts" width="66" height="13" role="img"></canvas>
+      <div>Level <b id="level">01</b></div>
+    </div>
+    <h1><canvas width="264" height="36" id="logo" aria-label="Dead Reckoning"></canvas></h1>
+    <nav aria-label="Game controls">
+      <a class="arcade-home" href="../index.html" title="Math Arcade" aria-label="Math Arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
+      <button id="guide" title="Field notes" aria-label="Field notes"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#help"/></svg></button>
+      <button id="sound" title="Enable sound" aria-label="Enable sound"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#muted"/></svg></button>
+      <button id="stop" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pause"/></svg></button>
+      <button id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#expand"/></svg></button>
+    </nav>
+  </header>
+  <div id="sights" hidden>
+    <button aria-label="Target 1" title="Target 1"><span>1</span></button>
+    <button aria-label="Target 2" title="Target 2"><span>2</span></button>
+    <button aria-label="Target 3" title="Target 3"><span>3</span></button>
+    <button aria-label="Target 4" title="Target 4" hidden><span>4</span></button>
+  </div>
+  <aside id="radar" hidden><canvas width="100" height="100" role="img"></canvas><b></b></aside>
+  <section id="device" aria-label="Gate mechanism" hidden></section>
+  <div id="callout" hidden role="status"></div>
+  <footer>
+    <div id="movement" class="controls">
+      <button id="left" title="Move left (A or left arrow)" aria-label="Move left (A or left arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#prev"/></svg></button>
+      <button id="right" title="Move right (D or right arrow)" aria-label="Move right (D or right arrow)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+    <div id="status">
+      <div id="zone"></div>
+      <div id="route"><div id="travel"></div><div id="markers"></div></div>
+      <div id="reading" aria-live="polite"></div>
+    </div>
+    <div id="actions" class="controls">
+      <button id="scan" title="Suit sensors (E)" aria-pressed="false" aria-label="Suit sensors (E)"><canvas width="32" height="32"></canvas></button>
+      <button id="blade" title="Flame sword (K or X)" aria-label="Flame sword (K or X)"><canvas width="32" height="32"></canvas></button>
+      <button id="gun" title="Lightning gun (J or Space)" aria-label="Lightning gun (J or Space)"><canvas width="32" height="32"></canvas></button>
+    </div>
+  </footer>
+</main>
+<dialog aria-labelledby="menuTitle" id="menu">
+  <button id="close" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg></button>
+  <h2 id="menuTitle">Paused</h2>
+  <div id="record"></div>
+  <div id="notes" hidden>
+    <p><b>Rotary sentry.</b> Half-turn flashes look identical in either direction. A muzzle flash or a sword flare catches the barrel between flashes. Read the sweep from gold to blue. The Captain times his dash to pass under an upward swing. A miss gives you a replay and another try.</p>
+    <p><b>Blind spot.</b> Remember the lit eyes, then switch on the suit sensor. Mark the drone with both an eye and a bright echo, then strike with either weapon.</p>
+    <p><b>Radar.</b> On the ring, X is positive to the right, Y is positive above. One view gives X, the sensor gives Y. Each coordinate leaves two of the four drones. The two lines meet at the target.</p>
+    <p><b>Rune lock.</b> Use every turn on the lock. Tip cycles Top, North, Base, South. Spin cycles the compass points. Other faces stay put. Some later locks inherit their spin from an earlier machine.</p>
+    <p><b>Shared drives.</b> A clockwise sentry, a beacon on the right or a clockwise swirl gives a positive drive. A reversed reading flips it. The drive sets the spin of a lock, the sign of an engine pulse or whether a bridge needs peak energy or steps.</p>
+    <p><b>Haunted engine.</b> The eight ticks average to zero change. Find the widest window whose first nonzero reading matches the requested surge or dip. Pick a generator to walk to it, then strike it with either weapon. A brief spike can look just as tall in a one-tick window.</p>
+    <p><b>Steam sentry.</b> Steam hides every other flash. A whole turn looks like no motion. Either weapon lights up an intermediate position; slow time gives three evenly spaced readings.</p>
+    <p><b>Haunted rune lock.</b> The ghost reverses Spin after each turn, even a Tip. The bracket marks the current direction. Reset rewinds the ghost too.</p>
+    <p><b>Sentry and engine.</b> The beam adds the same amount to every reading on one generator. It moves when you change windows. Subtract its contribution or use the sensor to filter it out.</p>
+    <p><b>Flux bridge.</b> Each step powers a coil only if it starts on the requested kind of number. A step from 3 to 10 counts as odd. The final 1 takes no step.</p>
+    <p><b>Collatz dungeon.</b> Each door halves an even number or takes three times an odd number plus one. Preview both tracks, then ride one. A bridge can require a minimum number of steps or a peak charge. The longer track need not reach higher. At the three-door switches, set direction first, then the exact change. Start with 5 or 3 to test which way a remainder of 1 or 3 goes.</p>
+    <p><b>Quantum ghost.</b> Later detectors show past sightings instead of odds. Each record belongs to one distribution. The best forecast can still miss. A hit, the most likely choice or three guesses reveals one ghost. Strike it with either weapon. In a two-site hunt the ghost stays put, but one in four live scans gives a false signal on average.</p>
+    <p><b>Steam corridor.</b> One ghost, three possible paths. The highlighted scan is a clue, not a certainty. Slow time for more readings, then choose a path. A correct call leaves one hit instead of two. Use lightning at range or the sword up close. Cold vapor needs flame before lightning; charged vapor needs the reverse. Move right during the clear window.</p>
+    <p><b>Ghost pursuit.</b> A 50% scanner cannot tell the two rooms apart. Check a reading and swap it out. Each live scan brings the drone closer. A hit or a best-odds pick clears the door. Otherwise, strike the guard to pass.</p>
+    <p><b>Side vaults.</b> Use the sensor to inspect the machinery. Walk to a switch or select it, then strike it. Tapping the switch on the bridge walks over and fires. A wrong switch wakes a guard. Clear it with either weapon and try again without losing a heart.</p>
+    <p><b>Flux loop.</b> Move to a tile and strike to switch its four edges. A shared edge switches twice. Light the two matching tiles to open the lock.</p>
+    <p><b>Closing door.</b> One door loses a fixed width each tick. The other loses nine tenths of the gap that is still there. A tiny opening can pass a signal, even when it is far too small for the Captain. Strike the surviving relay to raise the passage.</p>
+  </div>
+  <div class="menuActions">
+    <button id="resume"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg>Resume</button>
+    <button id="reset" title="Restart run" aria-label="Restart run"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#restart"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>
