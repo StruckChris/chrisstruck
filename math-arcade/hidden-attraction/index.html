@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100c29">
+  <title>Hidden Attraction | Ghost Hunt</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-link.css">
+  <link rel="stylesheet" href="../league.css">
+  <script defer src="../league.js"></script>
+  <script defer src="graveyard.js"></script>
+  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="../bonus.css">
+  <script defer src="../bonus.js"></script>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <!-- Lucide interface icons. See LICENSE.txt. -->
+  <defs>
+    <path id="speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+    <g id="volume"><use href="#speaker"/><path d="M16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728"/></g>
+    <g id="muted"><use href="#speaker"/><path d="m16 9 6 6m0-6-6 6"/></g>
+    <path id="expand" d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+    <path id="shrink" d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>
+    <path id="restart" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/>
+    <g id="ghost"><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></g>
+    <g id="pulse"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g>
+    <g id="next"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+    <g id="help"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+    <g id="cross"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+  </defs>
+</svg>
+<main>
+  <canvas id="night" aria-hidden="true"></canvas>
+  <header>
+    <div class="progress">
+      <canvas id="hearts" width="49" height="13" role="img" aria-label="Three lives"></canvas>
+      <div>Round <b id="round">1</b> / 5</div>
+    </div>
+    <h1><canvas id="logo" width="257" height="30" aria-label="Hidden Attraction"></canvas></h1>
+    <nav aria-label="Game settings">
+      <a class="arcade-home" href="../index.html" title="Math Arcade" aria-label="Math Arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
+      <button id="rules" aria-label="Game rules and orbit math" title="Game rules and orbit math"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#help"/></svg></button>
+      <button id="scares" aria-label="Turn scares off" title="Turn scares off"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ghost"/></svg></button>
+      <button id="sound" aria-label="Enable sound" title="Enable sound"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#muted"/></svg></button>
+      <button id="reset" aria-label="Restart game" title="Restart game"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#restart"/></svg></button>
+    </nav>
+  </header>
+  <div id="choices">
+    <button id="left" aria-label="Choose ring A"><span>A</span></button>
+    <button id="right" aria-label="Choose ring B"><span>B</span></button>
+  </div>
+  <section id="play">
+    <button id="bonus" hidden>Ghost strength</button>
+    <div aria-live="polite">
+      <h2 id="question">Which ring hides the ghost?</h2>
+      <div id="tuning">
+        <select id="haunt" aria-label="Haunting"><option value="base">Classic pull</option><option value="bounce">Overshoot</option><option value="echo">Echo rings</option><option value="wander">Wandering</option></select>
+        <select id="size" aria-label="Pulse strength"><option value=".4">Soft pulse</option><option value="1" selected>Full pulse</option><option value=".73">Medium</option></select>
+      </div>
+      <p id="note">Disturb both lights. Watch which one gets pulled back.</p>
+    </div>
+    <button id="action"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pulse"/></svg><span>Send pulse</span></button>
+    <div id="timer" hidden><div></div></div>
+  </section>
+  <canvas id="scare" hidden aria-hidden="true"></canvas>
+</main>
+<dialog id="book" aria-labelledby="booktitle">
+  <button id="close" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg></button>
+  <h2 id="booktitle">Finding the ghost</h2>
+  <p>One ghost hides among two rings at first, then three in the final round. Send a pulse to move both lights off their paths. Choose the ring whose light gets pulled back. Survive five rounds with three lives. Your first miss is free: the ghost reveals itself, then hides again for a retry. You keep your hearts and your score.</p>
+  <p>In round four, both lights move. A stronger pulse reveals which one jumps less. The bars compare the pull at the same displacement. In round five, push inward, then outward. Only one light returns both times.</p>
+  <p>In the first three rounds, set the pulse size and pick a haunting. Overshoot crosses the ring. Echo rings copy the first light after a delay. A wandering ghost trades places on the second pulse. Your pick is always for the latest pulse.</p>
+  <p>The ghost button controls scares. Sound is optional.</p>
+  <label><input type="checkbox" id="timed" checked> Race the countdown</label>
+  <h3>Hidden attraction</h3>
+  <p>On the ring, the radius <i>r</i> is 1. Both lights look identical, even if you watch forever. The pulse reveals a difference:</p>
+  <div class="law">dr/dt = k r (1 &minus; r&sup2;)</div>
+  <p>The ghost has <i>k</i> &gt; 0. Outside the ring it pulls inward; inside it pulls outward. A free light has <i>k</i> = 0 and keeps its new radius. The two decoys in round five each return on just one side of the ring.</p>
+  <small>Based on Christopher M. Struck, <i>An Introduction to Function Theory</i>, Section 6.</small>
+</dialog>
+</body>
+</html>
