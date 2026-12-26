@@ -89,6 +89,40 @@
 .plot-key span:nth-child(2)::before {background:var(--teal)}
 .plot-key span:nth-child(3)::before {background:transparent;border-left:2px dashed var(--rust);width:2px;height:14px}
 
+/* The five-body study keeps the experiment and the view independently selectable. */
+#five-body .study-switches {
+  grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  padding:15px 20px;border-block:0;border-bottom:1px solid var(--rule);
+}
+#five-body .study-switches .switches {flex:0 1 auto}
+#five-body .study-switches button {flex:1 0 auto;min-width:105px}
+#five-body select {display:block;width:100%;min-width:0;padding:9px 7px;border:1px solid #9fb4c2;border-radius:4px;background:white;font:inherit;color:inherit}
+#five-body .params [hidden] {display:none}
+#five-body .model-caption {font-size:15px;color:var(--quiet)}
+#five-body .plot {align-self:center}
+#five-body .reading-list dd {text-align:right}
+#five-body .outcome {min-height:4.5em}
+.five-reference,.five-method {font-size:15px;color:var(--quiet);margin:7px 0}
+.five-method summary {cursor:pointer;font-weight:650;color:var(--blue)}
+.five-method p,.five-reference {max-width:none}
+@media(max-width:960px){
+  .chart-nav {gap:4px}
+}
+@media(max-width:750px){
+  .chart-nav {grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px}
+  .chart-nav a:last-child {grid-column:span 2}
+  #five-body .study-switches {padding:12px;gap:8px}
+  #five-body .study-switches .switches {flex:1 1 245px}
+  #five-body .study-switches button {min-width:0}
+  #five-body select {font-size:16px}
+  #five-body .plot svg {height:274px}
+}
+@media(max-width:390px){
+  .chart-nav {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .chart-nav a {grid-column:span 2}
+  .chart-nav a:nth-child(n+4) {grid-column:span 3}
+}
+
 /* Fixed node positions keep the branches in place as the selection changes. */
 .network {scroll-margin-top:14px}
 .network p {max-width:85ch}

@@ -45,7 +45,7 @@
       title:'Nonlinear Calculus', text:'Start with reference behavior. Integrate the departures over different windows. Which signed contributions together explain the observed change?',
       href:'papers/08-nonlinear-calculus-in-practice/index.html', chart:'matrix'},
     {id:'paper-9', name:'Rigidity', x:64, y:38, area:'fluid', number:9,
-      title:'When is the bound exact?', text:'The difference between a bound and a trajectory carries information. Rigidity asks when the terms left over can vanish throughout an interval.',
+      title:'What does a model leave out?', text:'Rigidity asks when a bound becomes exact. In a separate five-body test, treating each block as a point shifts the fitted masses. New poses and motions reveal what the fit missed.',
       href:'papers/09-rigidity-and-multibody-dynamics/index.html', chart:'flow'},
     {id:'paper-10', name:'Mass gap', x:48, y:73, area:'field', number:10,
       title:'A lower-end mass estimate', text:'At an assumed spacing of 1 fm, the lower bound on the least excitation energy gives a mass estimate of 5.75 GeV/c². The estimate starts with an interacting lattice field.',
@@ -162,6 +162,7 @@
     const link=current.number?'Read Paper '+current.number:current.book?'Textbook (PDF)':'Read the section';
     detail.innerHTML='<p class="detail-label">'+name(current)+'</p><h3>'+current.title+'</h3><p>'+current.text+'</p>'+
       '<div class="detail-links"><a href="'+current.href+'">'+link+'</a>'+
+      (id==='paper-9'?'<a href="interactive-charts.html#five-body">Five-body chart</a>':'')+
       (current.chart?'<a href="interactive-charts.html#'+current.chart+'">'+chartNames[current.chart]+' chart</a>':'')+'</div>'+
       '<ul>'+rows.join('')+'</ul><a class="reset-network" href="#research-network">All connections</a>';
   }

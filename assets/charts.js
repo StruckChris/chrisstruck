@@ -322,10 +322,288 @@
     };
   }
 
-  const builders={mercury,detection,attraction,flow,grid:refinement,matrix};
+  function fiveBodies({controls,key,press,slider,report,paint,find}){
+    // Paper 9, Section 8. Signed fractional mass changes and normalized errors.
+    // Gravity: train, in-range, wider. Robotics: train, held-out motion.
+    const fits={
+      gravity:{
+        known:{bias:[0,0,0,0,0], errors:[0.0058272645,0.0074944592,0.012149107]},
+        point:{bias:[-0.013565515,0.0022348337,-0.031265988,0.032051919,-0.023912582], errors:[0.0037682681,0.0059940432,0.012239206]},
+        quad:{bias:[0.00024133209,-0.00016863527,-0.0023562495,0.0017905133,-0.0009535709], errors:[0.00010756603,0.00014628291,0.00015081733]},
+        volume:{bias:[-1.6335389e-10,-6.5941363e-11,1.6985524e-10,-5.5452087e-10,-9.4353636e-11], errors:[6.3751445e-11,1.1750823e-10,5.800722e-10]}
+      },
+      robotics:{
+        known:{bias:[0,0,0,0,0], errors:[0.000010697235,0.000017405859]},
+        point:{bias:[-0.0019695997,-0.000085962586,0.00034499866,-0.000038205904,0.0000018118408], errors:[0.0000068458263,0.000019982214]},
+        volume:{bias:[7.8155038e-11,-1.1597945e-11,1.0916157e-11,-1.6217028e-12,5.4245497e-13], errors:[5.1533968e-13,1.3230757e-12]}
+      }
+    };
+    // Every 256th gravity step (XYZ per body) and 32nd mechanical step
+    // (five absolute angles in radians). Display samples, not a second solver.
+    const gravityPath=[
+      [-2.49592,0.128571,-0.0387755,-1.09592,1.12857,0.0612245,0.304082,-0.671429,-0.438776,1.60408,0.528571,0.461224,-0.995918,-1.97143,-0.638776],
+      [-2.49247,0.13268,-0.0393271,-1.10194,1.12858,0.0618403,0.309243,-0.677824,-0.437857,1.60214,0.531446,0.460407,-0.990221,-1.97404,-0.638362],
+      [-2.48871,0.136845,-0.0398815,-1.10786,1.12842,0.062444,0.314375,-0.684077,-0.436813,1.60002,0.534254,0.459522,-0.984415,-1.97645,-0.637895],
+      [-2.48464,0.14107,-0.0404379,-1.11367,1.12809,0.0630357,0.319478,-0.690188,-0.435646,1.59773,0.536993,0.45857,-0.978502,-1.97864,-0.637376],
+      [-2.48027,0.145355,-0.040996,-1.11938,1.12758,0.0636154,0.32455,-0.696155,-0.434356,1.59526,0.539664,0.457552,-0.972481,-1.98063,-0.636804],
+      [-2.47558,0.149704,-0.041555,-1.12499,1.1269,0.0641829,0.329591,-0.70198,-0.432943,1.59262,0.542265,0.456468,-0.966352,-1.98241,-0.636179],
+      [-2.47058,0.154117,-0.0421143,-1.13049,1.12606,0.0647383,0.3346,-0.707662,-0.431409,1.58981,0.544796,0.455317,-0.960114,-1.98398,-0.635502],
+      [-2.46526,0.158597,-0.0426733,-1.1359,1.12504,0.0652816,0.339575,-0.7132,-0.429753,1.58682,0.547256,0.4541,-0.953768,-1.98534,-0.634771],
+      [-2.45963,0.163146,-0.0432314,-1.1412,1.12385,0.0658126,0.344516,-0.718594,-0.427977,1.58366,0.549645,0.452818,-0.947312,-1.98649,-0.633988],
+      [-2.45368,0.167766,-0.0437879,-1.14641,1.12249,0.0663313,0.349423,-0.723844,-0.426082,1.58033,0.551962,0.451469,-0.940748,-1.98743,-0.633151],
+      [-2.4474,0.172459,-0.044342,-1.15152,1.12096,0.0668375,0.354294,-0.72895,-0.424067,1.57683,0.554205,0.450054,-0.934074,-1.98815,-0.63226],
+      [-2.4408,0.177228,-0.0448932,-1.15654,1.11925,0.0673313,0.359128,-0.733911,-0.421934,1.57316,0.556374,0.448573,-0.92729,-1.98867,-0.631317],
+      [-2.43387,0.182075,-0.0454405,-1.16146,1.11738,0.0678125,0.363924,-0.738726,-0.419683,1.56931,0.558469,0.447027,-0.920395,-1.98898,-0.630319],
+      [-2.42661,0.187002,-0.0459833,-1.16628,1.11533,0.0682809,0.368682,-0.743395,-0.417314,1.56529,0.560488,0.445414,-0.913391,-1.98907,-0.629268],
+      [-2.41901,0.192013,-0.0465208,-1.17101,1.11311,0.0687364,0.3734,-0.747918,-0.414829,1.5611,0.56243,0.443736,-0.906275,-1.98895,-0.628163],
+      [-2.41107,0.19711,-0.047052,-1.17565,1.11072,0.0691788,0.378078,-0.752293,-0.412228,1.55674,0.564295,0.441993,-0.899048,-1.98862,-0.627003],
+      [-2.40279,0.202295,-0.0475762,-1.1802,1.10815,0.069608,0.382714,-0.75652,-0.409512,1.55221,0.566082,0.440183,-0.891709,-1.98807,-0.625789],
+      [-2.39416,0.207573,-0.0480924,-1.18466,1.10541,0.0700237,0.387309,-0.760598,-0.40668,1.5475,0.56779,0.438308,-0.884257,-1.98731,-0.62452],
+      [-2.38519,0.212945,-0.0485997,-1.18903,1.10249,0.0704258,0.39186,-0.764527,-0.403734,1.54263,0.569417,0.436368,-0.876693,-1.98633,-0.623196],
+      [-2.37585,0.218416,-0.0490971,-1.19331,1.0994,0.070814,0.396366,-0.768305,-0.400674,1.53758,0.570964,0.434361,-0.869016,-1.98514,-0.621817],
+      [-2.36616,0.223989,-0.0495835,-1.19751,1.09613,0.071188,0.400828,-0.771931,-0.397502,1.53236,0.572428,0.432289,-0.861225,-1.98372,-0.620381],
+      [-2.3561,0.229667,-0.0500578,-1.20162,1.09268,0.0715476,0.405243,-0.775405,-0.394216,1.52696,0.573809,0.430151,-0.853319,-1.98209,-0.61889],
+      [-2.34567,0.235455,-0.0505188,-1.20564,1.08905,0.0718924,0.409611,-0.778726,-0.390818,1.5214,0.575106,0.427948,-0.845299,-1.98024,-0.617342],
+      [-2.33486,0.241357,-0.0509654,-1.20959,1.08524,0.0722221,0.41393,-0.781893,-0.387308,1.51566,0.576318,0.425678,-0.837163,-1.97817,-0.615737],
+      [-2.32367,0.247376,-0.0513962,-1.21345,1.08125,0.0725364,0.4182,-0.784903,-0.383688,1.50975,0.577443,0.423343,-0.828912,-1.97588,-0.614075],
+      [-2.31209,0.253518,-0.0518099,-1.21724,1.07708,0.0728348,0.42242,-0.787757,-0.379956,1.50366,0.57848,0.420941,-0.820543,-1.97336,-0.612355],
+      [-2.30011,0.259787,-0.0522049,-1.22095,1.07272,0.073117,0.426588,-0.790453,-0.376115,1.4974,0.579429,0.418474,-0.812058,-1.97062,-0.610577],
+      [-2.28773,0.26619,-0.0525797,-1.22458,1.06817,0.0733823,0.430704,-0.792989,-0.372164,1.49097,0.580287,0.41594,-0.803454,-1.96766,-0.60874],
+      [-2.27493,0.27273,-0.0529326,-1.22814,1.06344,0.0736304,0.434766,-0.795365,-0.368104,1.48436,0.581055,0.41334,-0.794732,-1.96447,-0.606844],
+      [-2.26171,0.279414,-0.0532619,-1.23163,1.05851,0.0738607,0.438773,-0.797578,-0.363935,1.47758,0.581729,0.410673,-0.785891,-1.96104,-0.604888],
+      [-2.24807,0.286249,-0.0535656,-1.23505,1.0534,0.0740725,0.442724,-0.799628,-0.359659,1.47062,0.58231,0.40794,-0.776929,-1.95739,-0.602872],
+      [-2.23398,0.293241,-0.0538416,-1.2384,1.04808,0.0742652,0.446618,-0.801512,-0.355275,1.46348,0.582795,0.40514,-0.767846,-1.95351,-0.600794],
+      [-2.21944,0.300398,-0.0540877,-1.24169,1.04257,0.074438,0.450453,-0.80323,-0.350784,1.45616,0.583184,0.402273,-0.758642,-1.9494,-0.598656]
+    ];
+    const robotPath=[
+      [0.3,-0.1,0.2,-0.05,0.1],
+      [0.299691,-0.0978639,0.199269,-0.0500825,0.100109],
+      [0.295908,-0.089504,0.196093,-0.0503086,0.101876],
+      [0.28846,-0.0745374,0.190221,-0.0504631,0.105238],
+      [0.276931,-0.0521225,0.181094,-0.0500081,0.109932],
+      [0.260545,-0.0206706,0.167649,-0.0478544,0.115348],
+      [0.237823,0.0228484,0.147831,-0.0417416,0.120131],
+      [0.205866,0.0842748,0.117493,-0.0264397,0.12094],
+      [0.163194,0.165382,0.0738536,0.00645773,0.111531],
+      [0.125228,0.231703,0.0376719,0.0427221,0.099251],
+      [0.0978066,0.272648,0.0174856,0.0673728,0.094661],
+      [0.0768462,0.298209,0.00746883,0.0824672,0.0973122],
+      [0.0602663,0.313264,0.0044562,0.0902557,0.106011],
+      [0.047203,0.319843,0.00702147,0.0919701,0.120027],
+      [0.0373716,0.318655,0.0145672,0.0882801,0.138905],
+      [0.0308703,0.309565,0.0269932,0.0795625,0.162311],
+      [0.0281817,0.291643,0.0445921,0.0660916,0.18988],
+      [0.0303277,0.262919,0.0680331,0.0483096,0.220981],
+      [0.0391614,0.219969,0.0981826,0.0276006,0.254067],
+      [0.0568619,0.159567,0.134147,0.00910699,0.284715],
+      [0.0801231,0.0909405,0.16681,0.00479951,0.304671],
+      [0.0995083,0.0337455,0.186261,0.0188049,0.312792],
+      [0.112153,-0.00786222,0.193921,0.0442626,0.314588],
+      [0.118834,-0.036462,0.193088,0.0763476,0.313301],
+      [0.120284,-0.0539143,0.185577,0.112905,0.31022],
+      [0.116754,-0.0608352,0.172163,0.152941,0.305853],
+      [0.108025,-0.0567785,0.153026,0.195784,0.300486],
+      [0.0934433,-0.0404155,0.128149,0.240263,0.2947],
+      [0.0724204,-0.0107683,0.0984861,0.283006,0.290385],
+      [0.0467011,0.0278787,0.0686487,0.316666,0.291763],
+      [0.021415,0.0643117,0.045417,0.335501,0.302037],
+      [-0.0000293829,0.0916178,0.0308143,0.341507,0.319829],
+      [-0.0171279,0.109119,0.0235612,0.338709,0.342599]
+    ];
+    const masses=[.4,1.1,.7,1.8,.9], lengths=[1,.9,1.1,.8,1.05];
+    const lab=controls.closest('.lab');
+    const modes=document.createElement('div');
+    modes.className='instruments study-switches';
+    modes.innerHTML=group('Five-body system',button('gravity','Gravity'),button('robotics','Robotics'))+
+      group('Comparison',button('fit','Mass recovery'),button('motion','Motion'));
+    lab.prepend(modes);
+    controls.innerHTML='<div class="params" id="mass-options"><label for="mass-model">Mutual gravity model</label>'+
+      '<select id="mass-model"><option value="known">Point centers · known masses</option>'+
+      '<option value="point" selected>Point centers · fitted masses</option>'+
+      '<option value="quad">Quadrupole · fitted masses</option><option value="volume">Full volume · fitted masses</option></select>'+
+      '<div class="model-caption"></div></div>'+
+      '<div class="params" id="motion-options" hidden>'+range('sample','Time in model units',0,32,1,16)+
+      group('Playback',button('run-sample','Play','act'),button('first-sample','Reset'))+'</div>';
+    const choice=find('#mass-model');
+    const study=()=>location.hash==='#robotics'?'robotics':'gravity';
+    let currentStudy=study();
+    const model={gravity:'point',robotics:'point'};
+    let motion=false,frame,timer;
+    const sample=slider('sample',v=>fixed(v*(study()==='robotics'?1.5:.75)/32,4),v=>frame=v);
+    function stop(){
+      clearInterval(timer);
+      timer=null;
+      key('run-sample').textContent='Play';
+    }
+    function seek(v){
+      sample.value=v;
+      sample.oninput();
+    }
+    lab.closest('section').addEventListener('leave',stop);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+    sample.onpointerdown=sample.onkeydown=stop;
+    key('first-sample').onclick=()=>{stop();seek(0)};
+    key('run-sample').onclick=()=>{
+      if(timer){stop();return}
+      if(frame===32)seek(0);
+      key('run-sample').textContent='Pause';
+      timer=setInterval(()=>{seek(frame+1);if(frame===32)stop()},150);
+    };
+    for(const id of ['gravity','robotics']){
+      key(id).onclick=()=>{
+        if(study()===id)return;
+        stop();
+        history.pushState(null,'',id==='robotics'?'#robotics':'#five-body');
+        paint();
+      };
+    }
+    for(const id of ['fit','motion'])key(id).onclick=()=>{
+      stop();motion=id==='motion';paint();
+    };
+    choice.onchange=()=>{model[study()]=choice.value;paint()};
+
+    function pct(fraction,withSign=false){
+      const value=100*Math.abs(fraction);
+      const sign=fraction<0?'−':withSign&&fraction>0?'+':'';
+      const magnitude=value>0&&value<.0001?value.toExponential(2):fixed(value,value<.01?6:value<.1?5:3);
+      return sign+magnitude+'%';
+    }
+    function plotFit({w,h,label,line,rect,circle,finish,small},robot){
+      const id=model[study()], {bias,errors}=fits[study()][id];
+      choice.querySelector('[value=quad]').hidden=robot;
+      choice.value=id;
+      const known=id==='known';
+      const description={
+        known:'The masses are fixed at their true values. Only the gravity representation is approximate.',
+        point:'The fit treats each block as a point and adjusts all five masses.',
+        quad:'The fit retains the leading effect of each block’s size and orientation.',
+        volume:'The model integrates mutual gravity across the volume of every block.'
+      };
+      find('.model-caption').textContent=description[id];
+      const limit=robot ? .002 : .035;
+      const left=small?58:92,right=w-(small?94:122),zero=(left+right)/2;
+      const x=f=>zero+f*(right-left)/(2*limit);
+      label(w/2,22,known?'Masses held fixed':'Fitted mass error by body');
+      for(const v of [-limit,0,limit]){
+        line(x(v),41,x(v),h-39,v?grid:muted,v?1:1.6);
+        label(x(v),h-16,pct(v,true),muted,'middle',true);
+      }
+      bias.forEach((v,i)=>{
+        const y=41+(i+.5)*(h-80)/5;
+        const color=known?muted:v<0?rust:blue;
+        label(left-9,y+5,'Body '+(i+1),ink,'end',small);
+        line(left,y,right,y,grid,1,'2 4');
+        if(!known)rect(Math.min(zero,x(v)),y-7,Math.abs(x(v)-zero),14,color);
+        circle(x(v),y,3.5,color,'white',1);
+        label(w-(small?6:20),y+5,known?'Fixed':pct(v,true),color,'end',small);
+      });
+      const rows=[['Largest mass error',known?'Not fitted':pct(Math.max(...bias.map(Math.abs)))],
+        [robot?'Training balance error':'Training force error',pct(errors[0])]];
+      if(robot)rows.push(['New motion error',pct(errors[1])]);
+      else rows.push(['New poses · in range',pct(errors[1])],['New poses · wider range',pct(errors[2])]);
+      const note=known?'Even the correct masses leave a discrepancy when the model omits the blocks’ shape.':
+        id==='volume'?'The recovered masses agree with the known values to numerical resolution.':
+        id==='quad'?'Accounting for shape reduces the largest mass error from 3.205% to 0.236%.':
+        robot?'Refitting lowers the training error but raises the balance error on a new motion by 14.8% relative to the known-mass point model.':
+        'Refitting helps on new poses within the training range. On the wider test the force error rises from 1.215% to 1.224%.';
+      report(rows,note);
+      finish((robot?'Robotics':'Gravity')+'. '+description[id]+(known?'':' Signed errors, bodies 1 to 5: '+bias.map(v=>pct(v,true)).join(', ')));
+    }
+    function plotGravity({w,h,line,label,circle,trace,finish}){
+      const scale=Math.min((w-92)/4.45,(h-104)/3.4);
+      const xy=(t,i)=>[w/2+(gravityPath[t][3*i]+.45)*scale,h/2-(gravityPath[t][3*i+1]+.47)*scale];
+      const positions=masses.map((_,i)=>xy(frame,i));
+      label(w/2,20,'Free motion · projection onto x and y');
+      positions.forEach(([x,y],i)=>{
+        for(let j=0;j<i;j++)line(x,y,...positions[j],grid,1.3);
+        if(frame)trace(t=>xy(Math.round(t*frame),i),muted,2,'',frame);
+      });
+      // Compute the acceleration of body 4 in 3D; draw its projection.
+      const a=[0,0,0],p=gravityPath[frame];
+      masses.forEach((m,i)=>{
+        if(i===3)return;
+        const d=a.map((_,k)=>p[3*i+k]-p[9+k]);
+        const weight=m/Math.hypot(...d)**3;
+        d.forEach((v,k)=>a[k]+=weight*v);
+      });
+      const [x,y]=positions[3], angle=Math.atan2(-a[1],a[0]);
+      const u=x+scale*2*a[0],v=y-scale*2*a[1];
+      line(x,y,u,v,rust,2.5);
+      for(const delta of [-.48,.48])line(u,v,u-8*Math.cos(angle+delta),v-8*Math.sin(angle+delta),rust,2);
+      positions.forEach(([cx,cy],i)=>{
+        circle(cx,cy,5+5*Math.sqrt(masses[i]),i===3?rust:blue);
+        label(cx,cy-14,String(i+1));
+      });
+      label(w/2,h-8,'Arrow: acceleration of body 4',rust,'middle',true);
+      report([['Interacting pairs','10'],['Mass of body 4','1.8'],['Acceleration in 3D',fixed(Math.hypot(...a),4)]],
+        'All five bodies move freely. The orange arrow shows how the other four accelerate body 4, not where it is traveling.');
+      finish('Free five-body replay at t = '+fixed(frame*.75/32,4)+'. Acceleration of body 4 in x, y and z: '+a.map(v=>fixed(v,4)).join(', '));
+    }
+
+    function plotRobot({w,h,line,label,circle,trace,finish,small}){
+      const scale=(h-93)/lengths.reduce((sum,l)=>sum+l,0),pivot=w*.15-6;
+      const points=[[pivot,48]];
+      robotPath[frame].forEach((theta,i)=>{
+        const [x,y]=points[i];
+        points.push([x+scale*lengths[i]*Math.sin(theta),y+scale*lengths[i]*Math.cos(theta)]);
+      });
+      label(pivot+8,21,'Five links',ink,'middle',small);
+      line(pivot-29,43,pivot+29,43,ink,4);
+      for(let i=0;i<5;i++){
+        const [x,y]=points[i],[u,v]=points[i+1],dx=u-x,dy=v-y;
+        line(x,y,u,v,muted,3);
+        const color=i===0?blue:i===4?rust:'#779096';
+        line(x+.2*dx,y+.2*dy,x+.8*dx,y+.8*dy,color,12);
+        circle(x,y,4,'white',ink,2);
+        label((u+x)/2+(i%2?-17:17),(v+y)/2+5,String(i+1),i===4?rust:ink);
+      }
+      circle(...points[5],4,rust);
+      const X=i=>.39*w+(w*.61-26)*i/32,Y=deg=>h-67-deg*(h-127)/20;
+      const deg=(i,j)=>robotPath[i][j]*180/Math.PI;
+      label((X(0)+X(32))/2,21,'Angle from vertical',ink,'middle',small);
+      for(const y of [0,5,10,15,20]){
+        line(X(0),Y(y),X(32),Y(y),y?grid:muted);
+        label(X(0)-7,Y(y)+4,y+'°',muted,'end',true);
+      }
+      for(const i of [0,16,32])label(X(i),h-33,i*1.5/32,muted,'middle',true);
+      label(X(16),h-9,'Time in model units',muted,'middle',true);
+      line(X(frame),Y(20)-3,X(frame),Y(-2),muted,1.2);
+      for(const j of [0,4]){
+        const col=j===0?blue:rust;
+        label(j===0?X(0):X(32),42,'Link '+(j+1),col,j===0?'start':'end',true);
+        trace(t=>[X(t*32),Y(deg(Math.round(t*32),j))],col,2.5,j===0?'':'6 3',32);
+        circle(X(frame),Y(deg(frame,j)),5,col);
+      }
+      const u=points[5][0];
+      const angles=robotPath[frame].map(q=>fixed(q*180/Math.PI,1)+'°');
+      report([['First link angle',angles[0]],['Last link angle',angles[4]],['Tip offset from support',signed((u-points[0][0])/scale)]],
+        'Angles are measured from downward vertical. Between t = 1.4 and 1.5, the first link turns left while the last turns right. Both movements affect the tip.');
+      finish('Five-link replay at t = '+fixed(frame*1.5/32,4)+'. Angles from downward vertical: '+angles.join(', '));
+    }
+
+    return draw=>{
+      if(currentStudy!==study()){
+        currentStudy=study();
+        stop();
+        sample.oninput();
+        return;
+      }
+      const robot=study()==='robotics';
+      press('gravity',!robot);press('robotics',robot);
+      press('motion',motion);press('fit',!motion);
+      find('#mass-options').hidden=motion;
+      find('#motion-options').hidden=!motion;
+      if(!motion)plotFit(draw,robot);
+      else if(robot)plotRobot(draw);
+      else plotGravity(draw);
+    };
+  }
+
+  const builders={mercury,detection,attraction,flow,grid:refinement,matrix,'five-body':fiveBodies};
   function select(){
-    const section=experiments.find(el=>'#'+el.id===location.hash)||experiments[0];
-    if(section===active)return;
+    const hash=location.hash==='#robotics'?'#five-body':location.hash;
+    const section=experiments.find(el=>'#'+el.id===hash)||experiments[0];
+    if(section===active){views.get(active)();return}
     active?.dispatchEvent(new Event('leave'));
     active=section;
     experiments.forEach(el=>el.hidden=el!==section);
