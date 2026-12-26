@@ -12,9 +12,11 @@
 
 ## Overview
 
-This paper studies how much an individual fluid calculation can establish about a family of flows. It derives a logarithmic lower bound on the growth of accumulated two-component vorticity at finite-time breakdown for smooth, unforced periodic flows. The velocity estimate for the flow reported by Alpöge and Buckmaster gives a matching logarithmic upper bound. A small enough initial energy–enstrophy product bounds this control uniformly across a family.
+Paper 11 separates viscous loss from vortex stretching to certify a common window of smoothness from initial data for specified families of unforced periodic Navier–Stokes flows. A worked three-wave family passes the finite-window test where the all-time energy–enstrophy product test is inconclusive.
 
-Separating viscous loss from vortex stretching gives an initial-data test for smoothness through a specified observation window. A worked three-wave family satisfies the finite-window test even where the all-time energy–enstrophy product test is inconclusive. The paper also frames the question of what evidence would certify or refute such a guarantee for an entire family.
+The paper proves a logarithmic lower bound on the growth of accumulated two-component vorticity control at finite-time breakdown and derives a matching upper bound for the reported flow using Alpöge and Buckmaster's velocity estimate. A small enough initial energy–enstrophy product bounds the accumulated control uniformly across a family.
+
+The paper asks what evidence would suffice to certify or refute a guarantee for an entire family.
 
 ## Connected papers
 

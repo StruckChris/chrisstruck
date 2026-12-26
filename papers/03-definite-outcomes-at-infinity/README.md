@@ -10,11 +10,15 @@
 
 ## Abstract summary
 
-This paper investigates how an accumulating observation record can identify a definite binary outcome. In a classical model with a symmetric prior and conditionally independent observations having positive, distinguishable likelihoods, the conditional probability is a bounded martingale. Identifiability establishes convergence to the true binary endpoint, with equal endpoint probabilities inherited from the initial symmetry. Binary-probe and Gaussian examples illustrate finite-record posterior behavior and information-rate scaling. Independent repetitions of complete runs produce the fair endpoint records connected to the Bare Binary Biconditional; observations within one run remain a different object. The paper then uses Bauer and Bernard’s repeated quantum nondemolition measurement theorem as a quantum counterpart: under its nondegeneracy condition, pointer weights converge to endpoints whose probabilities are their initial weights. The value one half enters through the explicit symmetric premise. The simulations are classical comparisons, while the broader physical interpretation of observation and convergence remains the author’s separately stated quantum convergence conjecture.
+How can a probability converge to certainty about one of two outcomes as observations accumulate? This question motivated the series. Struck’s Quantum Convergence Conjecture proposes that observation may give this convergence physical significance, yielding a definite binary record while unconditioned behavior remains continuum-like.
+
+In the classical model, conditionally independent observations with positive, distinguishable likelihoods identify the true outcome. Its posterior probability approaches one almost surely. With a symmetric prior, each endpoint has probability one half across independent runs, producing the fair records described by the Bare Binary Biconditional. The binary-probe and Gaussian examples illustrate how quickly the classical posterior changes as evidence accumulates.
+
+Bauer and Bernard’s theorem for repeated quantum nondemolition measurement provides the quantum counterpart. Under its nondegeneracy condition, pointer weights converge to definite endpoints with probabilities given by the initial weights. The symmetric premise gives each endpoint probability one half in the paper’s two-outcome specialization.
 
 ## Place in the series
 
-Dynamic observation-record study connecting identifiable endpoint convergence with the binary measure foundation and an established repeated-measurement theorem.
+Develops the observation question that motivated the series and presents the Quantum Convergence Conjecture. The fair endpoint records connect the classical convergence result to Paper 1.
 
 ## Topics
 

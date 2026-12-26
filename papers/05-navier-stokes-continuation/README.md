@@ -10,11 +10,11 @@
 
 ## Abstract summary
 
-This expository note examines the two-component vorticity control selected in the earlier Matrix-of-Error analysis of three-dimensional Navier-Stokes. It recalls that the resulting continuation condition is the spatial-exponent-two case of the established Chae-Choe criterion and explains its appearance through the stretching estimate, interpolation, and Young’s inequality. The selected critical integral is not bounded by the usual energy estimate alone. The note then extends the enstrophy envelope to smooth forcing: forcing adds an inhomogeneous contribution while retaining the functional form of the stretching coefficient, although it changes the evolving field and its accumulated control. Accepting OpenAI’s reported periodic forced-breakdown theorem as a premise, the note shows that this integral must diverge at the singular horizon. Finite examples and a qualified scaling comparison explain the compatibility. The analysis does not establish class-wide finiteness for unforced initial data.
+Struck’s Matrix of Error analysis for three-dimensional Navier–Stokes selects two fixed components of vorticity and derives the associated fourth-power control integral from the vortex-stretching estimate using interpolation and Young’s inequality. The resulting continuation condition is the spatial-exponent-two case of the Chae–Choe criterion. Paper 5 extends the enstrophy envelope to smooth forcing. The force enters as an inhomogeneous term alongside the same stretching coefficient and can change both the vorticity and its accumulated control. Taking OpenAI’s reported periodic forced-breakdown theorem as a premise, Struck shows that the control integral must diverge at the singular time. Exact finite examples and a qualified scaling comparison illustrate this connection. Controlling the integral requires an estimate beyond the usual energy bound, and class-wide finiteness for unforced data remains an open question here.
 
 ## Place in the series
 
-Analytical companion clarifying the continuation condition’s established mathematical basis and its compatibility with a reported smoothly forced breakdown.
+Paper 5 extends the enstrophy envelope derived from Paper 4’s two-component Matrix of Error analysis to smooth forcing and applies it to the reported periodic forced-breakdown example.
 
 ## Topics
 
