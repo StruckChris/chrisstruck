@@ -1,7 +1,7 @@
 # Extended Relativity: Space, Time, and the Interpretation Behind Nonlinear Calculus
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 7 of 10  
+**Paper:** 7 of 12  
 **Document date:** 2026-09-09  
 **Pages:** 10  
 **Zenodo DOI:** [10.5281/zenodo.22682490](https://doi.org/10.5281/zenodo.22682490)

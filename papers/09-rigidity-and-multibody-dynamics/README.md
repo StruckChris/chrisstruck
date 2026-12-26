@@ -1,7 +1,7 @@
 # Nonlinear Calculus in Practice 2: Rigidity, Lebesgue, Solid Deformation, and Multibody Dynamics
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 9 of 10  
+**Paper:** 9 of 12  
 **Document date:** 2026-10-26  
 **Pages:** 36  
 **Zenodo DOI:** [10.5281/zenodo.23671648](https://doi.org/10.5281/zenodo.23671648)

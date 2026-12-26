@@ -1,7 +1,7 @@
 # Nonlinear Calculus in Practice: The Matrix of Error and Cross-System Integration
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 8 of 10  
+**Paper:** 8 of 12  
 **Document date:** 2026-10-09  
 **Pages:** 17  
 **Zenodo DOI:** [10.5281/zenodo.23343429](https://doi.org/10.5281/zenodo.23343429)
