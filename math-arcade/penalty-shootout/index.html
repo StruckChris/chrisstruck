@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1d38">
+  <title>Keeper Lab | Penalty Shootout</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-link.css">
+  <link rel="stylesheet" href="../league.css">
+  <script defer src="../league.js"></script>
+  <link rel="stylesheet" href="../match.css">
+  <script defer src="../match.js"></script>
+  <script defer src="penalties.js"></script>
+  <script defer src="stadium.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Lucide icons, see LICENSE.txt -->
+  <defs>
+    <path id="speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+    <g id="volume"><use href="#speaker"/><path d="M16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728"/></g>
+    <g id="muted"><use href="#speaker"/><path d="m16 9 6 6m0-6-6 6"/></g>
+    <path id="expand" d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+    <path id="shrink" d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>
+    <path id="restart" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/>
+    <g id="cross"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+    <g id="next"><path d="M5 12h14m-7-7 7 7-7 7"/></g>
+    <g id="pauseIcon"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></g>
+    <path id="play" d="m6 3 14 9-14 9z"/>
+    <path id="chart" d="M3 3v16a2 2 0 0 0 2 2h16M19 9l-5 5-4-4-3 3"/>
+  </defs>
+</svg>
+<main>
+  <section class="pitch" aria-label="Soccer pitch">
+    <canvas id="game" aria-label="View from behind the keeper. Space starts the shot. Use left, up or right to commit, or tap the corresponding part of the field."></canvas>
+    <header>
+      <h1><canvas id="logo" width="152" height="23" aria-label="Keeper Lab"></canvas></h1>
+      <div class="scoreboard" aria-live="polite">
+        <div class="score"><span>Saves</span> <b id="score">0</b></div>
+        <div class="score"><span>Shot</span> <b id="shot">1</b><small>/5</small></div>
+      </div>
+      <div class="tools">
+      <a class="arcade-home tool" href="../index.html" title="Math Arcade" aria-label="Math Arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
+        <button id="pauseGame" class="tool" title="Pause and rules" aria-label="Pause and rules"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pauseIcon"/></svg></button>
+        <button id="sound" class="tool" title="Mute sound" aria-label="Mute sound"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#volume"/></svg></button>
+        <button id="screen" class="tool" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+    </header>
+    <div id="verdict" role="status" hidden>
+      <canvas id="message" width="124" height="23"></canvas>
+      <span id="detail"></span>
+    </div>
+  </section>
+  <section class="console" aria-label="Goalkeeper controls">
+    <div class="controls">
+      <div class="round">
+        <h2>Round <span id="number">01</span>
+          <span id="history" aria-label="Shots in this round"><i></i><i></i><i></i><i></i><i></i></span>
+        </h2>
+        <button id="begin" title="Start penalty (Space)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg>
+          <span>Face kick</span>
+        </button>
+      </div>
+      <div class="keeper">
+        <h2><span><span class="long">Goal</span>keeper</span> <output id="status">Ready</output></h2>
+        <div class="choices">
+          <button data-side="-1" title="Dive left (A or left arrow)"><canvas width="62" height="45" aria-hidden="true"></canvas>Left</button>
+          <button data-side="0" title="Block center (S or up arrow)"><canvas width="62" height="45" aria-hidden="true"></canvas>Center</button>
+          <button data-side="1" title="Dive right (D or right arrow)"><canvas width="62" height="45" aria-hidden="true"></canvas>Right</button>
+        </div>
+      </div>
+      <div class="plot">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chart"/></svg> Shot map
+          <button id="replay" disabled title="Replay at half speed (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#restart"/></svg>Replay</button>
+        </h2>
+        <div class="analysis">
+          <canvas id="map" role="img" aria-label="Top view from the penalty spot to the goal"></canvas>
+          <div class="key">
+            <span>Forecast</span><span>Actual</span><span>Decision</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="menu" aria-labelledby="menu-title">
+  <button id="close" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg></button>
+  <h2 id="menu-title">Penalty shootout</h2>
+  <p id="record"></p>
+  <p>One move per kick. Dive left or right, or jump to block the center. A corner takes longer to reach than the middle.</p>
+  <p>The violet bar on the goal line shows where the shot could still finish, allowing for a small reading error. The white midpoint minimizes the worst distance to either end, but a dive also takes time. The bar freezes when you choose.</p>
+  <p>The <b>gold forecast</b> projects the direction measured over the first fifth of the shot. Two shots can start alike and finish on opposite sides. In later rounds they might bend the same way. The <strong>mint trail</strong> shows the true path. The <em>pink diamond</em> marks the ball when you chose.</p>
+  <p>In Solo, Left lean and Right lean favor a side without guaranteeing it. Double bluff adds a shared fake before two shots split. Once both kicks are in, Both paths overlays the earlier one in coral.</p>
+  <p>The Cup visits all three opponents. Save eight of fifteen shots to win. In Cup + OT, seven saves earns one extra kick to settle it.</p>
+  <p class="credit">Paper 13, Sections 2 and 8.3. The bend is an arcade example of reading a partial path, separate from the rolling-ball models in Place Kick.</p>
+  <div>
+    <button id="resume">Resume</button>
+    <button id="reset" title="Restart game" aria-label="Restart game"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#restart"/></svg></button>
+  </div>
+</dialog>
+</body>
+</html>
