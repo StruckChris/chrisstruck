@@ -1,7 +1,7 @@
 # Nonlinear Calculus and the Yang–Mills Mass Gap: Relating the Lattice Mass Estimate to OpenAI’s Continuum Construction
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 12 of 12  
+**Paper:** 12 of 13  
 **Document date:** December 2026  
 **PDF length:** 28 pages  
 **Zenodo DOI:** [10.5281/zenodo.25643468](https://doi.org/10.5281/zenodo.25643468)
