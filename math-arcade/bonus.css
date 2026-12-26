@@ -1,0 +1,14 @@
+#bonus,#challenge button{font:bold 15px Consolas,monospace;color:#10162f;background:#ffd362;box-shadow:0 3px #a96321;border:2px solid #ffedac;border-radius:5px;padding:7px 12px;cursor:pointer;pointer-events:auto}
+#bonus{position:absolute;z-index:2;left:50%;transform:translateX(-50%);white-space:nowrap}
+.pitch #bonus{top:24%}
+.pitch:has(#verdict[hidden]) #bonus,#play #bonus[hidden]{display:none}
+#play #bonus{bottom:calc(100% + 6px)}
+#challenge{background:#101f39;border:3px solid #89baf2;color:#f9fcff;max-height:94dvh;width:min(92%,390px);max-width:92%;padding:18px;border-radius:8px;text-align:center;margin:auto;overflow:auto;font:16px/1.32 system-ui,sans-serif}
+#challenge::backdrop{background:#070925c9}
+#challenge h2{font:bold 22px Consolas,monospace;color:#ffd362;text-transform:uppercase;margin:0}
+#challenge p{margin:12px 0}
+#challenge canvas{width:100%;height:auto;display:block}
+#challenge #answers{display:flex;gap:9px;justify-content:center;margin:14px 0}
+#challenge #back{background:#243963;color:white;box-shadow:none;border-color:#5478a2}
+#challenge #feedback{color:#89f6dc}
+@media(max-height:540px){#bonus{font-size:12px;padding:4px 7px}.pitch #bonus{top:32%;left:20%}#play #bonus{left:16%;bottom:4px}}

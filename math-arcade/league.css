@@ -1,0 +1,8 @@
+#tourScore,.tourFinish{background:#10182f;color:#fff1ca;border:2px solid #ffce68;border-radius:5px;font:bold 16px Consolas,monospace;text-align:center}
+#tourScore{position:fixed;bottom:1px;left:50%;transform:translateX(-50%);font-size:11px;border-width:1px;padding:1px 6px;pointer-events:none;z-index:5}
+dialog.tourFinish{width:min(330px,90vw);padding:25px;box-shadow:0 7px 0 #07091a}
+.tourFinish b{font-size:21px;color:#ffce68}
+dialog.tourFinish p{margin:18px auto;text-align:center}
+#tourScore[hidden]{display:none}
+.tourFinish a{display:inline-block;padding:12px;color:#13172c;text-decoration:none;background:#86f9cb;border-radius:4px}
+.tourFinish::backdrop{background:#090e2190}

@@ -1,0 +1,19 @@
+/* Return link shared by the five original cabinets. */
+.arcade-home{pointer-events:auto;display:inline-grid;place-items:center;color:#fff4dc;touch-action:manipulation}
+.arcade-home:focus-visible{outline:3px solid white;outline-offset:3px}
+.arcade-home:hover{filter:brightness(1.25)}
+nav .arcade-home{border:2px solid #797a9d;background:#151735ed;box-shadow:0 3px #08091c,inset 0 2px #ffffff19;border-radius:5px}
+header nav:has(.arcade-home){--cell:clamp(27px,4.1vw,41px);gap:clamp(4px,.55vw,8px)}
+header nav:has(.arcade-home)>:is(button,a){width:var(--cell);height:var(--cell)}
+header nav .arcade-home svg{width:54%;height:54%}
+@media(max-width:740px) and (min-height:541px),(max-aspect-ratio:10/13){
+  header nav:has(.arcade-home){--cell:clamp(28px,8.65vw,38px);gap:4px}
+  header nav:has(.arcade-home) svg{width:17px;height:17px}
+}
+@media(max-height:540px) and (min-aspect-ratio:10/13){
+  header nav:has(.arcade-home){--cell:clamp(23px,4.4vw,30px);gap:3px}
+}
+@media(max-width:365px){
+  .tools:has(.arcade-home){gap:4px}
+  .tools:has(.arcade-home) .tool{width:31px;height:31px}
+}
