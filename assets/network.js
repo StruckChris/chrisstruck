@@ -60,7 +60,7 @@
       title:'Function Theory', text:'Which questions can a record answer? Two systems can trace the same circle indefinitely. A push off the circle reveals a restoring interaction that the original paths concealed.',
       href:'papers/13-function-theory/index.html', chart:'attraction'},
     {id:'textbook', name:'F9', x:30, y:91, area:'field', book:true,
-      title:'Modern Mathematics · F9', text:'The textbook introduces the spectral gap as an energy difference between the vacuum and the first excitation.',
+      title:'Modern Mathematics · F9', text:'Modern Mathematics covers topics relevant to every branch of this network. Reading the book in full is recommended here as preparation for the Yang–Mills mass gap problem.',
       href:'Modern_Mathematics_v5.pdf', chart:'grid'}
   ];
   const nodes=new Map(entries.map(n=>[n.id,n]));
