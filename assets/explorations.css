@@ -102,6 +102,23 @@
 #five-body .plot {align-self:center}
 #five-body .reading-list dd {text-align:right}
 #five-body .outcome {min-height:4.5em}
+.fit-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:18px 0}
+.fit-comparison table {border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
+.fit-comparison caption {font-weight:700;text-align:left;padding:0 0 10px;font-size:17px}
+.fit-comparison th,.fit-comparison td {padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule)}
+.fit-comparison thead {background:#edf2f6}
+.fit-comparison th:first-child {text-align:left}
+.fit-comparison tbody th {font-weight:500}
+.fit-comparison td {font-weight:650}
+.fit-comparison p {font-size:16px;line-height:1.55;margin:10px 0 0}
+.fit-comparison strong {color:var(--teal)}
+@media (max-width:900px) {
+  .fit-comparison {grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:440px) {
+  .fit-comparison table {font-size:14px}
+  .fit-comparison th,.fit-comparison td {padding:8px 4px}
+}
 .five-reference,.five-method {font-size:15px;color:var(--quiet);margin:7px 0}
 .five-method summary {cursor:pointer;font-weight:650;color:var(--blue)}
 .five-method p,.five-reference {max-width:none}
