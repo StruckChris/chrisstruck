@@ -1,0 +1,156 @@
+/* Shared by the experiments and the paper network. */
+.charts, .network {
+  --blue:#075f94;
+  --teal:#00745f;
+  --rust:#ad431a;
+  --rule:#d6dee5;
+  --quiet:#40596b;
+  --ink:#172a3b;
+  font-variant-numeric:tabular-nums;
+}
+.charts h1 {font-size:2.5rem;letter-spacing:0;margin-top:26px}
+.charts h2, .network h2 {letter-spacing:0}
+.charts a:focus-visible,.charts button:focus-visible,.charts input:focus-visible,
+.network :focus-visible {outline:3px solid var(--rust);outline-offset:3px}
+.chart-nav {display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.chart-nav a {
+  color:var(--quiet);font-size:1rem;font-weight:650;text-decoration:none;
+  border-bottom:3px solid transparent;display:grid;place-items:center;padding:7px 6px;
+}
+.chart-nav a[aria-current] {border-color:var(--blue);color:var(--blue)}
+.chart-nav a:hover {background:#e9f0f6}
+.experiment h2 {margin:24px 0 15px}
+.experiment[hidden],.lab[hidden],.game-bridge img[hidden] {display:none}
+.lab,.graph-view {
+  display:grid;grid-template-columns:minmax(0,1.68fr) minmax(308px,1fr);
+  background:white;border-block:1px solid var(--rule);
+}
+.lab {min-height:352px;align-items:center}
+.plot {min-width:0;padding:10px 0}
+.plot svg {display:block;width:100%;height:320px;overflow:visible}
+.plot text {font-size:14px;font-family:inherit;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}
+.plot .minor {font-size:12px}
+.instruments {border-left:1px solid var(--rule);padding:18px 24px;display:grid;align-content:center;gap:12px;font-size:16px;line-height:1.45}
+.instruments label,.instruments .parameter {font-weight:600}
+.instruments label {display:flex;align-items:center;gap:8px;justify-content:space-between}
+.instruments output {font-weight:650;color:var(--blue)}
+.instruments input[type=range] {display:block;width:100%;accent-color:var(--blue);height:32px;margin:0;cursor:pointer}
+.instruments button,.network button {font:inherit;cursor:pointer;color:var(--ink)}
+.instruments button {padding:8px 12px;border:1px solid #9fb4c2;background:white;border-radius:5px;font-weight:600}
+.instruments button:hover {background:#f0f6fa}
+.instruments .act,.instruments [aria-pressed=true] {color:white;background:#12334b;border-color:#12334b}
+.instruments .act:hover,.instruments [aria-pressed=true]:hover {background:#075b8a}
+.switches {display:flex;gap:6px;flex-wrap:wrap}
+.switches button {flex:1;white-space:nowrap}
+.reading-list {margin:0}
+.reading-list div {display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.reading-list dd {margin:0;font-weight:700;white-space:nowrap}
+.outcome {font-size:15px;color:var(--quiet);min-height:3em}
+.meaning {max-width:none;margin:16px 0 8px}
+.research-links {font-size:15px;line-height:1.85;color:var(--quiet)}
+.research-links a {white-space:nowrap}
+.game-bridge {display:flex;align-items:center;gap:20px;margin-top:21px;padding:14px 0;border-block:1px solid var(--rule)}
+.game-bridge p {margin:0;font-size:17px;line-height:1.45;flex:1;max-width:49ch}
+.game-bridge img {display:block;width:165px;height:auto;border-radius:5px;image-rendering:pixelated}
+.game-bridge .button {margin-left:auto;text-align:center;font-size:16px}
+@media(max-width:820px){
+  .chart-nav {gap:6px}
+  .instruments {padding:14px}
+}
+@media(max-width:750px){
+  .charts h1 {font-size:2rem;margin:18px 0 14px}
+  .chart-nav {display:grid;grid-template-columns:repeat(3,1fr);gap:0 5px}
+  .chart-nav a {font-size:14px;line-height:1.25;min-height:44px;text-align:center;padding:5px 0}
+  .experiment h2 {font-size:1.35rem;margin:18px 0 12px}
+  .lab,.graph-view {grid-template-columns:minmax(0,1fr)}
+  .plot svg {height:254px}
+  .plot text {font-size:13px}
+  .instruments {border-left:0;border-top:1px solid var(--rule);gap:9px;padding:14px;font-size:15px}
+  .instruments button {min-height:44px}
+  .game-bridge {display:grid;grid-template-columns:minmax(95px,30%) 1fr;gap:12px}
+  .game-bridge img {width:100%}
+  .game-bridge p {font-size:16px}
+  .game-bridge .button {grid-column:1/-1;margin:0}
+}
+@media(max-width:375px){
+  .instruments {padding:10px}
+  .instruments button {padding-inline:7px}
+  .chart-nav a {font-size:13px}
+}
+@media print{
+  .instruments button,.chart-nav {display:none}
+  .lab,.graph-view {break-inside:avoid}
+}
+.instruments .params {display:grid;gap:10px}
+.params[hidden] {display:none}
+.experiment {scroll-margin-top:130px}
+.plot-key {display:flex;justify-content:center;gap:14px;font-size:14px;flex-wrap:wrap}
+.plot-key span::before {content:"";display:inline-block;width:13px;height:9px;background:var(--blue);margin-right:6px}
+.plot-key span:nth-child(2)::before {background:var(--teal)}
+.plot-key span:nth-child(3)::before {background:transparent;border-left:2px dashed var(--rust);width:2px;height:14px}
+
+/* Fixed node positions keep the branches in place as the selection changes. */
+.network {scroll-margin-top:14px}
+.network p {max-width:85ch}
+.network-line,.edge-key,.network-line label {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.network-line {justify-content:space-between;padding:5px 0 14px;color:var(--quiet);font-size:15px}
+.network-line select {border:1px solid #9fb4c2;border-radius:4px;background:white;font:inherit;color:var(--ink);padding:8px;max-width:100%}
+.edge-key {gap:6px 20px}
+.edge-key span::before {content:"";display:inline-block;margin:0 7px 4px 0;width:25px;border-top:2px solid #5e7587}
+.edge-key span:nth-child(2)::before {border-top-style:dashed}
+.edge-key span:nth-child(3)::before {border-top:3px dotted var(--rust)}
+.constellation {position:relative;height:570px;align-self:start;isolation:isolate}
+.constellation svg {position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.constellation path {stroke:#7b93a5;stroke-width:1.7;fill:none;vector-effect:non-scaling-stroke}
+.constellation path.idea {stroke-dasharray:6 5}
+.constellation path.question {stroke:var(--rust);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 6}
+.constellation path.faint {stroke:#e6ecf1}
+.constellation path.lit {stroke-width:3;stroke:var(--branch)}
+.node {
+  --branch:#5f4383;
+  position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;
+  color:var(--branch);text-decoration:none;line-height:1.2;font-size:16px;font-weight:700;
+  width:44px;height:44px;border-radius:50%;border:2px solid var(--branch);background:white;
+}
+.node[data-area="binary"] {--branch:var(--teal)}
+.node[data-area="fluid"] {--branch:var(--blue)}
+.node[data-area="field"] {--branch:var(--rust)}
+.node[data-area="physical"] {--branch:#7f570c}
+.node span {
+  position:absolute;top:calc(100% + 3px);font-size:13px;font-weight:650;white-space:nowrap;
+  background:white;color:var(--ink);padding:1px 3px;
+}
+.node.topic {width:auto;white-space:nowrap;border-radius:6px;font-size:15px;padding:0 14px}
+.node.topic,.node[aria-current],.node:hover,.node:focus-visible {background:var(--branch);color:white}
+.node.faint:not(:hover,:focus-visible) {--branch:#718394;background:#fafbfd;color:#50606e;border-color:#c9d5dc}
+.node.faint span {color:#596b7c}
+.node[aria-current] {outline:3px solid var(--branch);outline-offset:3px}
+.node:focus-visible {outline:3px solid #994e09;outline-offset:5px}
+.network-detail {padding:22px 24px;border-left:1px solid var(--rule);font-size:16px;line-height:1.5}
+.network-detail h3 {font-family:Georgia,serif;font-size:1.38rem}
+.network-detail p {margin:8px 0 14px}
+.network-detail .detail-label {color:var(--quiet);font-size:14px;font-weight:600;margin:0 0 6px}
+.network-detail ul {list-style:none;margin:14px 0 0;padding:0}
+.network-detail li {border-top:1px solid var(--rule);padding:8px 0;font-size:15px}
+.network-detail li a {font-weight:600}
+.network-detail .relation {display:inline-block;color:var(--quiet);font-size:13px;margin-left:4px}
+.network-detail .detail-links {display:flex;flex-wrap:wrap;gap:6px 15px;font-size:15px}
+.network-detail .reset-network {display:inline-block;margin-top:10px;font-size:15px}
+@media(max-width:920px){
+  .network-detail {padding:15px}
+  .node {width:40px;height:40px}
+  .node span {font-size:12px}
+}
+@media(max-width:750px){
+  .network-detail {border-left:0;border-top:1px solid var(--rule)}
+  .constellation {height:520px}
+  .edge-key {gap:6px 12px;font-size:13px}
+  .network-line {gap:10px}
+  .node.topic {font-size:14px;padding:0 9px}
+}
+@media(max-width:420px){
+  .node span {font-size:11px;padding-inline:1px}
+  .node {width:36px;height:36px;font-size:15px}
+  .node.topic {font-size:13px;padding:0 6px}
+  .network-line select {font-size:16px}
+}
