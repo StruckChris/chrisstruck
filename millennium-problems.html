@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Millennium Problems Across the Research Program | Christopher M. Struck</title>
-  <meta name="description" content="How Christopher M. Struck’s research connects Navier–Stokes continuation, computational certification, a Yang–Mills mass-gap estimate, and Riemann symmetry.">
+  <meta name="description" content="How Christopher M. Struck’s research connects Navier–Stokes continuation, computational certification, a Yang–Mills mass-gap estimate, binary symmetry, and convergence.">
   <meta name="author" content="Christopher M. Struck">
   <link rel="canonical" href="https://struckchris.github.io/chrisstruck/millennium-problems.html">
   <link rel="stylesheet" href="assets/site.css">
@@ -50,7 +50,7 @@
   <main id="content">
     <article class="paper-body">
       <h1>Millennium Problems Across the Research Program</h1>
-      <p>I originally proposed nonlinear calculus as a way to study nonlinear dynamical systems through linear algebra and recover the signed contributions to their behavior. Navier&ndash;Stokes and Yang&ndash;Mills became direct applications of the method. The broader work also led to a certification question related to P versus NP and connected binary symmetry to the role of &frac12; in the Riemann hypothesis.</p>
+      <p>I originally proposed nonlinear calculus as a way to study nonlinear dynamical systems through linear algebra and recover the signed contributions to their behavior. Navier&ndash;Stokes and Yang&ndash;Mills became direct applications of the method. The broader work also led to a certification question related to P versus NP and examined why &frac12; matters in binary symmetry, convergence, and quantum measurement.</p>
 
       <p>The research program starts with quantum binary measure and uses Lebesgue measure to explain how quantum measurement connects to calculus. Lebesgue integration also provides the basis for recovering signed contributions to nonlinear dynamics. The resulting nonlinear calculus method is applied to Navier&ndash;Stokes flows, quantum dynamics in Yang&ndash;Mills, and multibody systems in gravity and robotics. The full relativistic treatment of space and time guides the physical interpretation.</p>
       <p><a href="papers/08-nonlinear-calculus-in-practice/index.html">Paper 8</a> connects the earlier work and explains the nonlinear calculus method used across these applications. <a href="papers/09-rigidity-and-multibody-dynamics/index.html">Paper 9</a> carries the method into solid deformation and multibody dynamics, and <a href="papers/10-yang-mills-mass-gap/index.html">Paper 10</a> applies it to quantum color-field dynamics and the Yang&ndash;Mills mass-gap estimate. Modeling the same function in systems of different dimensions brings different interactions into view.</p>
@@ -121,8 +121,8 @@
       </section>
 
       <section aria-labelledby="riemann-heading">
-        <h2 id="riemann-heading">The Riemann Connection</h2>
-        <p>My foundational work on binary probability and quantum behavior established that <strong>½ is the only probability unchanged by exchanging the two outcome labels</strong>. The reflection of the zeta zeros fixes the same real coordinate. Papers 1&ndash;3 explain why &frac12; matters in the Riemann hypothesis and where the same symmetry appears in related settings. A proof of the hypothesis lies outside the scope of these three papers.</p>
+        <h2 id="riemann-heading">Why &frac12; Matters</h2>
+        <p>Papers 1&ndash;3 explore how a definite outcome can emerge from a continuum of possible probabilities. <strong>&frac12; is the unique probability unchanged when the two outcomes are exchanged.</strong> Fair binary records give rise to Lebesgue measure, connecting binary probability to integration. In the convergence models studied, a continuously varying probability can converge to 0 or 1 as the observation record grows without bound. With a symmetric starting point, the two limiting outcomes each have probability &frac12;. Together these results connect binary symmetry, quantum measurement, and calculus.</p>
         <table class="progression" aria-labelledby="riemann-heading">
           <thead>
             <tr><th scope="col">Paper</th><th scope="col">Contribution</th></tr>
@@ -130,19 +130,19 @@
           <tbody>
             <tr>
               <th scope="row"><a href="papers/01-bare-binary-biconditional/index.html">Paper 1</a></th>
-              <td>Connects binary exchange symmetry and half-probability to Lebesgue measure and quantum measurement.</td>
+              <td>Shows how exchange symmetry fixes the probability at &frac12; and how fair binary records give rise to Lebesgue measure.</td>
             </tr>
             <tr>
               <th scope="row"><a href="papers/02-binary-measure-and-spectral-statistics/index.html">Paper 2</a></th>
-              <td>Develops finite binary-measure constructions and compares arithmetic sign records with zeta-zero statistics.</td>
+              <td>Shows the binary-to-continuum measure correspondence at finite resolution and explores related arithmetic and spectral examples.</td>
             </tr>
             <tr>
               <th scope="row"><a href="papers/03-definite-outcomes-at-infinity/index.html">Paper 3</a></th>
-              <td>Examines how repeated observations can converge toward a definite binary outcome and relates that result to quantum measurement.</td>
+              <td>Studies convergence to definite binary outcomes at infinity and relates it to repeated quantum measurement.</td>
             </tr>
           </tbody>
         </table>
-        <p>Alpöge’s later Lean-verified proof uses this reflection in its final step, after excluding zeros to the right of ½, to place every nontrivial zero on the critical line. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean verification</a> · <a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Proof explanation</a></p>
+        <p>The Riemann hypothesis offers another example of midpoint symmetry. The nontrivial zeta zeros are symmetric about the line with real part &frac12;. Alpöge’s later Lean-verified proof uses that symmetry in its final step. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean verification</a> · <a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Proof explanation</a></p>
       </section>
     </article>
   </main>
