@@ -30,6 +30,7 @@ Foundational cross-system derivation and numerical-testing paper, including the 
 - [Paper 7: Extended Relativity: Space, Time, and the Interpretation Behind Nonlinear Calculus](../07-extended-relativity/README.md)
 - [Paper 8: Nonlinear Calculus in Practice: The Matrix of Error and Cross-System Integration](../08-nonlinear-calculus-in-practice/README.md)
 - [Paper 9: Nonlinear Calculus in Practice 2: Rigidity, Lebesgue, Solid Deformation, and Multibody Dynamics](../09-rigidity-and-multibody-dynamics/README.md)
+- [Paper 11: Nonlinear Calculus and the Navier–Stokes Equations: From Solving Individual Flows to Certifying Entire Families](../11-navier-stokes-flow-families/README.md)
 
 ## Cite this preprint
 

@@ -38,6 +38,7 @@ The central result of the resolved-volume comparison is the fully resolved matri
 - [Paper 5: Two-Component Continuation Control in Navier-Stokes: The Matrix-of-Error Framework and Smoothly Forced Breakdown](../05-navier-stokes-continuation/README.md)
 - [Paper 8: Nonlinear Calculus in Practice: The Matrix of Error and Cross-System Integration](../08-nonlinear-calculus-in-practice/README.md)
 - [Paper 10: Nonlinear Calculus in Practice III: Estimating the Yang–Mills Mass Gap Using a Quantum Color Field](../10-yang-mills-mass-gap/README.md)
+- [Paper 11: Nonlinear Calculus and the Navier–Stokes Equations: From Solving Individual Flows to Certifying Entire Families](../11-navier-stokes-flow-families/README.md)
 
 ## Cite this preprint
 

@@ -31,6 +31,7 @@ The GeV/c² conversion assumes a lattice spacing. The paper gives a separate phy
 - [Paper 7: Extended Relativity: Space, Time, and the Interpretation Behind Nonlinear Calculus](../07-extended-relativity/README.md)
 - [Paper 8: Nonlinear Calculus in Practice: The Matrix of Error and Cross-System Integration](../08-nonlinear-calculus-in-practice/README.md)
 - [Paper 9: Nonlinear Calculus in Practice 2: Rigidity, Lebesgue, Solid Deformation, and Multibody Dynamics](../09-rigidity-and-multibody-dynamics/README.md)
+- [Paper 12: Nonlinear Calculus and the Yang–Mills Mass Gap: Relating the Lattice Mass Estimate to OpenAI’s Continuum Construction](../12-yang-mills-spatial-refinement/README.md)
 
 ## Cite this preprint
 

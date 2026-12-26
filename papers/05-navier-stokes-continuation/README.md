@@ -29,6 +29,7 @@ Paper 5 extends the enstrophy envelope derived from Paper 4’s two-component Ma
 - [Paper 4: Nonlinear Calculus and Solving Three-Dimensional Navier-Stokes: Cross-System Derivation, Universal Matrix of Error, and Coordinate-Robust Validation](../04-nonlinear-calculus-and-navier-stokes/README.md)
 - [Paper 8: Nonlinear Calculus in Practice: The Matrix of Error and Cross-System Integration](../08-nonlinear-calculus-in-practice/README.md)
 - [Paper 9: Nonlinear Calculus in Practice 2: Rigidity, Lebesgue, Solid Deformation, and Multibody Dynamics](../09-rigidity-and-multibody-dynamics/README.md)
+- [Paper 11: Nonlinear Calculus and the Navier–Stokes Equations: From Solving Individual Flows to Certifying Entire Families](../11-navier-stokes-flow-families/README.md)
 
 ## Cite this preprint
 
