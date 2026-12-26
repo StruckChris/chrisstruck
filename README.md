@@ -10,7 +10,7 @@ How can an integration method connect binary probability, nonlinear fluid dynami
 
 My research examines these connections through nonlinear calculus and the Matrix of Error: a framework for identifying, retaining, and calculating physical contributions that a simpler description may omit. The methodology develops exact integral identities, closed-form results for specified systems, and explicit dynamical envelopes. Navier–Stokes provides a demanding stepping stone: the rigidity analysis develops its integrated balance into equality, stability, and threshold results. Richer physical models can become more tractable when their specified time dependence and constraints supply the structure needed to close and evaluate those calculations.
 
-The research develops through twelve connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field. Paper 11 returns to Navier–Stokes to study finite-window guarantees for families of flows. Paper 12 strengthens the Yang–Mills lattice bound and compares grids under spatial refinement.
+The research develops through twelve connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field. Paper 11 returns to Navier–Stokes and proves finite-window guarantees for specified families of flows. Paper 12 strengthens the Yang–Mills lattice bound and compares grids under spatial refinement.
 
 This repository provides an overview of the connections and direct links to the Zenodo preprints. The papers folder and index provides the same detail that can be found on Zenodo. [Read all twelve papers on the local GitHub website](https://struckchris.github.io/chrisstruck/)
 
@@ -28,15 +28,15 @@ This free textbook draws on published mathematics and physics from many authors 
 | --- | --- | --- |
 | 1 | Binary symmetry and Lebesgue measure | [10.5281/zenodo.21705119](https://doi.org/10.5281/zenodo.21705119) |
 | 2 | Binary measure, half-frequency, and spectral statistics | [10.5281/zenodo.22165136](https://doi.org/10.5281/zenodo.22165136) |
-| 3 | Definite outcomes and observation convergence | [10.5281/zenodo.22165280](https://doi.org/10.5281/zenodo.22165280) |
+| 3 | Definite outcomes at infinity and the Quantum Convergence Conjecture | [10.5281/zenodo.22165280](https://doi.org/10.5281/zenodo.22165280) |
 | 4 | Nonlinear calculus and three-dimensional Navier–Stokes | [10.5281/zenodo.22432312](https://doi.org/10.5281/zenodo.22432312) |
-| 5 | Navier–Stokes continuation and forced breakdown | [10.5281/zenodo.22680119](https://doi.org/10.5281/zenodo.22680119) |
+| 5 | Two-component vorticity control and smoothly forced breakdown | [10.5281/zenodo.22680119](https://doi.org/10.5281/zenodo.22680119) |
 | 6 | Gravitational density and physical correspondence | [10.5281/zenodo.22682488](https://doi.org/10.5281/zenodo.22682488) |
 | 7 | Relativity and the interpretation behind the methods | [10.5281/zenodo.22682490](https://doi.org/10.5281/zenodo.22682490) |
 | 8 | Methods bridge across Papers 1–7 | [10.5281/zenodo.23343429](https://doi.org/10.5281/zenodo.23343429) |
 | 9 | Rigidity, Lebesgue integration, and worked applications | [10.5281/zenodo.23671648](https://doi.org/10.5281/zenodo.23671648) |
 | 10 | Yang–Mills mass gap and quantum color-field energy | [10.5281/zenodo.24791558](https://doi.org/10.5281/zenodo.24791558) |
-| 11 | Navier–Stokes finite windows and certification of flow families | [10.5281/zenodo.25643356](https://doi.org/10.5281/zenodo.25643356) |
+| 11 | Finite-window guarantees and certification for Navier–Stokes flow families | [10.5281/zenodo.25643356](https://doi.org/10.5281/zenodo.25643356) |
 | 12 | Yang–Mills lattice bounds and spatial refinement | [10.5281/zenodo.25643468](https://doi.org/10.5281/zenodo.25643468) |
 
 ## The Matrix of Error and Nonlinear Integration
@@ -75,9 +75,9 @@ It distinguishes exact finite measure identities from asymptotic frequency state
 
 **[Definite Outcomes at Infinity: The Bare Binary Biconditional, Repeated QND Measurement, and the Quantum Convergence Conjecture](https://doi.org/10.5281/zenodo.22165280)**
 
-This paper examines how accumulating observations can drive conditional probability weights toward definite binary endpoints under stated identifiability conditions.
+Paper 3 asks how a growing observation record can turn a continuously varying probability into a definite binary outcome. Under the stated identifiability conditions, its classical model converges to the true binary endpoint. A symmetric prior gives the two endpoints equal probability across repeated runs. The paper proposes the Quantum Convergence Conjecture as a broader interpretation of observation.
 
-It connects the classical observation model to repeated quantum nondemolition measurement, separating the established convergence results from the remaining quantum-convergence conjecture.
+Bauer and Bernard's theorem on repeated quantum nondemolition measurement provides the quantum counterpart under its own hypotheses.
 
 ### Paper 4: Nonlinear Calculus and Three-Dimensional Navier–Stokes
 
@@ -93,11 +93,9 @@ The analysis connects that representation to a conditional smooth-continuation e
 
 **[Two-Component Continuation Control in Navier–Stokes: The Matrix-of-Error Framework and Smoothly Forced Breakdown](https://doi.org/10.5281/zenodo.22680119)**
 
-This companion paper concentrates on the continuation condition and its relationship to smoothly forced dynamics.
+Paper 5 explains how the Matrix of Error selects two-component vorticity control and extends the enstrophy envelope to smooth forcing. In the forced case, the estimate shows why the accumulated control integral must diverge at a singular horizon under the stated breakdown premise.
 
-It explains the analytical control quantity, how forcing enters the envelope, and what a reported finite-time breakdown implies for the relevant accumulated control integral.
-
-The comparison clarifies the distinction between a conditional continuation theorem and establishing its hypotheses across an entire solution class.
+The underlying continuation condition is the spatial-exponent-two case of the Chae–Choe criterion. Paper 5 uses OpenAI's reported periodic forced breakdown as the premise for applying its estimate.
 
 ### Paper 6: Gravitational Density and Physical Correspondence
 
@@ -161,7 +159,9 @@ The paper bounds the first excitation of a continuous-time pure SU(2) color fiel
 
 **[Nonlinear Calculus and the Navier–Stokes Equations: From Solving Individual Flows to Certifying Entire Families](https://doi.org/10.5281/zenodo.25643356)**
 
-The paper studies what a calculation for one fluid flow can establish about a family of flows. Separating viscous loss from vortex stretching gives conditions on the initial data that guarantee smoothness over a finite observation window. A worked three-wave family meets that test even where the all-time energy–enstrophy test is inconclusive. The paper also asks what evidence would certify a guarantee for the whole family.
+Paper 11 separates viscous loss from vortex stretching to certify a common window of smoothness from initial data for specified families of unforced periodic Navier–Stokes flows. A worked three-wave family passes the finite-window test where the all-time energy–enstrophy product test is inconclusive.
+
+The paper proves a logarithmic lower bound on the growth of accumulated two-component vorticity control at finite-time breakdown and derives a matching upper bound for the reported flow using Alpöge and Buckmaster's velocity estimate. A small enough initial energy–enstrophy product bounds the accumulated control uniformly across a family. The paper also asks what evidence would certify a guarantee for a whole family.
 
 [Read original post on Zenodo](https://doi.org/10.5281/zenodo.25643356) · [Read Local PDF](papers/11-navier-stokes-flow-families/Navier_Stokes_Finite_Windows_and_Flow_Families.pdf) · [Paper 11 page](https://struckchris.github.io/chrisstruck/papers/11-navier-stokes-flow-families/index.html)
 
@@ -192,7 +192,7 @@ Throughout the series, analytical identities, numerical examples, conditional re
 
 Start with Paper 8 for the practical method and its connections across the earlier research. Continue to Paper 9 for the mathematical developments and worked applications. Read Paper 10 for the quantum color-field calculation and its fixed-spacing mass-gap estimate. Continue with Paper 12 for the stronger lattice bound and the comparison across spatial resolutions.
 
-For the original three-dimensional fluid treatment, read Paper 4, followed by Paper 5 on continuation control. Paper 11 develops the finite-window guarantees and the certification question for flow families.
+For the original three-dimensional fluid treatment, read Paper 4, followed by Paper 5 on continuation control. Paper 11 proves finite-window guarantees from initial data and develops the certification question for flow families.
 
 Papers 1–3 develop the probability-and-measure foundations. Papers 6–7 develop the gravitational-density comparison and its relativistic interpretation.
 
