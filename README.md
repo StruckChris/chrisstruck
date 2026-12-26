@@ -1,18 +1,45 @@
 # Integrations in Nonlinear Calculus: Using Approaches for 3D Navier–Stokes to Evaluate and Estimate the Yang–Mills Mass Gap
 
-*Christopher M. Struck's preprints on the Matrix of Error, Lebesgue measure, rigidity, fluid dynamics, relativity, and quantum foundations.*
+*Pure mathematics and its applications to physics, from symmetry and measure to models of interacting systems.*
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)
 
+[Research homepage](https://struckchris.github.io/chrisstruck/) · [About Chris Struck](https://struckchris.github.io/chrisstruck/about.html) · [Interactive Charts](https://struckchris.github.io/chrisstruck/interactive-charts.html) · [Math Arcade](https://struckchris.github.io/chrisstruck/math-arcade/index.html)
+
 ![Mathematical illustration connecting fluid streamlines, an integration lattice, and a deformed volume mesh.](assets/nonlinear-calculus-cover.png)
 
-How can an integration method connect binary probability, nonlinear fluid dynamics, gravitational density, and the mechanics of interacting bodies?
+## World Modeling and Physics AI
 
-My research examines these connections through nonlinear calculus and the Matrix of Error: a framework for identifying, retaining, and calculating physical contributions that a simpler description may omit. The methodology develops exact integral identities, closed-form results for specified systems, and explicit dynamical envelopes. Navier–Stokes provides a demanding stepping stone: the rigidity analysis develops its integrated balance into equality, stability, and threshold results. Richer physical models can become more tractable when their specified time dependence and constraints supply the structure needed to close and evaluate those calculations.
+**What must a model preserve to predict how a physical system will respond to a change?**
+
+My research connects pure and applied mathematics, with a primary interest in fully relativistic physics. I study how to tell which interactions produce an observed effect. Function Theory asks what information an observation preserves. Nonlinear Calculus uses weighted integrals and the Matrix of Error to separate the contributions that a simpler model leaves out.
+
+In [Paper 9](https://struckchris.github.io/chrisstruck/papers/09-rigidity-and-multibody-dynamics/index.html), I tested whether changing the fitted masses could compensate for missing geometry. The controlled, noise-free experiments exposed two different errors:
+
+- **[Five-body gravity](https://struckchris.github.io/chrisstruck/interactive-charts.html#five-body).** Treating five blocks as point masses produced a maximum mass error of 3.205%. A quadrupole correction reduced it to 0.236%. Using the full volumes recovered the known masses within numerical resolution.
+- **[Five-body robotics](https://struckchris.github.io/chrisstruck/interactive-charts.html#robotics).** Refitting the masses improved the fit on one motion but increased the mechanical balance error on a new motion by 14.8% relative to the point model with the known masses.
+
+## Explore the Research
+
+Each of the seven interactive charts connects a research question to a paper and a playable example. The [Math Arcade](https://struckchris.github.io/chrisstruck/math-arcade/index.html) includes twelve browser games.
+
+| Research question | Papers | Interactive chart | Game |
+| --- | --- | --- | --- |
+| Which measurement separates two forces that fit the same observation? | 4, 8, 13 | [Matrix of Error](https://struckchris.github.io/chrisstruck/interactive-charts.html#matrix) | [Star Drift](https://struckchris.github.io/chrisstruck/math-arcade/star-drift/index.html) |
+| Can two systems trace the same circle but respond differently to a push? | 13 | [Attraction](https://struckchris.github.io/chrisstruck/interactive-charts.html#attraction) | [Hidden Attraction](https://struckchris.github.io/chrisstruck/math-arcade/hidden-attraction/index.html) |
+| Can a better fit give the wrong masses? | 9 | [Gravity](https://struckchris.github.io/chrisstruck/interactive-charts.html#five-body) and [robotics](https://struckchris.github.io/chrisstruck/interactive-charts.html#robotics) | [Space Salvage](https://struckchris.github.io/chrisstruck/math-arcade/space-salvage/index.html) |
+| How does a relativistic correction change the direction of closest approach? | 4, 13 | [Mercury](https://struckchris.github.io/chrisstruck/interactive-charts.html#mercury) | [Gold Rush](https://struckchris.github.io/chrisstruck/math-arcade/wandering-planet/index.html) |
+| How do stretching and viscous loss affect rotation over time? | 4, 5, 9, 11 | [Fluid flow](https://struckchris.github.io/chrisstruck/interactive-charts.html#flow) | [Escape the Vortex](https://struckchris.github.io/chrisstruck/math-arcade/escape-the-vortex/index.html) |
+| Can a finer grid reveal an excitation that costs less energy? | 10, 12 | [Refinement](https://struckchris.github.io/chrisstruck/interactive-charts.html#grid) | [Flux Runner](https://struckchris.github.io/chrisstruck/math-arcade/flux-runner/index.html) |
+| How do individual detections build a probability record? | 1, 2, 3 | [Detection](https://struckchris.github.io/chrisstruck/interactive-charts.html#detection) | [Dead Reckoning](https://struckchris.github.io/chrisstruck/math-arcade/dead-reckoning/index.html) |
+
+[Research questions and contributions](https://struckchris.github.io/chrisstruck/about.html#world-modeling) · [Research connections map](https://struckchris.github.io/chrisstruck/millennium-problems.html#research-network) · [Computational efficiency in simulation](https://struckchris.github.io/chrisstruck/about.html#computational-efficiency)
+
+## The Research Program
 
 The research develops through thirteen connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field. Paper 11 returns to Navier–Stokes and proves finite-window guarantees for specified families of flows. Paper 12 strengthens the Yang–Mills lattice bound and compares grids under spatial refinement. Paper 13 introduces Function Theory and uses worked examples to ask what information a representation preserves.
 
-This repository provides an overview of the connections and direct links to the Zenodo preprints. The papers folder and index provides the same detail that can be found on Zenodo. [Read all thirteen papers on the local GitHub website](https://struckchris.github.io/chrisstruck/)
+The [thirteen preprint pages](https://struckchris.github.io/chrisstruck/index.html#preprints-heading) include the abstracts, PDFs, Zenodo records and related demonstrations. The [World Modeling and Physics AI selection](https://struckchris.github.io/chrisstruck/index.html?topic=world-modeling#preprints-heading) groups the papers on dynamics, physical representation and model evaluation.
 
 [Millennium Problems Across the Research Program](https://struckchris.github.io/chrisstruck/millennium-problems.html)
 
@@ -46,7 +73,7 @@ In the Matrix-of-Error framework, "error" can represent a recoverable physical c
 
 That distinction matters. An omitted interaction may appear as a discrepancy in a prediction or become absorbed into an estimated parameter. Retaining its contribution explicitly makes it possible to investigate what produced the difference.
 
-The working process involves stating the governing relationships, performing the relevant integrations, assembling signed contribution terms, and checking the completed balance.
+The working process involves stating the governing relationships, performing the relevant integrations, assembling signed contribution terms, and checking the completed balance. A balance can close even when several combinations of contributions fit the data. In the [two-force example](https://struckchris.github.io/chrisstruck/interactive-charts.html#matrix), doubling the original reading adds no independent information. Reversing one force makes it possible to recover both.
 
 Integration by parts plays a central role. It transfers derivatives onto chosen test functions while preserving the boundary conditions and physical terms needed to interpret the result.
 
@@ -209,6 +236,6 @@ Papers 1–3 develop the probability-and-measure foundations. Papers 6–7 devel
 
 **Christopher M. Struck**
 
-Independent researcher working on nonlinear calculus, the Matrix of Error, fluid dynamics, relativity, and quantum foundations.
+Independent mathematics researcher and software developer working on Nonlinear Calculus, world modeling, fluid dynamics, relativity and quantum foundations.
 
 [ORCID: 0009-0009-4291-6782](https://orcid.org/0009-0009-4291-6782)

@@ -11,6 +11,10 @@
   <link rel="stylesheet" href="assets/explorations.css">
   <script defer src="assets/network.js"></script>
   <style>
+    .paper-body p,
+    .network > p {
+      max-width: none;
+    }
     .progression {
       width: 100%;
       border-collapse: collapse;
@@ -39,7 +43,6 @@
       font-weight: 750;
     }
     .program-topics dd {
-      max-width: 80ch;
       margin: 0.25rem 0 0;
     }
   </style>
@@ -54,7 +57,7 @@
       <h1>Millennium Problems Across the Research Program</h1>
       <p>I originally proposed nonlinear calculus as a way to study nonlinear dynamical systems through linear algebra and recover the signed contributions to their behavior. Navier&ndash;Stokes and Yang&ndash;Mills became direct applications of the method. The broader work also led to a certification question related to P versus NP and examined why &frac12; matters in binary symmetry, convergence, and quantum measurement.</p>
 
-      <p>The research program starts with quantum binary measure and uses Lebesgue measure to explain how quantum measurement connects to calculus. Lebesgue integration also provides the basis for recovering signed contributions to nonlinear dynamics. The resulting nonlinear calculus method is applied to Navier&ndash;Stokes flows, quantum dynamics in Yang&ndash;Mills, and multibody systems in gravity and robotics. The full relativistic treatment of space and time guides the physical interpretation.</p>
+      <p>The link from pure mathematics to physics begins with measure. Fair binary records, read as binary expansions, give the uniform measure on the unit interval. Lebesgue integration then lets us add signed contributions over a region of space and time. For a fluid, the contributions include vortex stretching and viscous loss. For a quantum field, the reference is the electric energy and the question is how magnetic interactions shift it. The relativistic treatment of space and time guides my physical interpretation.</p>
       <p><a href="papers/08-nonlinear-calculus-in-practice/index.html">Paper 8</a> connects the earlier work and explains the nonlinear calculus method used across these applications. <a href="papers/09-rigidity-and-multibody-dynamics/index.html">Paper 9</a> carries the method into solid deformation and multibody dynamics, and <a href="papers/10-yang-mills-mass-gap/index.html">Paper 10</a> applies it to quantum color-field dynamics and the Yang&ndash;Mills mass-gap estimate. Modeling the same function in systems of different dimensions brings different interactions into view.</p>
 
       <section aria-labelledby="progression-heading">
@@ -67,7 +70,7 @@
           <tbody>
             <tr>
               <th scope="row"><a href="papers/04-nonlinear-calculus-and-navier-stokes/index.html">Paper 4</a></th>
-              <td>Recovers the physical contributions governing nonlinear behavior.</td>
+              <td>Recovers the signed contributions of vortex stretching and viscous loss in the computed flows. The <a href="interactive-charts.html#flow">fluid balance</a> shows how they can cancel.</td>
             </tr>
             <tr>
               <th scope="row"><a href="papers/05-navier-stokes-continuation/index.html">Paper 5</a></th>
@@ -115,11 +118,11 @@
             </tr>
             <tr>
               <th scope="row"><a href="papers/12-yang-mills-spatial-refinement/index.html">Paper 12</a></th>
-              <td>Strengthens the lattice bound and compares finer grids on a common physical scale.</td>
+              <td>Strengthens the lattice bound and compares finer grids on a common physical scale. The <a href="interactive-charts.html#grid">refinement example</a> shows why following one loop can miss a lower energy.</td>
             </tr>
           </tbody>
         </table>
-        <p><a href="papers/06-gravitational-density/index.html">Paper 6</a> on gravitational density and <a href="papers/07-extended-relativity/index.html">Paper 7</a> on extended relativity connect to the Yang&ndash;Mills work at a high level.</p>
+        <p>The relativistic question starts where the excitation calculation leaves off. Given a population of massive states, how would its energy density change as space expands? <a href="papers/06-gravitational-density/index.html">Paper 6</a> compares density and stress under explicit assumptions. <a href="papers/07-extended-relativity/index.html">Paper 7</a> asks how spacetime geometry affects the travel time of light. An excitation energy alone does not determine the density of a population.</p>
       </section>
 
       <section aria-labelledby="riemann-heading">

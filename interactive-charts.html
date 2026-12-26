@@ -13,7 +13,7 @@
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header>
-    <p><a class="brand" href="index.html">Christopher M. Struck / Mathematics Preprints</a> · <a href="millennium-problems.html">Millennium Problems</a> · <a href="math-arcade/index.html" data-arcade>Math Arcade</a></p>
+    <p><a class="brand" href="index.html">Christopher M. Struck / Mathematics Preprints</a> · <a href="index.html">Back to main page</a> · <a href="millennium-problems.html">Millennium Problems</a> · <a href="math-arcade/index.html" data-arcade>Math Arcade</a></p>
   </header>
   <main id="content" class="charts">
     <h1>Interactive Charts</h1>
@@ -32,6 +32,7 @@
       <div class="lab" hidden></div>
       <p class="meaning">The closest point on an ellipse is its perihelion. On a fixed Newtonian orbit the planet returns to that point. When the orbit turns, the distance repeats but the direction changes.</p>
       <div class="research-links">Related research: <a href="papers/04-nonlinear-calculus-and-navier-stokes/index.html" title="Nonlinear Calculus and Solving Three-Dimensional Navier-Stokes: Cross-System Derivation, Universal Matrix of Error, and Coordinate-Robust Validation">Paper 4</a> · <a href="papers/13-function-theory/index.html" title="An Introduction to Function Theory: Nonlinear Calculus, Dimensional Representations, Reference Behavior, and the Recovery of Information">Paper 13</a> · <a href="millennium-problems.html#paper-13">Research network</a> · <a href="index.html#circle-mercury">From whole turns to Mercury’s orbit</a></div>
+      <div class="research-links">Relativistic interpretation: <a href="papers/07-extended-relativity/index.html">Paper 7 on light-travel delay</a></div>
       <aside class="game-bridge" aria-label="Related game">
         <img width="600" height="320" data-arcade data-preview="math-arcade/wandering-planet/preview.png" alt="" hidden>
         <p>The closest point has shifted. Where should you aim to catch the next asteroid?</p>
@@ -54,6 +55,7 @@
       <div class="lab" hidden></div>
       <p class="meaning">On the unit circle the two motions agree exactly. A push changes the radius. Only a system with a restoring interaction brings it back toward one.</p>
       <div class="research-links">Related research: <a href="papers/13-function-theory/index.html" title="An Introduction to Function Theory: Nonlinear Calculus, Dimensional Representations, Reference Behavior, and the Recovery of Information">Paper 13</a> · <a href="millennium-problems.html#paper-13">Research network</a></div>
+      <div class="research-links">A related identification problem: <a href="papers/06-gravitational-density/index.html">Paper 6 on matching densities and stresses</a></div>
       <aside class="game-bridge" aria-label="Related game">
         <img width="600" height="320" data-arcade data-preview="math-arcade/hidden-attraction/preview.png" alt="" hidden>
         <p>Both circles look alike. Give them a push and find the hidden pull.</p>
@@ -96,8 +98,32 @@
     <section id="five-body" class="experiment" aria-labelledby="five-question">
       <h2 id="five-question">Can a model fit the data and still get the masses wrong?</h2>
       <div class="lab" hidden></div>
-      <p class="meaning">Paper 9 tests five known masses in two ways. The gravity test uses the mutual pull between five blocks in different poses. The robotics test adds joint motion, inertia, external gravity and applied torques. In both, the model can compensate for missing geometry by changing the masses it estimates.</p>
-      <noscript><p>The largest mass error with point centers was 3.205% for gravity and 0.197% for robotics. A quadrupole correction reduced the gravity result to 0.236%. Full volumes recovered the masses to numerical precision in both tests.</p></noscript>
+      <p class="meaning">Paper 9 holds the five masses fixed in the reference system and changes how the fitted model represents each body. A model that ignores shape can compensate by assigning the wrong masses.</p>
+      <div class="fit-comparison">
+        <div>
+          <table>
+            <caption>Gravity: recovering five known masses</caption>
+            <thead><tr><th scope="col">Body model</th><th scope="col">Largest mass error</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Point centers</th><td>3.205%</td></tr>
+              <tr><th scope="row">With quadrupole correction</th><td>0.236%</td></tr>
+              <tr><th scope="row">Full volumes</th><td>Within numerical resolution</td></tr>
+            </tbody>
+          </table>
+          <p>The quadrupole correction accounts for shape and orientation. It reduced the largest mass error by <strong>about 93%</strong> across the five blocks.</p>
+        </div>
+        <div>
+          <table>
+            <caption>Robotics: mechanical balance error</caption>
+            <thead><tr><th scope="col">Point model</th><th scope="col">Training</th><th scope="col">New motion</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Known masses</th><td>0.001070%</td><td>0.001741%</td></tr>
+              <tr><th scope="row">Refitted masses</th><td>0.000685%</td><td>0.001998%</td></tr>
+            </tbody>
+          </table>
+          <p>Refitting the masses improved the training fit but raised the error on a second motion by <strong>14.8%</strong> relative to the known-mass point model. The largest mass error was 0.197%.</p>
+        </div>
+      </div>
       <details class="five-method">
         <summary>Test data and error measures</summary>
         <p>These are controlled, noise-free numerical tests in model units. The known masses, in order, are 0.4, 1.1, 0.7, 1.8 and 0.9. Each bar shows 100 × (fitted mass − known mass) / known mass. A positive value means the fit made the body too heavy. The largest error ignores the sign.</p>
