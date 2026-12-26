@@ -44,9 +44,118 @@
   width: 100%;
   max-width: none;
 }
+#circle-mercury {
+  --orbit-a:#05649b;
+  --orbit-b:#b04419;
+  --orbit-c:#087962;
+  --orbit-rule:#d6dee5;
+  margin:36px 0;
+  font-variant-numeric:tabular-nums;
+}
+#circle-mercury h2 {margin:0 0 14px;letter-spacing:0}
+#circle-mercury .orbit-figure {
+  background:white;
+  border-block:1px solid var(--orbit-rule);
+  padding:0 24px;
+}
+#circle-mercury .chapters {display:flex;gap:22px;border-bottom:1px solid var(--orbit-rule)}
+#circle-mercury button {
+  background:none;color:#40596b;border:0;cursor:pointer;
+  padding:0 4px;font:600 16px/1.3 system-ui,sans-serif;min-height:46px;
+}
+#circle-mercury .chapters button {border-bottom:3px solid transparent;padding-top:3px}
+#circle-mercury .chapters button[aria-pressed=true] {color:#075b8a;border-color:#075b8a}
+#circle-mercury button:hover {color:#00364f;background:#edf5f8}
+#circle-mercury :focus-visible {outline:3px solid #b04419;outline-offset:2px}
+#circle-mercury .motion {
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr);
+  align-items:center;gap:20px;
+}
+#orbit-plane {display:block;width:100%;height:350px}
+#circle-mercury .observations {padding:12px 0;line-height:1.45}
+#orbit-title {font:700 22px/1.25 Georgia,serif;margin:0 0 12px}
+#circle-mercury .reading {
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:8px;padding:8px 0;border-bottom:1px solid var(--orbit-rule);
+}
+#circle-mercury .reading b {white-space:nowrap}
+#circle-mercury .legend-icon {display:inline-block;width:23px;text-align:center;margin-right:5px}
+#orbit-note {color:#40596b;font-size:15px;margin-top:12px;min-height:3em}
+#circle-mercury .playback {
+  display:flex;align-items:center;gap:18px;padding:10px 0;
+  border-top:1px solid var(--orbit-rule);
+}
+#circle-mercury #orbit-play {
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  background:#12334b;color:white;border-radius:5px;min-width:100px;
+}
+#circle-mercury #orbit-play:hover {background:#075b8a}
+#orbit-play[aria-label="Pause animation"] .play-icon,
+#orbit-play[aria-label="Play animation"] .pause-icon {display:none}
+#orbit-timeline {flex:1;min-width:0;height:36px;cursor:pointer;accent-color:#075b8a;margin:0}
+#orbit-time {font-size:15px;white-space:nowrap;color:#40596b}
+#circle-mercury .explanation {max-width:none;margin:16px 0 0}
+@media (max-width:720px) {
+  #circle-mercury .orbit-figure {padding:0 12px}
+  #circle-mercury .motion {grid-template-columns:minmax(0,1fr);gap:0}
+  #orbit-plane {height:242px}
+  #circle-mercury .observations {font-size:15px;padding:4px 0 8px}
+  #orbit-title {font-size:19px;margin-bottom:4px}
+  #circle-mercury .reading {padding:4px 0}
+  #orbit-note {font-size:14px;margin-top:8px;min-height:3em}
+  #circle-mercury .chapters {display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  #circle-mercury button {padding-inline:1px;font-size:14px}
+  #circle-mercury #orbit-play {min-width:80px}
+  #circle-mercury .playback {gap:10px}
+  #orbit-time {font-size:13px}
+}
+@media (max-width:370px) {
+  #circle-mercury .orbit-figure {padding:0 7px}
+  #circle-mercury .chapters button {font-size:13px}
+  #circle-mercury .reading {font-size:14px}
+}
+@media print {
+  #circle-mercury .playback,#circle-mercury .chapters {display:none}
+  #circle-mercury {break-inside:avoid}
+}
 </style>
 </head><body><a class="skip" href="#content">Skip to content</a><header><p><a class="brand" href="index.html">Christopher M. Struck / Mathematics Preprints</a> · <a href="about.html">About Chris Struck</a> · <a href="millennium-problems.html">Millennium Problems</a> · <a href="futures-forecasting.html">Forecasting Dashboard</a> · <a href="math-arcade/index.html">Math Arcade</a> · <a href="Modern_Mathematics_v5.pdf">Modern Mathematics (PDF)</a> · <a href="#paper-10-calculations">Paper 10 Calculations</a></p></header>
-<main id="content"><p class="eyebrow">Research collection</p><h1>Integrations in Nonlinear Calculus: Using Approaches for 3D Navier–Stokes to Evaluate and Estimate the Yang–Mills Mass Gap</h1><p class="lead">Christopher M. Struck | Mathematics Preprints</p><img class="hero" src="assets/nonlinear-calculus-cover.png" alt="Fluid streamlines connected to an integration lattice and a deformed volume mesh." width="1774" height="887"><h2>Methods, connections, and applications</h2><p class="home-wide-copy">Nonlinear Calculus investigates how the behavior of complex systems can be understood by identifying and recovering the individual contributions that produce it. Beginning with binary probability, quantum measurement, and integration, this research program develops a shared mathematical approach to nonlinear dynamics, with applications ranging from fluid mechanics and multibody interactions to the Yang&ndash;Mills mass gap.</p><p class="home-wide-copy">Thirteen connected preprints develop a shared integration perspective and the Matrix of Error. Papers 1&ndash;3 connect fair binary records to Lebesgue measure and investigate how repeated observations can converge to definite outcomes, with a counterpart in quantum measurement. Paper 8 is the main methods bridge across the first seven papers; Paper 9 applies and develops those methods through rigidity, deformation, gravity, and multibody dynamics. Paper 10 applies the framework to excitation energy in a quantum color field. Paper 11 establishes finite-window smoothness guarantees for specified Navier&ndash;Stokes flow families from initial data. Paper 12 strengthens the lattice Yang&ndash;Mills bound and compares grids at different spatial resolutions. Paper 13 introduces Function Theory and asks what a representation preserves and what an additional observation can recover.</p><div class="links"><a class="button" href="papers/08-nonlinear-calculus-in-practice/index.html">Start with the methods bridge</a><a href="papers/09-rigidity-and-multibody-dynamics/index.html">Explore the worked applications</a><a href="millennium-problems.html">Millennium Problems</a><a href="math-arcade/index.html">Math Arcade</a></div><h2>The fully resolved contribution matrix</h2><p class="callout home-wide-copy">The <a href="papers/08-nonlinear-calculus-in-practice/index.html">Matrix of Error method</a> starts with a reference model for the system&rsquo;s expected behavior. It represents departures from that model as separate contributions, integrates each with its sign, and carries them together into the full balance. The matrix is fully resolved when those contributions account for the departure from the reference and close the balance. In <a href="papers/09-rigidity-and-multibody-dynamics/index.html">Paper 9&rsquo;s five-body gravity comparison</a>, retaining the full body volumes recovered the known masses within numerical resolution.</p><div class="preprint-list-heading">
+<main id="content"><p class="eyebrow">Research collection</p><h1>Integrations in Nonlinear Calculus: Using Approaches for 3D Navier–Stokes to Evaluate and Estimate the Yang–Mills Mass Gap</h1><p class="lead">Christopher M. Struck | Mathematics Preprints</p><img class="hero" src="assets/nonlinear-calculus-cover.png" alt="Fluid streamlines connected to an integration lattice and a deformed volume mesh." width="1774" height="887"><h2>Methods, connections, and applications</h2><p class="home-wide-copy">Nonlinear Calculus investigates how the behavior of complex systems can be understood by identifying and recovering the individual contributions that produce it. Beginning with binary probability, quantum measurement, and integration, this research program develops a shared mathematical approach to nonlinear dynamics, with applications ranging from fluid mechanics and multibody interactions to the Yang&ndash;Mills mass gap.</p><p class="home-wide-copy">Thirteen connected preprints develop a shared integration perspective and the Matrix of Error. Papers 1&ndash;3 connect fair binary records to Lebesgue measure and investigate how repeated observations can converge to definite outcomes, with a counterpart in quantum measurement. Paper 8 is the main methods bridge across the first seven papers; Paper 9 applies and develops those methods through rigidity, deformation, gravity, and multibody dynamics. Paper 10 applies the framework to excitation energy in a quantum color field. Paper 11 establishes finite-window smoothness guarantees for specified Navier&ndash;Stokes flow families from initial data. Paper 12 strengthens the lattice Yang&ndash;Mills bound and compares grids at different spatial resolutions. Paper 13 introduces Function Theory and asks what a representation preserves and what an additional observation can recover.</p><div class="links"><a class="button" href="papers/08-nonlinear-calculus-in-practice/index.html">Start with the methods bridge</a><a href="papers/09-rigidity-and-multibody-dynamics/index.html">Explore the worked applications</a><a href="millennium-problems.html">Millennium Problems</a><a href="math-arcade/index.html">Math Arcade</a></div><h2>The fully resolved contribution matrix</h2><p class="callout home-wide-copy">The <a href="papers/08-nonlinear-calculus-in-practice/index.html">Matrix of Error method</a> starts with a reference model for the system&rsquo;s expected behavior. It represents departures from that model as separate contributions, integrates each with its sign, and carries them together into the full balance. The matrix is fully resolved when those contributions account for the departure from the reference and close the balance. In <a href="papers/09-rigidity-and-multibody-dynamics/index.html">Paper 9&rsquo;s five-body gravity comparison</a>, retaining the full body volumes recovered the known masses within numerical resolution.</p>
+<section id="circle-mercury" aria-labelledby="orbit-heading">
+  <h2 id="orbit-heading">From whole turns to Mercury&rsquo;s orbit</h2>
+  <div class="orbit-figure" hidden>
+    <div class="chapters" role="group" aria-label="Choose a scene">
+      <button type="button">Turns</button>
+      <button type="button">Location</button>
+      <button type="button">Mercury</button>
+      <button type="button">Recovery</button>
+    </div>
+    <div class="motion">
+      <svg id="orbit-plane" role="img" aria-label="Three motions on the same circle"></svg>
+      <div class="observations">
+        <h3 id="orbit-title" aria-live="polite"></h3>
+        <div class="reading"><span></span><b></b></div>
+        <div class="reading"><span></span><b></b></div>
+        <div class="reading"><span></span><b></b></div>
+        <div id="orbit-note"></div>
+      </div>
+    </div>
+    <div class="playback">
+      <button type="button" id="orbit-play" aria-label="Play animation">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path class="play-icon" d="M5 3l16 9-16 9z"/>
+          <path class="pause-icon" d="M5 3h5v18H5zM14 3h5v18h-5z"/>
+        </svg>
+        <span>Play</span>
+      </button>
+      <input type="range" id="orbit-timeline" aria-label="Animation position" min="0" max="34" step="0.01" value="0">
+      <span id="orbit-time"></span>
+    </div>
+  </div>
+  <p class="explanation">On a circle, different turns can end at the same point. At each closest approach, Mercury returns to the same <em>distance</em> from the Sun, but the <a href="papers/13-function-theory/index.html">direction shifts</a>. Subtract the full turn predicted by the Newtonian ellipse. The angle left over is the <strong>advance of perihelion</strong>.</p>
+  <p class="explanation">The <a href="papers/04-nonlinear-calculus-and-navier-stokes/index.html">Nonlinear Calculus study</a> used weighted integrals of simulated positions to distinguish Newtonian gravity from the relativistic correction. In a separate simulation, we amplified the tiny correction, verified that the advance grew proportionally, then extrapolated back to normal strength. The result was <strong>43.07 arcseconds per century</strong>, compared with the established calculation of about <strong>42.98</strong>.</p>
+</section>
+<div class="preprint-list-heading">
   <h2 id="preprints-heading">All thirteen preprints</h2>
   <div class="preprint-topic-picker" id="preprint-topic-picker" hidden>
     <label for="preprint-topic">Filter by topic</label>
@@ -105,6 +214,182 @@
   </div>
 </section>
 </main><footer><p>Christopher M. Struck · <a href="https://orcid.org/0009-0009-4291-6782">ORCID 0009-0009-4291-6782</a> · <a href="./">Collection overview</a></p></footer>
+<script>
+(() => {
+ const root=document.getElementById('circle-mercury'),find=s=>root.querySelector(s);
+ const svg=find('#orbit-plane'),slider=find('#orbit-timeline'),play=find('#orbit-play');
+ const tabs=[...root.querySelectorAll('.chapters button')],rows=[...root.querySelectorAll('.reading')];
+ const tau=2*Math.PI,cos=Math.cos,sin=Math.sin;
+ const ink='#172a3b',bg='#fff',a='var(--orbit-a)',b='var(--orbit-b)',c='var(--orbit-c)';
+ const clamp=t=>Math.max(0,Math.min(t,1));
+ const signed=x=>Math.abs(x)<.005?'0.00':(x<0?'−':'+')+Math.abs(x).toFixed(2);
+ const names=['Signed turns at the finish','Position on the unit circle','Closest approach to the Sun','Relativistic advance'];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const duration=Number(slider.max);
+ let t=reduced.matches?1.75:0,playing=!reduced.matches,visible=false,previous=null,scene=-1,frame;
+ function render(){
+   const stage=t<8?0:t<15?1:t<26?2:3;
+   const W=svg.clientWidth,H=svg.clientHeight,R=Math.min((W-78)/2,(H-54)/2),cx=W/2,cy=H/2;
+   if(R<=0)return;
+   const X=x=>cx+R*x,Y=y=>cy-R*y;
+   let art='';
+   function line(x,y,u,v,col=ink,width=1,opacity=.3,dash=''){
+     art+='<line x1="'+X(x)+'" y1="'+Y(y)+'" x2="'+X(u)+'" y2="'+Y(v)+'" stroke="'+col+'" stroke-width="'+width+'" opacity="'+opacity+'" stroke-dasharray="'+dash+'"/>';
+   }
+   function label(x,y,text,size=13,dy=0){
+     art+='<text x="'+X(x)+'" y="'+(Y(y)+dy)+'" fill="'+ink+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central">'+text+'</text>';
+   }
+   function dot(x,y,r,col,border=bg){
+     art+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+r+'" fill="'+col+'" stroke="'+border+'" stroke-width="1.7"/>';
+   }
+   function path(get,n,col,width,opacity=1,dash=''){
+     const pts=[];
+     for(let j=0;j<=n;j++){const [x,y]=get(j/n);pts.push(X(x).toFixed(2)+','+Y(y).toFixed(2))}
+     art+='<polyline fill="none" stroke="'+col+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+opacity+'" stroke-dasharray="'+dash+'" points="'+pts.join(' ')+'"/>';
+   }
+   const polar=(v,r=1)=>[r*cos(v),r*sin(v)];
+   function read(i,key,value,icon,color){
+     const row=rows[i],mark=icon?'<span aria-hidden="true" class="legend-icon" style="color:'+color+'">'+icon+'</span>':'';
+     if(row.dataset.key!==key){row.firstElementChild.innerHTML=mark+key;row.dataset.key=key}
+     row.lastElementChild.textContent=value;
+   }
+   if(stage!==scene){
+     scene=stage;find('#orbit-title').textContent=names[stage];
+     tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===scene)));
+   }
+   if(stage<2){
+     for(let j=-3;j<=3;j++){
+       line(j/4,-1,j/4,1,ink,1,.07);line(-1,j/4,1,j/4,ink,1,.07);
+     }
+     line(-1.12,0,1.12,0);line(0,-1.08,0,1.08);
+     path(v=>polar(v*tau),144,ink,1.6,.45);
+     label(1+24/R,0,'x');label(0,1,'y',13,-15);
+     dot(0,0,3.5,ink);dot(1,0,4,bg,ink);
+   }
+   if(stage===0){
+     const f=clamp(t/7);
+     const tracks=[[1,a,'Counterclockwise','●'],[-1,b,'Clockwise','■'],[2,c,'Twice as fast','◆']];
+     tracks.forEach(([n,col,title,symbol],i)=>{
+       const v=tau*f*n;
+       const arc=Math.sign(n)*Math.min(Math.abs(v),1.45);
+       for(let k=0;k<12;k++)path(s=>polar(v-arc*(1-(k+s)/12)),4,col,3,.12+.075*k);
+       read(i,title,(n>0?'+':'−')+Math.abs(n),symbol,col);
+     });
+     if(f===1||f===0){
+       dot(1,0,10,bg,a);dot(1,0,6,bg,b);dot(1,0,3,c,c);
+       label(.62,.22,'(1, 0)');
+     }else tracks.forEach(([n,col],i)=>{
+       const [x,y]=polar(tau*f*n);
+       if(!i)dot(x,y,7,col);
+       else art+='<rect x="-6" y="-6" width="12" height="12" rx="1" transform="translate('+X(x)+' '+Y(y)+') rotate('+(i===2?45:0)+')" fill="'+col+'" stroke="'+bg+'" stroke-width="1.6"/>';
+     });
+     find('#orbit-note').textContent=f===1?'All three finish at (1, 0).':'Elapsed: '+Math.floor(f*100)+'% of the same interval';
+   }else if(stage===1){
+     const v=clamp((t-8)/6.5)*tau,x=cos(v),y=sin(v);
+     path(p=>polar(v*p,.27),72,a,2.2);
+     line(0,0,x,y,a,2,1);
+     line(x,0,x,y,ink,1.2,.55,'4 4');line(0,y,x,y,ink,1.2,.55,'4 4');
+     line(0,0,x,0,b,3.4,1);line(0,0,0,y,c,3.4,1);
+     dot(x,0,4,b);dot(0,y,4,c);dot(x,y,7,a);
+     read(0,'Angle',Math.round(360*v/tau)+'°','●',a);
+     read(1,'Horizontal x',signed(x),'━',b);read(2,'Vertical y',signed(y),'┃',c);
+     find('#orbit-note').textContent='Position: ('+signed(x)+', '+signed(y)+')';
+   }else if(stage===2){
+     // Schematic polar orbit, not the numerical data used for the estimate.
+     const e=.21*clamp((t-15)/1.4),cycles=2*clamp((t-16.4)/8.6);
+     const angle=cycles*Math.PI/10,f=cycles*tau;
+     const scale=1/(1+e),near=scale*(1-e);
+     const orbit=(v,turn)=>polar(v+turn,scale*(1-e*e)/(1+e*cos(v)));
+     const [x,y]=orbit(f,angle),[px,py]=polar(angle,near);
+     line(-1.05,0,1.05,0,ink,1,.28,'4 5');
+     if(angle>0)path(s=>orbit(tau*s,0),140,ink,1.6,.46,'5 5');
+     path(s=>orbit(tau*s,angle),140,a,2);
+     if(e>0){
+       line(0,0,near,0,ink,1.5,.65,'5 4');line(0,0,px,py,b,2.5,1);
+       path(s=>polar(s*angle,.32),36,b,2);
+       dot(near,0,5,bg,ink);dot(px,py,9,bg,b);
+     }
+     path(s=>{const k=Math.max(0,cycles-.15*(1-s));return orbit(tau*k,k*Math.PI/10)},36,a,3,.55);
+     dot(0,0,9,'#f3be45',ink);label(0,0,'Sun',12,21);
+     dot(x,y,6,a);if(e>0)label(Math.min(px+32/R,(cx-30)/R),py,'Closest',12,-20);
+     read(0,'Mercury','Orbit '+(cycles>1?2:1),'●',a);
+     read(1,'Initial direction','0°','┄',ink);
+     read(2,'Closest direction',e===0?'Not unique':(angle*360/tau).toFixed(1)+'°','○',b);
+     find('#orbit-note').textContent='Illustration only: the shift is magnified to 18° per orbit.';
+
+   }else{
+     // Both markers use the same magnified, explicitly labelled scale.
+     const left=38,right=W-38,at=v=>left+(v-42.90)/.25*(right-left);
+     const axis=H*.74;
+     function caption(x,y,text,size=13,anchor='middle'){
+       art+='<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+ink+'" font-size="'+size+'">'+text+'</text>';
+     }
+     caption(cx,.12*H,'Arcseconds per century',15);
+     for(let i=0;i<=5;i++){
+       const x=left+i*(right-left)/5;
+       art+='<path d="M'+x+' '+(.2*H)+' V'+axis+'" stroke="'+ink+'" opacity=".15"/>';
+       if(W>=355||i%2===0||i===5)caption(x,axis+21,(42.90+i*.05).toFixed(2),W<355?11:13);
+     }
+     art+='<path d="M'+left+' '+axis+' H'+right+'" stroke="'+ink+'" opacity=".55"/>';
+     const labels=['Simulation','Established'];
+     [43.07,42.98].forEach((v,i)=>{
+       const x=at(v),y=H*(.36+i*.27),col=i?c:a;
+       caption(left,y-13,labels[i],14,'start');
+       caption(x+13,y+5,v.toFixed(2),15,'start');
+       art+='<path d="M'+x+' '+y+' V'+axis+'" stroke="'+col+'" stroke-dasharray="4 4"/>';
+       art+=i?'<rect x="'+(x-6)+'" y="'+(y-6)+'" width="12" height="12" fill="'+col+'"/>':
+         '<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+col+'"/>';
+     });
+     read(0,'Scaled simulation','43.07″','●',a);
+     read(1,'Established calculation','42.98″','■',c);
+     read(2,'Difference','+0.09″');
+     find('#orbit-note').textContent='A check against theory, in arcseconds per century.';
+   }
+   svg.innerHTML=art;
+   svg.setAttribute('aria-label',names[stage]+'. '+rows.map(row=>row.firstElementChild.textContent+': '+row.lastElementChild.textContent).join(', '));
+   slider.value=t;
+   slider.setAttribute('aria-valuetext',names[stage]+', '+Math.floor(t)+' seconds');
+   find('#orbit-time').textContent='0:'+String(Math.floor(t)).padStart(2,'0')+' / 0:'+duration;
+ }
+ function tick(now){
+   if(previous===null)previous=now;
+   if(now-previous>=1000/30){
+     const wasResult=t>=26;
+     t=(t+Math.min(120,now-previous)/1000)%duration;
+     previous=now;
+     if(!wasResult||t<26||Math.floor(t)!==Math.floor(Number(slider.value)))render();
+     else slider.value=t;
+   }
+   frame=requestAnimationFrame(tick);
+ }
+ function sync(){
+   cancelAnimationFrame(frame);
+   previous=null;
+   const label=playing?'Pause':'Play';
+   play.querySelector('span').textContent=label;
+   play.setAttribute('aria-label',label+' animation');
+   if(playing&&visible&&!document.hidden)frame=requestAnimationFrame(tick);
+ }
+ function seek(seconds){
+   t=seconds;playing=false;sync();render();
+ }
+ play.onclick=()=>{playing=!playing;sync()};
+ slider.oninput=()=>seek(slider.valueAsNumber);
+ tabs.forEach((btn,i)=>btn.onclick=()=>{
+   t=playing?[0,8,15,26][i]:[1.75,8+6.5/6,25,26][i];
+   render();sync();
+ });
+ document.addEventListener('visibilitychange',sync);
+ reduced.addEventListener('change',()=>{if(reduced.matches)seek(t)});
+ find('.orbit-figure').hidden=false;
+ new ResizeObserver(render).observe(svg);
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   sync();
+ },{threshold:0.1}).observe(find('.orbit-figure'));
+ render();sync();
+})();
+</script>
 <script id="preprint-filter-script">
 (() => {
   const picker = document.getElementById("preprint-topic-picker");
