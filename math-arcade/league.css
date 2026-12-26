@@ -8,3 +8,5 @@ dialog.tourFinish p{margin:18px auto;text-align:center}
 .tourFinish .tourExit{display:block;width:fit-content;margin:8px auto -8px;color:#fff1ca;background:transparent;text-decoration:underline;text-underline-offset:3px}
 .tourFinish a:focus-visible{outline:2px solid #ffce68;outline-offset:2px}
 .tourFinish::backdrop{background:#090e2190}
+dialog a.researchLink{display:block;width:fit-content;max-width:100%;height:auto;min-height:0;margin:12px auto;padding:6px 0;color:#8df7df;background:none;border:0;box-shadow:none;font:600 15px/1.4 "Trebuchet MS",sans-serif;text-transform:none;text-decoration:underline;text-underline-offset:3px;touch-action:auto}
+dialog a.researchLink:focus-visible{outline:2px solid #ffce68;outline-offset:2px}

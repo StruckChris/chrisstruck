@@ -6,6 +6,35 @@ const league=(()=>{
     'clockwork','escape-the-vortex','penalty-shootout','star-drift','prime-race',
     'flux-runner','space-salvage','tidal-shift'];
   const id=location.pathname.split('/').at(-2);
+  // The local preview keeps the arcade and the research site in different folders.
+  const root=new URL('../',document.currentScript.src);
+  const site=root.protocol==='file:'&&root.pathname.endsWith('/2026-07-07/mat/projects/next-projects/')
+    ?new URL('../../../../2026-10-26/m/github/upload/',root):root;
+  for(const a of document.querySelectorAll('footer a[data-site]')){
+    a.href=new URL(a.dataset.site,site);
+  }
+  const companions={
+    'wandering-planet':['#notes','mercury',"Mercury's orbit"],
+    'dead-reckoning':['#notes','detection','Detection'],
+    'hidden-attraction':['#book','attraction','Restoring forces'],
+    'escape-the-vortex':['#rules','flow','Fluid rotation'],
+    'flux-runner':['#rules','grid','Grid refinement'],
+    'star-drift':['#rules','matrix','Missing forces'],
+    'space-salvage':['#rules','five-body','Five-body mass recovery'],
+    'place-kick':['#challenge',null,'Paper 13: The place kick']
+  };
+  // Cabinet rules and the Mystery Roll panel are built by later deferred scripts.
+  if(companions[id])document.addEventListener('DOMContentLoaded',()=>{
+    const [container,chart,label]=companions[id];
+    const link=document.createElement('a');
+    link.className='researchLink';
+    link.href=new URL(chart?'interactive-charts.html#'+chart:'papers/13-function-theory/index.html#place-kick',site);
+    link.textContent=chart?'Interactive chart: '+label:label;
+    link.target='_blank';
+    link.rel='noopener';
+    link.setAttribute('aria-label',link.textContent+' (opens in a new tab)');
+    document.querySelector(container).append(link);
+  });
   const key=name=>'math-arcade.best.'+name;
   function best(name){
     try{

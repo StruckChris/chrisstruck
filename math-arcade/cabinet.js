@@ -34,6 +34,12 @@ const guides=cartridge?cartridge.guide:clockwork?[
  'Power sets starting speed. In the scaling example stretching grows with the cube of power and loss with the square. Drive starts at power squared. Its square sets the budget rate, so the starting rate scales with the fourth power. This is separate from the stretch and loss factors. Crossing 100% ends the guarantee, not the game.'
 ];
 $('rules').innerHTML=guides.map(s=>'<p>'+s+'</p>').join('');
+// Start long guides at their heading, not the off-screen resume button.
+const guideTitle=notes.querySelector('h2');
+guideTitle.id='guideTitle';
+guideTitle.tabIndex=-1;
+guideTitle.autofocus=true;
+notes.setAttribute('aria-labelledby',guideTitle.id);
 worlds.title($('title'),title);
 function button(parent,id,label,text,act){
  const b=document.createElement('button');b.id=id;b.innerHTML=text;b.title=label;
@@ -47,7 +53,11 @@ function tone(f,high=false){
  o.connect(g).connect(audio.destination);o.start();o.stop(n+.2);
 }
 function pause(){
- held.clear();if(!notes.open)notes.showModal();
+ held.clear();
+ if(!notes.open){
+   notes.showModal();
+   notes.scrollTop=0;
+ }
 }
 const nav=document.querySelector('nav');
 button(nav,'guide','Pause and rules',icon('help'),pause);
