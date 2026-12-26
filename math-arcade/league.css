@@ -5,4 +5,6 @@ dialog.tourFinish{width:min(330px,90vw);padding:25px;box-shadow:0 7px 0 #07091a}
 dialog.tourFinish p{margin:18px auto;text-align:center}
 #tourScore[hidden]{display:none}
 .tourFinish a{display:inline-block;padding:12px;color:#13172c;text-decoration:none;background:#86f9cb;border-radius:4px}
+.tourFinish .tourExit{display:block;width:fit-content;margin:8px auto -8px;color:#fff1ca;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.tourFinish a:focus-visible{outline:2px solid #ffce68;outline-offset:2px}
 .tourFinish::backdrop{background:#090e2190}

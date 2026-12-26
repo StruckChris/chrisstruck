@@ -12,12 +12,12 @@ canvas,img{display:block;image-rendering:pixelated}
 #sky{position:fixed;inset:0;height:100%;width:100%;z-index:-1}
 main{width:min(1220px,94%,max(860px,calc(200vh - 500px)));margin:auto;padding:3vh 0 4vh}
 h1{margin:0 auto 3vh;width:min(95%,600px)}
-#logo{width:100%}
+#logo{width:100%;height:auto}
 nav{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 18px}
 a{color:inherit;text-decoration:none;background:#161939;box-shadow:0 5px #050619,0 8px var(--accent);border:3px solid #363954;border-radius:6px;overflow:hidden;transition:transform .16s,border-color .16s}
 a:hover,a:focus-visible{border-color:var(--accent);transform:translateY(-5px);outline:2px solid #0c0f22}
 a:active{transform:translateY(2px)}
-img{width:100%;aspect-ratio:600/320;border-bottom:2px solid #050619}
+nav img{width:100%;aspect-ratio:600/320;border-bottom:2px solid #050619}
 span{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;min-height:48px}
 svg{height:18px;width:18px;fill:var(--accent);flex-shrink:0}
 @media(max-width:970px){span{font-size:15px;padding:7px}svg{width:12px}}
@@ -41,7 +41,8 @@ footer a{--accent:#88f5db;color:var(--accent);display:inline-block;padding:9px 1
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <main>
-  <h1><canvas id="logo" aria-label="Math Arcade">Math Arcade</canvas></h1>
+  <!-- Original pixel lettering from worlds.title, independent of game scripts. -->
+  <h1><img id="logo" width="220" height="24" alt="Math Arcade" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAAAYCAYAAACRI5MjAAAE4UlEQVR4AeyYv44cRRjE2+SsyHkCwwMQkSMiAgiQeAJERsCbIEGIVvIbIDICBBISAQHoRIgBiczWWk7sYD211791T233/LFnbqZXY6lUXV9Vf93T3p69uzfC9m87ge0E7uwEqrpwb751/5gDp5Xzlqj17Qd/KM/1DKw/V/+76stz1MBVXTgO9PDfgyCgneUJpbq8FENz6RyNmaexgHaWJ3h9rFaPHLxPLpPWPI9OM7kxOTiXUQ0fVq0L5OCubOqRr4mrvHB+wLxJvV67nvu55u5f+/nPsf+qLxxvOw7Gtdd3b38acvB5nqFPqY4/F7M/Xx+N7+vjO3se7TnX9I/57FlqDj55WF4OY/P0oG9NXPWFG3vQX9/fhRy8j2fwS3X8udnXR5fWxXcem2e+z6Pu7Dm059D4zvgl9nwNunXhjk9/P64RFwf56OcQGvCmO/zxRRDQ8k5gYpNtaerw0j77KPHY/U2d931N3d/7ufb1C3qNn13tKd1u68KlRg1j3nzs1TV1+PObQ8gBH/ZMXx0fnut3I98XmnWd8Z09h/aca3Kw+2h8Z3xnz6E955pcTdy6cHxDrI0vDvThjyEIGBoLPfrw/bshh1OvZP6Txzf3BNoN9XO9VfP5575DB9pbA/XK4aJ/k1Utl1Vt/8l3QTgvH/NoPXsO+OotqFcO8k5gQqE/9imrDAWNG+R6q0aMPaLX9rllP+xP3LpwPMDaWBvNgTcenmvq/bwlruEE1va5ZT/p2bYu3PGXj49rQbrJi/Fv/4cgRGP/5T9BiPLWS/xTttG7D/8MOeCf5/ugmXvKeB0d/Vxv1U5zlSE/ljW3gXrlcNG/yapGVmPhrH39mPdyUcc8/Zy11gk0iHnkBbsftfdFX8zPFNbyOdY+0u21LlxqXOOY3/Gcp3pW74teqr+vj57qJwH6OS/1vFOtO2ef1oXjDbIG7nzof5+FIJRC8gR8jQW0szzB62h5AtpZnuB1tDwBPZY1VyjNkyfgayxEvX/wPAifvX8MQiy/JGWFl5XukbJCKSVPwNdYQDvLE6hrLKBfgdfwGWYP6fZbF46fOdfA6Sb7xkPf2OSc+/oP9b0veuj8vhz9nEvzyJX8Up2/sjp7nv7OnnNNX6+79r5ocl197u4zfPsHtq712K+4deGOX310XBLa0CA8fKf5K2WDGOZho7z1lKGgsRB1bz7mzqS5wrlgA3lCLI/uH+cVSb2FGOjtr6wQ89Du2ydBOHzwXhCo73+6FwTVukA+qLcQC0P3U+qttYXY7vz/V8pTP+d7Bkt+prV2ur3WhUuNbXw9J8A3A79rXc+T1fckrQu3++avsCSGHt/+75sglPLyBHyNBbSzPMHraHkC2lme4HW0PAE9ljVXKM2TJ+BrLKCddz/8GoRSXV4O5NVbQDvLE6hrLOR6qkYOVlaQ1wXyfbzkZ1prp/trXTh+NFiK041t4+lPoPRN53W+CZ1fd0feD8363h+/xJ4v6aU+z6yb7qt14VJjG1/PCeT+47NPtxVnP4EqL1zpjchpue+aHLy0zz5KPHZ/Y/Osy7wSew7tzHzq6BKTg0s5r5Oviau6cLypnTlwr5d0X/6ufNYp8avu3+fR3+tT6bn79+2T9Wvgqi5cDQe67XE7ga4T2C5c1+ls3nYCE5/A1V64ic9pa7edwCQn8AIAAP//m05B3gAAAAZJREFUAwBmMZ7lsiT9dQAAAABJRU5ErkJggg=="></h1>
   <div class="run"><a href="index.html" id="circuit" title="Play three random games for up to 300 points">Play circuit</a><button id="showBook">Local bests</button></div>
   <dialog id="book">Local bests<div id="records"></div><form method="dialog"><button>Close</button></form></dialog>
   <nav aria-label="Games">
@@ -60,10 +61,8 @@ footer a{--accent:#88f5db;color:var(--accent);display:inline-block;padding:9px 1
   </nav>
   <footer><a href="https://struckchris.github.io/chrisstruck/">&larr; Mathematics Preprints</a></footer>
 </main>
-<script src="league.js"></script>
-<script src="worlds.js"></script>
+<script defer src="league.js"></script>
 <script>
-worlds.title(document.getElementById('logo'),'MATH ARCADE');
 function night(){
  const sky=document.getElementById('sky'),c=sky.getContext('2d');
  const w=sky.width=Math.ceil(innerWidth/3),h=sky.height=Math.ceil(innerHeight/3);

@@ -41,7 +41,8 @@ const league=(()=>{
     const dialog=document.createElement('dialog');
     dialog.className='tourFinish';
     dialog.innerHTML='<b>'+(last?'Circuit complete':'Circuit '+scores.length+' / 3')+'</b><p>+'+scores.at(-1)+' &nbsp; | &nbsp; '+total()+' points</p>'+
-      '<a href="../'+(last?'index.html':link(route,scores))+'">'+(last?'Back to arcade':'Next game')+'</a>';
+      '<a href="../'+(last?'index.html':link(route,scores))+'">'+(last?'Back to arcade':'Next game')+'</a>'+
+      (last?'':'<a class="tourExit" href="../index.html">Exit Circuit</a>');
     dialog.oncancel=e=>e.preventDefault();
     window.addEventListener('keydown',e=>e.stopPropagation(),true);
     document.body.append(dialog);dialog.showModal();
