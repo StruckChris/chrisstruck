@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1d38">
+  <title>Kick Lab | Place kick</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-link.css">
+  <link rel="stylesheet" href="../league.css">
+  <script defer src="../league.js"></script>
+  <link rel="stylesheet" href="../match.css">
+  <script defer src="../match.js"></script>
+  <script defer src="stadium.js"></script>
+  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="../bonus.css">
+  <script defer src="../bonus.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Lucide icons, see LICENSE.txt -->
+  <defs>
+    <path id="speaker" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/>
+    <g id="volume"><use href="#speaker"/><path d="M16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728"/></g>
+    <g id="muted"><use href="#speaker"/><path d="m16 9 6 6m0-6-6 6"/></g>
+    <path id="expand" d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+    <path id="shrink" d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>
+    <path id="restart" d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/>
+    <path id="bolt" d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+    <path id="left" d="m15 18-6-6 6-6"/><path id="right" d="m9 18 6-6-6-6"/>
+    <path id="chart" d="M3 3v16a2 2 0 0 0 2 2h16M19 9l-5 5-4-4-3 3"/>
+  </defs>
+</svg>
+<main>
+  <section class="pitch" aria-label="Soccer pitch">
+    <canvas id="game" aria-label="Aim a ground shot. Hold and release on the pitch, or use left and right arrows and hold Space to kick."></canvas>
+    <header>
+      <h1><canvas id="logo" width="128" height="23" aria-label="Kick Lab"></canvas></h1>
+      <div class="scoreboard" aria-live="polite">
+        <div class="score"><span>Goals</span> <b id="score">0</b></div>
+        <div class="score"><span>Shot</span> <b id="shot">1</b><small>/5</small></div>
+      </div>
+      <div class="tools">
+      <a class="arcade-home tool" href="../index.html" title="Math Arcade" aria-label="Math Arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
+        <button id="reset" class="tool" title="Restart round" aria-label="Restart round"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#restart"/></svg></button>
+        <button id="sound" class="tool" title="Mute sound" aria-label="Mute sound"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#volume"/></svg></button>
+        <button id="screen" class="tool" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+    </header>
+    <div class="aim">
+      <button id="aimL" title="Aim left" aria-label="Aim left"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#left"/></svg></button>
+      <button id="aimR" title="Aim right" aria-label="Aim right"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#right"/></svg></button>
+    </div>
+    <button id="bonus">Mystery roll</button>
+    <div id="verdict" role="status" hidden>
+      <canvas id="message" width="140" height="23"></canvas>
+      <span id="detail"></span>
+    </div>
+  </section>
+  <section class="console" aria-label="Shot controls">
+    <div class="controls">
+      <div class="power">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bolt"/></svg> Power <output id="percent">0%</output></h2>
+        <div class="track"><div id="charge"></div></div>
+        <button type="button" id="kick">Hold to kick</button>
+      </div>
+      <div class="plot">
+        <h2><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#chart"/></svg> Ball speed <span class="unit">m/s</span>
+          <span id="formula"></span>
+        </h2>
+        <canvas id="graph" role="img" aria-label="Speed in metres per second versus time in seconds"></canvas>
+      </div>
+      <div class="model">
+        <h2>Roll model</h2>
+        <div class="laws">
+          <button id="linear" aria-pressed="true"><canvas width="34" height="22"></canvas>Linear</button>
+          <button id="exponential" aria-pressed="false"><canvas width="34" height="22"></canvas>Exponential</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
