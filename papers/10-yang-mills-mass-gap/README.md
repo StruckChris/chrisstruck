@@ -1,7 +1,7 @@
 # Nonlinear Calculus in Practice III: Estimating the Yang–Mills Mass Gap Using a Quantum Color Field
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 10 of 10  
+**Paper:** 10 of 12  
 **Document date:** 3 December 2026  
 **PDF length:** 40 pages  
 **Zenodo DOI:** [10.5281/zenodo.24791558](https://doi.org/10.5281/zenodo.24791558)
