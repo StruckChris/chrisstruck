@@ -10,9 +10,9 @@ How can an integration method connect binary probability, nonlinear fluid dynami
 
 My research examines these connections through nonlinear calculus and the Matrix of Error: a framework for identifying, retaining, and calculating physical contributions that a simpler description may omit. The methodology develops exact integral identities, closed-form results for specified systems, and explicit dynamical envelopes. Navier–Stokes provides a demanding stepping stone: the rigidity analysis develops its integrated balance into equality, stability, and threshold results. Richer physical models can become more tractable when their specified time dependence and constraints supply the structure needed to close and evaluate those calculations.
 
-The research develops through twelve connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field. Paper 11 returns to Navier–Stokes and proves finite-window guarantees for specified families of flows. Paper 12 strengthens the Yang–Mills lattice bound and compares grids under spatial refinement.
+The research develops through thirteen connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field. Paper 11 returns to Navier–Stokes and proves finite-window guarantees for specified families of flows. Paper 12 strengthens the Yang–Mills lattice bound and compares grids under spatial refinement. Paper 13 introduces Function Theory and uses worked examples to ask what information a representation preserves.
 
-This repository provides an overview of the connections and direct links to the Zenodo preprints. The papers folder and index provides the same detail that can be found on Zenodo. [Read all twelve papers on the local GitHub website](https://struckchris.github.io/chrisstruck/)
+This repository provides an overview of the connections and direct links to the Zenodo preprints. The papers folder and index provides the same detail that can be found on Zenodo. [Read all thirteen papers on the local GitHub website](https://struckchris.github.io/chrisstruck/)
 
 [Millennium Problems Across the Research Program](https://struckchris.github.io/chrisstruck/millennium-problems.html)
 
@@ -38,6 +38,7 @@ This free textbook draws on published mathematics and physics from many authors 
 | 10 | Yang–Mills mass gap and quantum color-field energy | [10.5281/zenodo.24791558](https://doi.org/10.5281/zenodo.24791558) |
 | 11 | Finite-window guarantees and certification for Navier–Stokes flow families | [10.5281/zenodo.25643356](https://doi.org/10.5281/zenodo.25643356) |
 | 12 | Yang–Mills lattice bounds and spatial refinement | [10.5281/zenodo.25643468](https://doi.org/10.5281/zenodo.25643468) |
+| 13 | Function Theory, representations, and information recovery | [10.5281/zenodo.25648015](https://doi.org/10.5281/zenodo.25648015) |
 
 ## The Matrix of Error and Nonlinear Integration
 
@@ -173,6 +174,16 @@ The paper strengthens Paper 10's lower bound for the energy required to excite a
 
 [Read original post on Zenodo](https://doi.org/10.5281/zenodo.25643468) · [Read Local PDF](papers/12-yang-mills-spatial-refinement/Yang_Mills_Excitations_and_Spatial_Refinement.pdf) · [Paper 12 page](https://struckchris.github.io/chrisstruck/papers/12-yang-mills-spatial-refinement/index.html)
 
+### Paper 13: An Introduction to Function Theory
+
+**[An Introduction to Function Theory: Nonlinear Calculus, Dimensional Representations, Reference Behavior, and the Recovery of Information](https://doi.org/10.5281/zenodo.25648015)**
+
+This paper introduces Function Theory as a way to classify mathematical questions by the possible systems, the information an observation preserves, and the quantity to be recovered. A circle shows how a record can reveal winding or rotation without revealing how strongly the system would return after a displacement. The paper derives a sharp condition for recovering winding from position samples and examines how integration can hide variation within a window.
+
+Worked examples show how to choose an observation that separates possibilities. An off-orbit displacement reveals the return coefficient of a limit cycle. Changes in Mercury's distance from the Sun help distinguish Newtonian and relativistic contributions in an earlier orbital calculation. Two models of a soccer place kick give the same total distance, while a speed reading after four seconds distinguishes the two laws. Nonlinear Calculus then gives a way to recover signed contributions to departures from a reference.
+
+[Read original post on Zenodo](https://doi.org/10.5281/zenodo.25648015) · [Read Local PDF](papers/13-function-theory/An_Introduction_to_Function_Theory.pdf) · [Paper 13 page](https://struckchris.github.io/chrisstruck/papers/13-function-theory/index.html)
+
 ## Futures Forecasting Dashboard
 
 This seven-stage study tests whether PCA, ARIMA, and weak-form integration can improve rolling forecasts for five futures markets. The dashboard compares forecasts with carrying the last settlement forward and shows where the methods helped and where they fell short.
@@ -190,7 +201,7 @@ Throughout the series, analytical identities, numerical examples, conditional re
 
 ## Where to Begin
 
-Start with Paper 8 for the practical method and its connections across the earlier research. Continue to Paper 9 for the mathematical developments and worked applications. Read Paper 10 for the quantum color-field calculation and its fixed-spacing mass-gap estimate. Continue with Paper 12 for the stronger lattice bound and the comparison across spatial resolutions.
+Start with Paper 8 for the practical method and its connections across the earlier research. Continue to Paper 9 for the mathematical developments and worked applications. Read Paper 13 for an introduction to choosing representations and observations that make each contribution recoverable. Read Paper 10 for the quantum color-field calculation and its fixed-spacing mass-gap estimate. Continue with Paper 12 for the stronger lattice bound and the comparison across spatial resolutions.
 
 For the original three-dimensional fluid treatment, read Paper 4, followed by Paper 5 on continuation control. Paper 11 proves finite-window guarantees from initial data and develops the certification question for flow families.
 
