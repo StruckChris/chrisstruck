@@ -92,18 +92,57 @@
           <dt>P versus NP</dt>
           <dd>Use families of Navier–Stokes flows to investigate the relationship between computing a result and efficiently checking a certificate for it. <a href="papers/11-navier-stokes-flow-families/index.html">Paper 11</a> asks what such a certificate would have to establish across a family of flows.</dd>
 
-          <dt id="yang-mills">Yang–Mills</dt>
-          <dd>Use signed integration to investigate how interacting fields carry and exchange energy, and use a Hamiltonian bound to estimate the mass gap.
-            <p>Start with <a href="Modern_Mathematics_v5.pdf">Modern Mathematics</a> (F9) for the spectral-gap question, then read <a href="papers/10-yang-mills-mass-gap/index.html">Paper 10</a> for the estimate and supporting calculations. <a href="papers/12-yang-mills-spatial-refinement/index.html">Paper 12</a> strengthens that lattice bound and compares finer grids on a common physical scale.</p>
-            <p><a href="papers/06-gravitational-density/index.html">Paper 6</a> on gravitational density and <a href="papers/07-extended-relativity/index.html">Paper 7</a> on extended relativity connect to the Yang&ndash;Mills work at a high level.</p>
-          </dd>
-
-          <dt>Riemann</dt>
-          <dd>
-            <p>My foundational work on binary probability and quantum behavior established that <strong>½ is the only probability unchanged by exchanging the two outcome labels</strong>. The reflection of the zeta zeros fixes the same real coordinate. Papers 1&ndash;3 explain why &frac12; matters in the Riemann hypothesis and where the same symmetry appears in related settings. A proof of the hypothesis lies outside the scope of these three papers. <a href="papers/01-bare-binary-biconditional/index.html">Paper 1</a> &middot; <a href="papers/02-binary-measure-and-spectral-statistics/index.html">Paper 2</a> &middot; <a href="papers/03-definite-outcomes-at-infinity/index.html">Paper 3</a></p>
-            <p>Alpöge’s later Lean-verified proof uses this reflection in its final step, after excluding zeros to the right of ½, to place every nontrivial zero on the critical line. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean verification</a> · <a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Proof explanation</a></p>
-          </dd>
         </dl>
+      </section>
+
+      <section id="yang-mills" aria-labelledby="yang-mills-heading">
+        <h2 id="yang-mills-heading">The Yang&ndash;Mills Mass-Gap Progression</h2>
+        <p>This work uses signed integration to investigate how interacting fields carry and exchange energy, and uses a Hamiltonian bound to estimate the mass gap.</p>
+        <table class="progression" aria-labelledby="yang-mills-heading">
+          <thead>
+            <tr><th scope="col">Source</th><th scope="col">Contribution</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="Modern_Mathematics_v5.pdf">Modern Mathematics (F9)</a></th>
+              <td>Introduces the spectral-gap question and the energy difference between the vacuum and the first excitation.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="papers/10-yang-mills-mass-gap/index.html">Paper 10</a></th>
+              <td>Estimates the mass gap from a lower bound on the least excitation energy of an interacting quantum color field on a spatial lattice.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="papers/12-yang-mills-spatial-refinement/index.html">Paper 12</a></th>
+              <td>Strengthens the lattice bound and compares finer grids on a common physical scale.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p><a href="papers/06-gravitational-density/index.html">Paper 6</a> on gravitational density and <a href="papers/07-extended-relativity/index.html">Paper 7</a> on extended relativity connect to the Yang&ndash;Mills work at a high level.</p>
+      </section>
+
+      <section aria-labelledby="riemann-heading">
+        <h2 id="riemann-heading">The Riemann Connection</h2>
+        <p>My foundational work on binary probability and quantum behavior established that <strong>½ is the only probability unchanged by exchanging the two outcome labels</strong>. The reflection of the zeta zeros fixes the same real coordinate. Papers 1&ndash;3 explain why &frac12; matters in the Riemann hypothesis and where the same symmetry appears in related settings. A proof of the hypothesis lies outside the scope of these three papers.</p>
+        <table class="progression" aria-labelledby="riemann-heading">
+          <thead>
+            <tr><th scope="col">Paper</th><th scope="col">Contribution</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="papers/01-bare-binary-biconditional/index.html">Paper 1</a></th>
+              <td>Connects binary exchange symmetry and half-probability to Lebesgue measure and quantum measurement.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="papers/02-binary-measure-and-spectral-statistics/index.html">Paper 2</a></th>
+              <td>Develops finite binary-measure constructions and compares arithmetic sign records with zeta-zero statistics.</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="papers/03-definite-outcomes-at-infinity/index.html">Paper 3</a></th>
+              <td>Examines how repeated observations can converge toward a definite binary outcome and relates that result to quantum measurement.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Alpöge’s later Lean-verified proof uses this reflection in its final step, after excluding zeros to the right of ½, to place every nontrivial zero on the critical line. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean verification</a> · <a href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Proof explanation</a></p>
       </section>
     </article>
   </main>
