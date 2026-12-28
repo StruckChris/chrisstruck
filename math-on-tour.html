@@ -16,6 +16,20 @@
       --tour-base: #101b2c;
       --tour-border: #8f734d;
     }
+    .tour-site-nav {
+      display: grid;
+      gap: 0.3rem;
+      font-size: clamp(0.83rem, 1.6vw, 1rem);
+    }
+    .tour-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.9rem;
+    }
+    .tour-site-nav .brand {
+      text-decoration: underline;
+    }
     .tour-frame {
       margin-block-start: 1.5rem;
       padding: clamp(0.85rem, 2.5vw, 1.85rem);
@@ -313,7 +327,23 @@
 </head>
 <body class="tour-page">
   <a class="skip" href="#content">Skip to content</a>
-  <header><p><a class="brand" href="index.html">Christopher M. Struck / Mathematics Preprints</a> · <a href="index.html">Back to the main page</a> · <a href="about.html">About Chris Struck</a> · <a href="millennium-problems.html">Millennium Problems</a> · <a href="futures-forecasting.html">Forecasting Dashboard</a> · <a href="interactive-charts.html">Interactive Charts</a> · <span aria-current="page">Tour 2027</span> · <a href="math-arcade/index.html">Math Arcade</a> · <a href="Modern_Mathematics_v5.pdf">Modern Mathematics (PDF)</a> · <a href="index.html#paper-10-calculations">Paper 10 Calculations</a></p></header>
+  <header>
+    <nav class="tour-site-nav" aria-label="Site navigation">
+      <div class="tour-nav-row">
+        <a class="brand" href="index.html">Christopher M. Struck / Mathematics Preprints</a>
+        <a href="index.html">Back to the main page</a>
+        <a href="about.html">About Chris Struck</a>
+        <a href="millennium-problems.html">Millennium Problems</a>
+      </div>
+      <div class="tour-nav-row">
+        <a href="futures-forecasting.html">Forecasting Dashboard</a>
+        <a href="interactive-charts.html">Interactive Charts</a>
+        <a href="math-arcade/index.html">Math Arcade</a>
+        <a href="Modern_Mathematics_v5.pdf">Modern Mathematics (PDF)</a>
+        <a href="index.html#paper-10-calculations">Paper 10 Calculations</a>
+      </div>
+    </nav>
+  </header>
   <main id="content">
     <section class="tour-frame" aria-labelledby="tour-title">
       <h1 id="tour-title">Math on Tour <span class="tour-year">2027</span></h1>
@@ -339,7 +369,7 @@
                   <p class="tour-role">Iowa City, Iowa &middot; Speaker</p>
                   <h4>Presentation materials</h4>
                   <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
-                  <p><a href="millennium-problems.html#paper-8">Paper 8 methods bridge in Research Connections</a></p>
+                  <p><a href="millennium-problems.html#paper-8">Explore the links in Research Connections</a></p>
                 </div>
               </div>
             </details>
@@ -355,7 +385,7 @@
                   <p class="tour-role">New Orleans, Louisiana &middot; Presenter</p>
                   <h4>Presentation materials</h4>
                   <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
-                  <p><a href="millennium-problems.html#paper-8">Paper 8 methods bridge in Research Connections</a></p>
+                  <p><a href="millennium-problems.html#paper-8">Explore the links in Research Connections</a></p>
                 </div>
               </div>
             </details>
@@ -371,7 +401,7 @@
                   <p class="tour-role">Presenter</p>
                   <h4>Presentation materials</h4>
                   <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
-                  <p><a href="millennium-problems.html#paper-3">Paper 3 in Research Connections</a></p>
+                  <p><a href="millennium-problems.html#paper-3">Explore the links in Research Connections</a></p>
                 </div>
               </div>
             </details>
@@ -390,7 +420,7 @@
                   <p class="tour-role">Atlanta, Georgia &middot; Speaker and presenter</p>
                   <h4>Presentation materials</h4>
                   <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
-                  <p><a href="millennium-problems.html#paper-8">Paper 8 methods bridge in Research Connections</a></p>
+                  <p><a href="millennium-problems.html#paper-8">Explore the links in Research Connections</a></p>
                 </div>
               </div>
             </details>
@@ -412,7 +442,7 @@
                   <p class="tour-role">Amsterdam, Netherlands &middot; Presenter</p>
                   <h4>Presentation materials</h4>
                   <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
-                  <p><a href="millennium-problems.html#paper-8">Paper 8 methods bridge in Research Connections</a></p>
+                  <p><a href="millennium-problems.html#paper-8">Explore the links in Research Connections</a></p>
                 </div>
               </div>
             </details>
