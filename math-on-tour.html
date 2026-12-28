@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math on Tour 2027 | Christopher M. Struck</title>
+  <meta name="description" content="Explore Christopher M. Struck's mathematics tour by city, with concert-style posters, conference presentations, and related research.">
+  <meta name="author" content="Christopher M. Struck">
+  <link rel="canonical" href="https://struckchris.github.io/chrisstruck/math-on-tour.html">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .tour-page {
+      --tour-ink: #fff2d9;
+      --tour-gold: #ffd38c;
+      --tour-muted: #c7d8e9;
+      --tour-base: #101b2c;
+      --tour-border: #8f734d;
+    }
+    .tour-frame {
+      margin-block-start: 1.5rem;
+      padding: clamp(0.85rem, 2.5vw, 1.85rem);
+      border: 1px solid #263d55;
+      border-radius: 0.8rem;
+      background: linear-gradient(135deg, #192d46, #0b172a 68%);
+      box-shadow: 0 18px 45px #12223724;
+      color: var(--tour-ink);
+    }
+    .tour-frame h1 {
+      margin: 0;
+      color: var(--tour-ink);
+      font: 900 clamp(1.8rem, 6.4vw, 4.6rem)/1 "Arial Black", "Segoe UI", sans-serif;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+    }
+    .tour-year {
+      margin-inline-start: 0.15em;
+      padding-inline-start: 0.36em;
+      border-inline-start: 2px solid var(--tour-border);
+      color: var(--tour-gold);
+      font-size: 0.72em;
+      letter-spacing: -0.015em;
+    }
+    .tour-intro {
+      margin: 0.6rem 0 1.05rem;
+      color: var(--tour-muted);
+    }
+    .tour-map {
+      position: relative;
+      isolation: isolate;
+      aspect-ratio: 2;
+      min-height: 10.25rem;
+      border: 1px solid #63859a;
+      border-radius: 0.45rem;
+      background: #173450 url("assets/math-on-tour/tour-map.webp") center / 100% 100% no-repeat;
+      overflow: hidden;
+    }
+    .tour-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .tour-route, .tour-leader {
+      fill: none;
+      vector-effect: non-scaling-stroke;
+    }
+    .tour-route {
+      stroke: #ffdc96;
+      stroke-width: 2;
+      stroke-dasharray: 2 6;
+      stroke-linecap: round;
+    }
+    .tour-leader {
+      stroke: #e4edf7;
+      stroke-width: 1.25;
+      opacity: 0.77;
+    }
+    .tour-leader-pending {
+      stroke: #b3bfca;
+      stroke-dasharray: 3 3;
+    }
+    .tour-site-dot {
+      fill: var(--tour-gold);
+      stroke: #0b1828;
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+    .tour-pin {
+      position: absolute;
+      inset-inline-start: var(--pin-x);
+      inset-block-start: var(--pin-y);
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: clamp(2.75rem, 7vw, 4.5rem);
+      aspect-ratio: 1;
+      padding: 0.2rem;
+      transform: translate(-50%, -50%);
+      border: 1px solid var(--tour-gold);
+      border-radius: 50%;
+      background: #0a182ce8;
+      box-shadow: 0 3px 9px #020714a8;
+      color: var(--tour-ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    .tour-pin img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .tour-pin-order {
+      position: absolute;
+      inset-inline-start: -0.18rem;
+      inset-block-start: -0.2rem;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      min-width: 1.22rem;
+      aspect-ratio: 1;
+      border: 1px solid #0a182c;
+      border-radius: 50%;
+      background: var(--tour-gold);
+      color: #0a182c;
+      font: 800 0.72rem/1 system-ui, sans-serif;
+    }
+    .tour-pin-label {
+      position: absolute;
+      inset-inline-start: calc(100% + 0.33rem);
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      padding: 0.12rem 0.46rem;
+      border: 1px solid #658199;
+      border-radius: 0.24rem;
+      background: #0b182ded;
+      font-size: clamp(0.78rem, 1.4vw, 0.98rem);
+      font-weight: 750;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .tour-pin[data-label-left] .tour-pin-label {
+      inset-inline: auto calc(100% + 0.33rem);
+    }
+    .tour-pin-pending {
+      width: clamp(2rem, 5.4vw, 3.8rem);
+      border-color: #8294a5;
+      background: #28394b;
+      pointer-events: none;
+    }
+    .tour-pin-pending img {
+      filter: saturate(0.33) brightness(0.83);
+      opacity: 0.75;
+    }
+    .tour-pin-pending .tour-pin-order {
+      background: #8596a6;
+    }
+    .tour-pin-pending .tour-pin-label {
+      border-color: #758999;
+      background: #26364aec;
+    }
+    .tour-pin:not(.tour-pin-pending):hover,
+    .tour-pin:focus-visible {
+      z-index: 2;
+      border-color: #fff0ca;
+      outline: 2px solid var(--tour-gold);
+      outline-offset: 3px;
+    }
+    .tour-city-menu {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-block-start: 0.85rem;
+    }
+    .tour-city-menu button,
+    .tour-close {
+      min-height: 2.75rem;
+      padding: 0.38rem 0.75rem;
+      border: 1px solid #698399;
+      border-radius: 0.35rem;
+      background: #152941;
+      color: var(--tour-ink);
+      font: 700 0.88rem/1.35 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .tour-city-menu button:hover,
+    .tour-close:hover {
+      border-color: var(--tour-gold);
+      background: #223952;
+    }
+    .tour-frame button:focus-visible,
+    .tour-dialog :is(button, a):focus-visible {
+      outline: 2px solid var(--tour-gold);
+      outline-offset: 3px;
+    }
+    .tour-list {
+      margin-block-start: 1rem;
+      padding-inline-start: 1.5rem;
+    }
+    .tour-list[hidden] {
+      display: none;
+    }
+    .tour-stop {
+      border-block-start: 1px solid #687b8f;
+    }
+    .tour-stop summary,
+    .tour-pending-entry {
+      margin: 0;
+      padding: 0.5rem 0;
+    }
+    .tour-stop summary {
+      cursor: pointer;
+    }
+    .tour-month, .tour-conference, .tour-status {
+      margin-inline-start: 0.4rem;
+      color: var(--tour-muted);
+      font-size: 0.88em;
+    }
+    .tour-dialog {
+      width: min(63rem, calc(100% - 1.25rem));
+      max-height: calc(100vh - 1.25rem);
+      max-height: calc(100dvh - 1.25rem);
+      padding: 0;
+      border: 1px solid var(--tour-border);
+      border-radius: 0.6rem;
+      background: #0c1729;
+      color: var(--tour-ink);
+      box-shadow: 0 18px 65px #03060cba;
+      overscroll-behavior: contain;
+    }
+    .tour-dialog::backdrop {
+      background: #040910bf;
+    }
+    .tour-dialog-bar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem clamp(0.75rem, 2.5vw, 1.4rem);
+      border-block-end: 1px solid #4e5c6b;
+      background: #142640;
+    }
+    .tour-dialog-bar h2 {
+      margin: 0;
+      color: var(--tour-gold);
+      font: 850 clamp(1.4rem, 3.5vw, 2.25rem)/1.1 "Arial Black", "Segoe UI", sans-serif;
+      letter-spacing: -0.025em;
+    }
+    .tour-stop-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      align-items: start;
+      gap: clamp(0.85rem, 3vw, 1.8rem);
+      padding: clamp(0.75rem, 2.5vw, 1.4rem);
+    }
+    .tour-art {
+      display: block;
+      width: 100%;
+      max-height: 72vh;
+      height: auto;
+      object-fit: contain;
+      object-position: top;
+      border-radius: 0.3rem;
+    }
+    .tour-stop-copy {
+      padding-block: 0.3rem;
+      color: var(--tour-muted);
+    }
+    .tour-stop-copy h3 {
+      margin: 0.15rem 0 0.5rem;
+      color: var(--tour-ink);
+      font: 750 clamp(1.3rem, 3vw, 2.15rem)/1.15 Georgia, serif;
+    }
+    .tour-stop-copy h4 {
+      margin: 1.3rem 0 0.3rem;
+      padding-block-start: 0.85rem;
+      border-block-start: 1px solid #526779;
+      color: var(--tour-gold);
+      font-size: 1rem;
+    }
+    .tour-stop-copy p {
+      margin: 0.45rem 0 0.8rem;
+    }
+    .tour-event {
+      color: var(--tour-gold);
+      font-weight: 750;
+    }
+    .tour-stop-copy a {
+      color: var(--tour-ink);
+    }
+    @media (max-width: 52rem) {
+      .tour-pin-label {
+        display: none;
+      }
+      .tour-city-menu {
+        display: flex;
+      }
+    }
+    @media (max-width: 45rem) {
+      .tour-stop-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tour-art {
+        max-height: 54vh;
+        max-height: 54dvh;
+      }
+    }
+  </style>
+</head>
+<body class="tour-page">
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <p><a class="brand" href="index.html">Christopher M. Struck / Mathematics Preprints</a> &middot; <span aria-current="page">Math on Tour</span></p>
+  </header>
+  <main id="content">
+    <section class="tour-frame" aria-labelledby="tour-title">
+      <h1 id="tour-title">Math on Tour <span class="tour-year">2027</span></h1>
+      <p class="tour-intro" id="tour-map-intro" hidden>Follow the gold route. Select a full-color emblem to explore the work from that stop.</p>
+      <div id="tour-explorer" hidden>
+        <div class="tour-map" role="group" aria-label="Tour map">
+          <svg class="tour-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="tour-route" d="M23.78 26.48 Q21.5 31.3 24.22 34.79 C38 61 70 81 82.98 55.07 C72 40 43 47 26.25 32 L25.94 32.09 C30.0 20 34.0 43 25.94 32.09 Q38 10 52.23 21.38 Q55.2 22.4 53 18.89 Q52 10.5 50.88 15.5 C59 1 80 9 92.48 31.43"></path>
+            <g id="tour-leaders"></g>
+          </svg>
+        </div>
+        <nav class="tour-city-menu" aria-label="Tour cities"></nav>
+      </div>
+      <ol class="tour-list" id="tour-stop-list" aria-label="Tour cities">
+          <li class="tour-stop" id="iowa-city" data-pin="13.5,16" data-location="23.78,26.48">
+            <details>
+              <summary><span class="tour-city">Iowa City</span> <span class="tour-conference">APS Prairie Section</span> <span class="tour-status">Confirmed</span></summary>
+              <div class="tour-stop-panel">
+                <img class="tour-art" src="assets/math-on-tour/iowa-city-poster.webp" alt="Iowa City APS Prairie Section tour poster with Old Capitol and a standing wave" width="1024" height="1536" loading="lazy">
+                <div class="tour-stop-copy">
+                  <p class="tour-event">APS Prairie Section</p>
+                  <h3>Conference details</h3>
+                  <p class="tour-role">Iowa City, Iowa &middot; Speaker</p>
+                  <h4>Presentation materials</h4>
+                  <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li class="tour-stop" id="new-orleans" data-pin="13.5,61" data-location="24.22,34.79">
+            <details>
+              <summary><span class="tour-city">New Orleans</span> <span class="tour-conference">AAPT</span> <span class="tour-status">Confirmed</span></summary>
+              <div class="tour-stop-panel">
+                <img class="tour-art" src="assets/math-on-tour/new-orleans-poster.webp" alt="New Orleans AAPT tour poster with a gold pendulum inside a purple fleur-de-lis" width="1024" height="1536" loading="lazy">
+                <div class="tour-stop-copy">
+                  <p class="tour-event">AAPT</p>
+                  <h3>Conference details</h3>
+                  <p class="tour-role">New Orleans, Louisiana &middot; Presenter</p>
+                  <h4>Presentation materials</h4>
+                  <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li class="tour-stop" id="singapore" data-pin="84,65" data-location="82.98,55.07">
+            <details>
+              <summary><span class="tour-city">Singapore</span> <time class="tour-month" datetime="2027-02">February</time> <span class="tour-conference">QIP</span> <span class="tour-status">Confirmed</span></summary>
+              <div class="tour-stop-panel">
+                <img class="tour-art" src="assets/math-on-tour/singapore-poster.webp" alt="Singapore QIP tour poster with a teal lotus, quantum detection paths, and Marina Bay" width="1024" height="1536" loading="lazy">
+                <div class="tour-stop-copy">
+                  <p class="tour-event">QIP</p>
+                  <h3>Quantum Information</h3>
+                  <p class="tour-role">Presenter</p>
+                  <h4>Presentation materials</h4>
+                  <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
+                  <p><a href="papers/03-definite-outcomes-at-infinity/index.html">Related research on quantum measurement</a></p>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li class="tour-stop tour-pending" hidden id="athens" data-pin="30,13" data-location="26.25,32" data-map-label="Athens">
+            <p class="tour-pending-entry"><span class="tour-city">Athens, Georgia</span> <span class="tour-conference">Waves</span> <time class="tour-month" datetime="2027-03">March 29–31, 2027</time> <span class="tour-status">Pending</span></p>
+          </li>
+          <li class="tour-stop" id="atlanta" data-pin="36,43" data-location="25.94,32.09">
+            <details>
+              <summary><span class="tour-city">Atlanta</span> <time class="tour-month" datetime="2027-04">April</time> <span class="tour-conference">APS Global Physics Summit</span> <span class="tour-status">Confirmed</span></summary>
+              <div class="tour-stop-panel">
+                <img class="tour-art" src="assets/math-on-tour/atlanta-poster.webp" alt="Atlanta tour poster with a copper phoenix and swirling fluid paths" width="1024" height="1536" loading="lazy">
+                <div class="tour-stop-copy">
+                  <p class="tour-event">APS Global Physics Summit</p>
+                  <h3>Nonlinear Calculus and Quantum Behavior</h3>
+                  <p class="tour-role">Atlanta, Georgia &middot; Speaker and presenter</p>
+                  <h4>Presentation materials</h4>
+                  <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
+                  <p><a href="papers/08-nonlinear-calculus-in-practice/index.html">Related research on the nonlinear calculus method</a></p>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li class="tour-stop tour-pending" hidden id="atlanta-may" data-pin="34,76" data-location="25.94,32.09">
+            <p class="tour-pending-entry"><span class="tour-city">Atlanta</span> <span class="tour-conference">SIAM DS27</span> <time class="tour-month" datetime="2027-05">May 23–27, 2027</time> <span class="tour-status">Pending</span></p>
+          </li>
+          <li class="tour-stop tour-pending" hidden id="paris" data-pin="53,52" data-location="52.23,21.38" data-map-label="Paris">
+            <p class="tour-pending-entry"><span class="tour-city">Paris</span> <span class="tour-conference">Learning and Teaching in Calculus 2027</span> <time class="tour-month" datetime="2027-06">June 21–25, 2027</time> <span class="tour-status">Pending</span></p>
+          </li>
+          <li class="tour-stop" id="amsterdam" data-pin="63,18" data-location="53,18.89">
+            <details>
+              <summary><span class="tour-city">Amsterdam</span> <span class="tour-conference">ICIAM</span> <span class="tour-status">Confirmed</span></summary>
+              <div class="tour-stop-panel">
+                <img class="tour-art" src="assets/math-on-tour/amsterdam-poster.webp" alt="Amsterdam ICIAM tour poster with a blue mechanical linkage over a canal" width="1024" height="1536" loading="lazy">
+                <div class="tour-stop-copy">
+                  <p class="tour-event">ICIAM</p>
+                  <h3>Applied Mathematics</h3>
+                  <p class="tour-role">Amsterdam, Netherlands &middot; Presenter</p>
+                  <h4>Presentation materials</h4>
+                  <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
+                  <p><a href="papers/11-navier-stokes-flow-families/index.html">Related research on families of Navier–Stokes flows</a></p>
+                </div>
+              </div>
+            </details>
+          </li>
+          <li class="tour-stop tour-pending" hidden id="aberdeen" data-pin="45.5,14" data-location="50.88,15.5" data-map-label="Aberdeen">
+            <p class="tour-pending-entry"><span class="tour-city">Aberdeen, UK</span> <span class="tour-conference">ENOC</span> <time class="tour-month" datetime="2027-07">July 19–23, 2027</time> <span class="tour-status">Pending</span></p>
+          </li>
+          <li class="tour-stop tour-pending" hidden id="kobe" data-pin="92,36" data-location="92.48,31.43" data-map-label="Kobe">
+            <p class="tour-pending-entry"><span class="tour-city">Kobe, Japan</span> <span class="tour-conference">CLMPST at Kobe University</span> <time class="tour-month" datetime="2027-08">August 23–28, 2027</time> <span class="tour-status">Pending</span></p>
+          </li>
+      </ol>
+    </section>
+    <dialog class="tour-dialog" id="tour-dialog" aria-labelledby="tour-dialog-title">
+      <div class="tour-dialog-bar">
+        <h2 id="tour-dialog-title"></h2>
+        <form method="dialog"><button class="tour-close" type="submit" autofocus>Close</button></form>
+      </div>
+      <div id="tour-dialog-content"></div>
+    </dialog>
+  </main>
+  <footer>
+    <p>Christopher M. Struck &middot; <a href="index.html">Mathematics preprints</a></p>
+  </footer>
+  <script>
+    (() => {
+      const dialog = document.getElementById("tour-dialog");
+      if (typeof dialog.showModal !== "function") return;
+
+      const explorer = document.getElementById("tour-explorer");
+      const map = explorer.querySelector(".tour-map");
+      const menu = explorer.querySelector(".tour-city-menu");
+      const leaders = document.getElementById("tour-leaders");
+      const stopList = document.getElementById("tour-stop-list");
+      const title = document.getElementById("tour-dialog-title");
+      const content = document.getElementById("tour-dialog-content");
+      let opener;
+
+      function openStop(stop, city, button) {
+        opener = button;
+        title.textContent = city;
+        const panel = stop.querySelector(".tour-stop-panel").cloneNode(true);
+        panel.querySelector(".tour-art").loading = "eager";
+        content.replaceChildren(panel);
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      }
+
+      function addGeoMark(tag, attributes) {
+        const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+        leaders.append(element);
+      }
+
+      const stops = [...stopList.querySelectorAll(".tour-stop")];
+      const shownLocations = new Set();
+      for (const [index, stop] of stops.entries()) {
+        const city = stop.querySelector(".tour-city").textContent;
+        const mapLabel = stop.dataset.mapLabel || city;
+        const pendingEntry = stop.querySelector(".tour-pending-entry");
+        const [pinX, pinY] = stop.dataset.pin.split(",").map(Number);
+        const [siteX, siteY] = stop.dataset.location.split(",").map(Number);
+        const leaderClass = pendingEntry ? "tour-leader tour-leader-pending" : "tour-leader";
+        addGeoMark("line", { class: leaderClass, x1: siteX, y1: siteY, x2: pinX, y2: pinY });
+        if (!shownLocations.has(stop.dataset.location)) {
+          addGeoMark("circle", { class: "tour-site-dot", cx: siteX, cy: siteY, r: 0.57 });
+          shownLocations.add(stop.dataset.location);
+        }
+
+        const pin = document.createElement(pendingEntry ? "span" : "button");
+        pin.className = pendingEntry ? "tour-pin tour-pin-pending" : "tour-pin";
+        pin.toggleAttribute("data-label-left", pinX > 75);
+        pin.style.setProperty("--pin-x", pinX + "%");
+        pin.style.setProperty("--pin-y", pinY + "%");
+
+        const label = document.createElement("span");
+        label.className = "tour-pin-label";
+        label.textContent = mapLabel;
+        label.setAttribute("aria-hidden", "true");
+
+        const emblem = document.createElement("img");
+        emblem.src = "assets/math-on-tour/" + stop.id + "-emblem.webp";
+        emblem.alt = "";
+        const order = document.createElement("span");
+        order.className = "tour-pin-order";
+        order.textContent = index + 1;
+        order.setAttribute("aria-hidden", "true");
+        pin.append(emblem, order, label);
+
+        if (pendingEntry) {
+          pin.setAttribute("role", "img");
+          pin.setAttribute("aria-label", "Stop " + (index + 1) + ", " + city + ", pending");
+        } else {
+          pin.type = "button";
+          pin.setAttribute("aria-haspopup", "dialog");
+          pin.setAttribute("aria-label", mapLabel);
+          pin.addEventListener("click", () => openStop(stop, mapLabel, pin));
+          const cityButton = document.createElement("button");
+          cityButton.type = "button";
+          cityButton.textContent = mapLabel;
+          cityButton.setAttribute("aria-haspopup", "dialog");
+          cityButton.addEventListener("click", () => openStop(stop, mapLabel, cityButton));
+          menu.append(cityButton);
+        }
+        map.append(pin);
+      }
+
+      dialog.addEventListener("close", () => {
+        content.replaceChildren();
+        opener?.focus();
+      });
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right ||
+            event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      });
+      explorer.hidden = false;
+      document.getElementById("tour-map-intro").hidden = false;
+      stopList.hidden = true;
+    })();
+  </script>
+</body>
+</html>
