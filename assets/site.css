@@ -82,24 +82,16 @@ header [aria-current="page"] {
 }
 
 .research-page {
-  margin-top: 2rem;
+  margin-top: clamp(1rem, 2.5vw, 2rem);
   padding-top: 1.1rem;
   border-top: 3px solid var(--gold);
 }
 .research-page .paper-body { padding-top: 0; }
-.research-page .paper-body h1 {
-  font-size: clamp(1.75rem, 2.85vw, 2.75rem);
-  letter-spacing: -0.025em;
-}
 .research-page h2 {
   margin-block: 2.75rem 1rem;
   font-size: clamp(1.6rem, 2.1vw, 2rem);
 }
 .research-page :is(#world-modeling, .eyebrow:first-child) { color: var(--navy); }
-.research-page #world-modeling { margin-top: 1.9rem; font-size: 1.3rem; }
+.research-page #world-modeling { font-size: 1.3rem; }
 .research-page :where(h2, h3, section) { scroll-margin-top: 1.5rem; }
 .research-page .lead { line-height: 1.5; }
-@media (max-width: 70rem) {
-  .research-page { margin-top: 0; border-top: 0; }
-  .research-page .paper-body h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
-}
