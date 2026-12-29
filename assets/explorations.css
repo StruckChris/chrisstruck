@@ -19,7 +19,7 @@
 }
 .chart-nav a[aria-current] {border-color:var(--blue);color:var(--blue)}
 .chart-nav a:hover {background:#e9f0f6}
-.experiment h2 {margin:24px 0 15px}
+.experiment h2 {margin:0 0 15px}
 .experiment[hidden],.lab[hidden],.game-bridge img[hidden] {display:none}
 .lab,.graph-view {
   display:grid;grid-template-columns:minmax(0,1.68fr) minmax(308px,1fr);
@@ -61,7 +61,7 @@
   .charts h1 {font-size:2rem;margin:18px 0 14px}
   .chart-nav {display:grid;grid-template-columns:repeat(3,1fr);gap:0 5px}
   .chart-nav a {font-size:14px;line-height:1.25;min-height:44px;text-align:center;padding:5px 0}
-  .experiment h2 {font-size:1.35rem;margin:18px 0 12px}
+  .experiment h2 {font-size:1.35rem;margin:0 0 12px}
   .lab,.graph-view {grid-template-columns:minmax(0,1fr)}
   .plot svg {height:254px}
   .plot text {font-size:13px}
@@ -83,7 +83,7 @@
 }
 .instruments .params {display:grid;gap:10px}
 .params[hidden] {display:none}
-.experiment {scroll-margin-top:130px}
+.experiment {margin:18px 0;scroll-margin-top:130px}
 .plot-key {display:flex;justify-content:center;gap:14px;font-size:14px;flex-wrap:wrap}
 .plot-key span::before {content:"";display:inline-block;width:13px;height:9px;background:var(--blue);margin-right:6px}
 .plot-key span:nth-child(2)::before {background:var(--teal)}
