@@ -7,10 +7,34 @@
   <meta name="description" content="How Christopher M. Struck’s research connects Navier–Stokes continuation, computational certification, a Yang–Mills mass-gap estimate, binary symmetry, and convergence.">
   <meta name="author" content="Christopher M. Struck">
   <link rel="canonical" href="https://struckchris.github.io/chrisstruck/millennium-problems.html">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/explorations.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261229">
+  <link rel="stylesheet" href="assets/explorations.css?v=20261229">
   <script defer src="assets/network.js"></script>
   <style>
+    /* Align the article and tables with the full Research Connections section. */
+    #top > nav,
+    #content > .paper-body,
+    #content .paper-body h1,
+    #content .paper-body p,
+    #research-network > p {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: none;
+    }
+    #top, #content > .paper-body {
+      container-type: inline-size;
+    }
+    #top > nav {
+      font-size: clamp(0.82rem, 1.2cqi, 1rem);
+      line-height: 2;
+    }
+    #top a, #top [aria-current] {
+      white-space: nowrap;
+    }
+    #content .paper-body h1 {
+      font-size: clamp(1.75rem, 3.75cqi, 2.75rem);
+      text-wrap: wrap;
+    }
     .progression {
       width: 100%;
       border-collapse: collapse;
@@ -54,7 +78,7 @@
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header id="top">
-    <p><span class="brand">Christopher M. Struck / Mathematics Preprints</span> &middot; <a href="index.html">Back to Main Page</a> · <span aria-current="page">Millennium Problems</span> · <a href="companion-work.html">Companion Work</a> · <a href="interactive-charts.html">Interactive Charts</a> · <a href="math-arcade/index.html">Math Arcade</a> · <a href="about.html">About</a> · <a href="math-on-tour.html">Tour 2027</a> · <a href="#research-network">Research Network</a></p>
+    <nav aria-label="Site navigation"><span class="brand">Christopher M. Struck / Mathematics Preprints</span> &middot; <a href="index.html">Back to Main Page</a> · <span aria-current="page">Millennium Problems</span> · <a href="companion-work.html">Companion Work</a> · <a href="interactive-charts.html">Interactive Charts</a> · <a href="math-arcade/index.html">Math Arcade</a> · <a href="about.html">About</a> · <a href="math-on-tour.html">Tour 2027</a> · <a href="#research-network">Research Network</a></nav>
   </header>
   <main id="content" class="research-page">
     <article class="paper-body">

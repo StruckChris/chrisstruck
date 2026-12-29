@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="SuHlMsPYT3F-_CYDoD1yIookHdNUTjSRSLvA4v5cYUU" />
 <title>Integrations in Nonlinear Calculus: Using Approaches for 3D Navier–Stokes to Evaluate and Estimate the Yang–Mills Mass Gap</title><meta name="description" content="Christopher M. Struck’s research in world modeling and physics AI: Nonlinear Calculus, five-body gravity and robotics, fluid dynamics and quantum fields. Explore thirteen preprints, interactive charts and reproducible code."><meta name="author" content="Christopher M. Struck"><meta name="robots" content="index,follow">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261229">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Christopher M. Struck - Mathematics Preprints", "author": {"@id": "https://struckchris.github.io/chrisstruck/#christopher-struck"}, "description": "A connected collection of thirteen mathematics and mathematical physics preprints.", "@id": "https://struckchris.github.io/chrisstruck/#research-collection"}, {"@type": "Person", "@id": "https://struckchris.github.io/chrisstruck/#christopher-struck", "name": "Christopher M. Struck", "alternateName": ["Chris Struck", "Christopher M Struck", "C. M. Struck"], "url": "https://struckchris.github.io/chrisstruck/about.html", "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0009-4291-6782", "url": "https://orcid.org/0009-0009-4291-6782"}, "sameAs": ["https://orcid.org/0009-0009-4291-6782", "https://www.goodreads.com/author/show/16671316.Christopher_M_Struck", "https://github.com/StruckChris"]}]}</script>
 <style>
 .home-site-nav {
@@ -60,6 +60,13 @@ header a:not(.brand) {
   display: inline-flex;
   flex-wrap: wrap;
   gap: inherit;
+}
+/* Keep the article and its callout as wide as the cover and orbit chart. */
+#content > p,
+#content .card > p {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
 }
 #yang-mills-estimate {
   padding-inline-start: 1rem;
