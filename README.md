@@ -39,6 +39,8 @@ Each of the seven interactive charts connects a research question to a paper and
 
 The research develops through thirteen connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field. Paper 11 returns to Navier–Stokes and proves finite-window guarantees for specified families of flows. Paper 12 strengthens the Yang–Mills lattice bound and compares grids under spatial refinement. Paper 13 introduces Function Theory and uses worked examples to ask what information a representation preserves.
 
+**Mᵢ ≈ 5.79 GeV/c²** is the strengthened lower endpoint from [Paper 12](papers/12-yang-mills-spatial-refinement/index.html) for the continuum mass estimate in [Paper 10](papers/10-yang-mills-mass-gap/index.html).
+
 The [thirteen preprint pages](https://struckchris.github.io/chrisstruck/index.html#preprints-heading) include the abstracts, PDFs, Zenodo records and related demonstrations. The [World Modeling and Physics AI selection](https://struckchris.github.io/chrisstruck/index.html?topic=world-modeling#preprints-heading) groups the papers on dynamics, physical representation and model evaluation.
 
 [Millennium Problems Across the Research Program](https://struckchris.github.io/chrisstruck/millennium-problems.html)
