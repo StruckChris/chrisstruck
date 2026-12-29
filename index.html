@@ -28,9 +28,11 @@ header a:not(.brand) {
   white-space: nowrap;
 }
 #content > h1 span {white-space: nowrap}
-/* The divider spans the reading column, including the preprint filter. */
 #content > :is(h2, h3, section, .preprint-list-heading) {
   margin-block-start: clamp(2rem, 4vw, 2.75rem);
+}
+/* The bottom cards share one divider above the first project. */
+#content > :is(h2, h3, #circle-mercury, .preprint-list-heading, #applied-projects) {
   border-block-start: 2px solid var(--gold);
   padding-block-start: clamp(1rem, 2vw, 1.4rem);
 }
