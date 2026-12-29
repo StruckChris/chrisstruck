@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-site-verification" content="SuHlMsPYT3F-_CYDoD1yIookHdNUTjSRSLvA4v5cYUU" />
 <title>Integrations in Nonlinear Calculus: Using Approaches for 3D Navier–Stokes to Evaluate and Estimate the Yang–Mills Mass Gap</title><meta name="description" content="Christopher M. Struck’s research in world modeling and physics AI: Nonlinear Calculus, five-body gravity and robotics, fluid dynamics and quantum fields. Explore thirteen preprints, interactive charts and reproducible code."><meta name="author" content="Christopher M. Struck"><meta name="robots" content="index,follow">
-<link rel="stylesheet" href="assets/site.css?v=20261229">
+<link rel="stylesheet" href="assets/site.css?v=20261229-2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Christopher M. Struck - Mathematics Preprints", "author": {"@id": "https://struckchris.github.io/chrisstruck/#christopher-struck"}, "description": "A connected collection of thirteen mathematics and mathematical physics preprints.", "@id": "https://struckchris.github.io/chrisstruck/#research-collection"}, {"@type": "Person", "@id": "https://struckchris.github.io/chrisstruck/#christopher-struck", "name": "Christopher M. Struck", "alternateName": ["Chris Struck", "Christopher M Struck", "C. M. Struck"], "url": "https://struckchris.github.io/chrisstruck/about.html", "identifier": {"@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0009-4291-6782", "url": "https://orcid.org/0009-0009-4291-6782"}, "sameAs": ["https://orcid.org/0009-0009-4291-6782", "https://www.goodreads.com/author/show/16671316.Christopher_M_Struck", "https://github.com/StruckChris"]}]}</script>
 <style>
 header, main, footer {
@@ -28,6 +28,20 @@ header a:not(.brand) {
   white-space: nowrap;
 }
 #content > h1 span {white-space: nowrap}
+/* The divider spans the reading column, including the preprint filter. */
+#content > :is(h2, h3, section, .preprint-list-heading) {
+  margin-block-start: clamp(2rem, 4vw, 2.75rem);
+  border-block-start: 2px solid var(--gold);
+  padding-block-start: clamp(1rem, 2vw, 1.4rem);
+}
+#content > :is(section, .preprint-list-heading) > h2 {
+  margin-block-start: 0;
+}
+.home-wide-copy > strong.question {
+  display: block;
+  margin-top: 0.65rem;
+  color: var(--navy);
+}
 .preprint-list-heading {
   display: flex;
   align-items: baseline;
@@ -87,8 +101,8 @@ header a:not(.brand) {
   display: flex;
   flex-direction: column;
 }
-#preprint-grid .card:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
-  grid-column: 1 / -1;
+@media (min-width: 701px) {
+  #preprint-grid { grid-auto-rows: 1fr; }
 }
 #preprint-grid .card :is(.eyebrow, h3) {
   margin: 0;
@@ -114,7 +128,7 @@ header a:not(.brand) {
   --orbit-b:#b04419;
   --orbit-c:var(--forest);
   --orbit-rule:#d6dee5;
-  margin:36px 0;
+  margin-bottom: 2rem;
   font-variant-numeric:tabular-nums;
 }
 #circle-mercury h2 {margin:0 0 14px;letter-spacing:0}
@@ -200,7 +214,7 @@ header a:not(.brand) {
   </nav>
 </header>
 <main id="content" class="research-page"><p class="eyebrow">Nonlinear Information Recovery · World Modeling &amp; Physics AI</p><h1>Integrations in Nonlinear Calculus: Using Approaches for 3D <span>Navier–Stokes</span> to Evaluate and Estimate the <span>Yang–Mills</span> <span>Mass Gap</span></h1><p class="lead"><a href="about.html">Christopher M. Struck</a> · Independent mathematics researcher and software developer</p>
-<p class="home-wide-copy">My research ties pure mathematics directly to applied mathematics, with fully relativistic physics as the primary application I pursue. I build and test world models of interacting systems. Which forces and constraints must a model capture to predict what happens when the system changes?</p>
+<p class="home-wide-copy">My research ties pure mathematics directly to applied mathematics, with fully relativistic physics as the primary application I pursue. I build and test world models of interacting systems. <strong class="question">Which forces and constraints must a model capture to predict what happens when the system changes?</strong></p>
 <p class="home-wide-copy"><a href="interactive-charts.html#five-body">Five-body gravity and robotics</a> · <a href="about.html#world-modeling">Selected work in physics AI</a> · <a href="index.html?topic=world-modeling#preprints-heading">World modeling preprints</a></p>
 <img class="hero" src="assets/nonlinear-calculus-cover.png" alt="Fluid streamlines connected to an integration lattice and a deformed volume mesh." width="1774" height="887">
 <h2 id="methods">Methods, connections, and applications</h2><p class="home-wide-copy">Nonlinear Calculus investigates how the behavior of complex systems can be understood by identifying and recovering the individual contributions that produce it. Beginning with binary probability, quantum measurement, and integration, this research program develops a shared mathematical approach to nonlinear dynamics, with applications ranging from fluid mechanics and multibody interactions to the Yang&ndash;Mills mass gap.</p>
@@ -214,7 +228,7 @@ header a:not(.brand) {
 <h2 id="contribution-matrix">The fully resolved contribution matrix</h2>
 <p class="callout home-wide-copy">The <a href="papers/08-nonlinear-calculus-in-practice/index.html">Matrix of Error method</a> starts with a reference model for the system&rsquo;s expected behavior. It represents departures from that model as separate contributions, integrates each with its sign, and carries them together into the full balance. A fully resolved balance accounts for the measured departure. But a balance can close without uniquely identifying its individual contributions. To recover them separately, we need measurements that distinguish competing explanations.</p>
 <p class="home-wide-copy">In the <a href="interactive-charts.html#matrix">ship drift example</a>, wind and pull add up to four units. Doubling the reading tells us only that twice the sum is eight. Reversing the pull gives a new fact: wind minus pull is &minus;2. Only one pair fits both readings: one unit of wind and three of pull.</p>
-<p class="home-wide-copy">In <a href="papers/09-rigidity-and-multibody-dynamics/index.html">Paper 9&rsquo;s five-body gravity comparison</a>, the point model fit the training poses better by changing the masses. Its largest mass error was 3.205%. Accounting for the blocks’ shapes through a quadrupole correction reduced it to 0.236%. Using the full volumes recovered the masses within numerical resolution. <a href="interactive-charts.html#five-body">Compare the fits on new poses and a new motion</a>.</p>
+<p class="home-wide-copy">In <a href="papers/09-rigidity-and-multibody-dynamics/index.html">Paper 9&rsquo;s five-body gravity comparison</a>, the point model fit the training poses better by changing the masses. Its largest mass error was <strong>3.205%</strong>. Accounting for the blocks’ shapes through a quadrupole correction reduced it to <strong>0.236%</strong>. Using the full volumes recovered the masses within numerical resolution. <a href="interactive-charts.html#five-body">Compare the fits on new poses and a new motion</a>.</p>
 <section id="circle-mercury" aria-labelledby="orbit-heading">
   <h2 id="orbit-heading">From whole turns to Mercury&rsquo;s orbit</h2>
   <div class="orbit-figure" hidden>

@@ -7,7 +7,7 @@
   <meta name="description" content="How Christopher M. Struck’s research connects Navier–Stokes continuation, computational certification, a Yang–Mills mass-gap estimate, binary symmetry, and convergence.">
   <meta name="author" content="Christopher M. Struck">
   <link rel="canonical" href="https://struckchris.github.io/chrisstruck/millennium-problems.html">
-  <link rel="stylesheet" href="assets/site.css?v=20261229">
+  <link rel="stylesheet" href="assets/site.css?v=20261229-2">
   <link rel="stylesheet" href="assets/explorations.css?v=20261229">
   <script defer src="assets/network.js"></script>
   <style>
@@ -28,19 +28,18 @@
       width: 100%;
       max-width: none;
     }
-    #top, #content > .paper-body {
-      container-type: inline-size;
-    }
     #top > nav {
-      font-size: clamp(0.82rem, 1.2cqi, 1rem);
       line-height: 2;
     }
     #top a, #top [aria-current] {
       white-space: nowrap;
     }
-    #content .paper-body h1 {
-      font-size: clamp(1.75rem, 3.75cqi, 2.75rem);
-      text-wrap: wrap;
+    /* Keep the long title together across the 1080px reading column. */
+    @media (min-width: 1120px) {
+      #content .paper-body h1 {
+        font-size: 2.625rem;
+        letter-spacing: -0.025em;
+      }
     }
     .progression {
       width: 100%;
