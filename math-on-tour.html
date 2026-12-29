@@ -264,6 +264,16 @@
       font: 850 clamp(1.4rem, 3.5vw, 2.25rem)/1.1 "Arial Black", "Segoe UI", sans-serif;
       letter-spacing: -0.025em;
     }
+    .tour-dialog-actions,
+    .tour-destination-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .tour-destination-nav [aria-disabled="true"] {
+      opacity: 0.55;
+      cursor: default;
+    }
     .tour-stop-panel {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
@@ -306,6 +316,52 @@
     .tour-stop-copy a {
       color: var(--tour-ink);
     }
+    .tour-dialog:has(.tour-stop-panel--iowa),
+    .tour-slide-dialog {
+      width: min(76rem, calc(100% - 1.25rem));
+    }
+    .tour-stop-panel--iowa {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    }
+    .tour-slide-viewer {
+      overflow: hidden;
+      border: 1px solid #526779;
+      border-radius: 0.45rem;
+      background: #142640;
+    }
+    .tour-slide-viewer figure {
+      margin: 0;
+    }
+    .tour-slide-viewer img,
+    .tour-slide-dialog img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
+    .tour-slide-tools:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem;
+    }
+    .tour-slide-tools :is(button, a) {
+      display: inline-flex;
+      align-items: center;
+    }
+    .tour-slide-tools [aria-disabled="true"] {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .tour-slide-tools a {
+      margin-inline-start: auto;
+    }
+    .tour-slide-count {
+      color: var(--tour-ink);
+      font: 700 0.88rem/1.35 system-ui, sans-serif;
+      white-space: nowrap;
+    }
     @media (max-width: 52rem) {
       .tour-pin-label {
         display: none;
@@ -315,7 +371,21 @@
       }
     }
     @media (max-width: 45rem) {
-      .tour-stop-panel {
+      .tour-destination-bar {
+        flex-wrap: wrap;
+      }
+      .tour-dialog-actions {
+        flex: 1 1 100%;
+      }
+      .tour-destination-nav {
+        flex: 1;
+      }
+      .tour-destination-nav button {
+        flex: 1;
+        padding-inline: 0.45rem;
+      }
+      .tour-stop-panel,
+      .tour-stop-panel--iowa {
         grid-template-columns: minmax(0, 1fr);
       }
       .tour-art {
@@ -361,14 +431,27 @@
           <li class="tour-stop" id="iowa-city" data-pin="13.5,16" data-location="23.78,26.48">
             <details>
               <summary><span class="tour-city">Iowa City</span> <span class="tour-conference">APS Prairie Section</span> <span class="tour-status">Confirmed</span></summary>
-              <div class="tour-stop-panel">
+              <div class="tour-stop-panel tour-stop-panel--iowa">
                 <img class="tour-art" src="assets/math-on-tour/iowa-city-poster.webp" alt="Iowa City APS Prairie Section tour poster with Old Capitol and a standing wave" width="1024" height="1536" loading="lazy">
                 <div class="tour-stop-copy">
                   <p class="tour-event">APS Prairie Section</p>
                   <h3>Conference details</h3>
                   <p class="tour-role">Iowa City, Iowa &middot; Speaker</p>
                   <h4>Presentation materials</h4>
-                  <p>Conference posters, talk materials, slides, and notes will be added as they become available.</p>
+                  <section class="tour-slide-viewer" aria-label="Iowa City presentation slides">
+                    <figure><img src="assets/math-on-tour/iowa-city-slide-1.png" alt="Nonlinear Calculus. The Matrix of Error retains physical contributions omitted by a simplified model. Mercury’s simulated precession recovers about 43 arcseconds per century after scaling." width="1920" height="1080" loading="lazy"></figure>
+                    <figure><img src="assets/math-on-tour/iowa-city-slide-2.png" alt="Physical contributions across dimensions. One-dimensional Burgers flow shows steepening and smoothing, planar flow shows transport and diffusion, and three-dimensional Navier–Stokes adds vortex stretching." width="1920" height="1080" loading="lazy"></figure>
+                    <figure><img src="assets/math-on-tour/iowa-city-slide-3.png" alt="The enstrophy balance contains three stretching terms and two viscous terms. Cross-coordinate stretching was the largest positive term at the maximum net rate in all three nonzero cases. The unforced example starts near positive 60 and later reaches negative 10 in simulation units." width="1920" height="1080" loading="lazy"></figure>
+                    <figure><img src="assets/math-on-tour/iowa-city-slide-4.png" alt="Conditional continuation. Finite J chi controls the enstrophy envelope through a finite endpoint. The slide distinguishes an unforced diagnostic from the separate forced family." width="1920" height="1080" loading="lazy"></figure>
+                    <figure><img src="assets/math-on-tour/iowa-city-slide-5.png" alt="Further applications within spacetime. Specify the system, integrate its physical terms, assemble the matrix, and compare the result with the modeled behavior." width="1920" height="1080" loading="lazy"></figure>
+                    <div class="tour-slide-tools" hidden>
+                      <button class="tour-close" type="button" data-slide-step="-1">Previous</button>
+                      <span class="tour-slide-count" role="status"></span>
+                      <button class="tour-close" type="button" data-slide-step="1">Next</button>
+                      <a class="tour-close tour-slide-enlarge" href="assets/math-on-tour/iowa-city-slide-1.png" aria-haspopup="dialog">Enlarge slide</a>
+                    </div>
+                  </section>
+                  <p>Talk notes will be added as they become available.</p>
                   <p><a href="millennium-problems.html#paper-8">Explore the links in Research Connections</a></p>
                 </div>
               </div>
@@ -456,11 +539,24 @@
       </ol>
     </section>
     <dialog class="tour-dialog" id="tour-dialog" aria-labelledby="tour-dialog-title">
-      <div class="tour-dialog-bar">
-        <h2 id="tour-dialog-title"></h2>
-        <form method="dialog"><button class="tour-close" type="submit" autofocus>Close</button></form>
+      <div class="tour-dialog-bar tour-destination-bar">
+        <h2 id="tour-dialog-title" aria-live="polite"></h2>
+        <div class="tour-dialog-actions">
+          <nav class="tour-destination-nav" aria-label="Tour destinations">
+            <button class="tour-close" type="button" data-destination-step="-1">Previous destination</button>
+            <button class="tour-close" type="button" data-destination-step="1">Next destination</button>
+          </nav>
+          <form method="dialog"><button class="tour-close" type="submit" autofocus>Close</button></form>
+        </div>
       </div>
       <div id="tour-dialog-content"></div>
+    </dialog>
+    <dialog class="tour-dialog tour-slide-dialog" id="tour-slide-dialog" aria-labelledby="tour-slide-dialog-title">
+      <div class="tour-dialog-bar">
+        <h2 id="tour-slide-dialog-title">Iowa City presentation</h2>
+        <form method="dialog"><button class="tour-close" type="submit" autofocus>Close slide</button></form>
+      </div>
+      <img alt="" width="1920" height="1080">
     </dialog>
   </main>
   <footer>
@@ -478,17 +574,74 @@
       const stopList = document.getElementById("tour-stop-list");
       const title = document.getElementById("tour-dialog-title");
       const content = document.getElementById("tour-dialog-content");
+      const stops = [...stopList.querySelectorAll(".tour-stop")];
+      const confirmedStops = stops.filter(stop => !stop.classList.contains("tour-pending"));
+      const previousDestination = dialog.querySelector('[data-destination-step="-1"]');
+      const nextDestination = dialog.querySelector('[data-destination-step="1"]');
+      let activeDestination = -1;
       let opener;
 
-      function openStop(stop, city, button) {
-        opener = button;
-        title.textContent = city;
+      function setupSlideViewer(viewer) {
+        const slides = [...viewer.querySelectorAll("figure")];
+        const tools = viewer.querySelector(".tour-slide-tools");
+        const previous = tools.querySelector('[data-slide-step="-1"]');
+        const next = tools.querySelector('[data-slide-step="1"]');
+        const count = tools.querySelector(".tour-slide-count");
+        const enlarge = tools.querySelector(".tour-slide-enlarge");
+        const enlarged = document.getElementById("tour-slide-dialog");
+        let active = 0;
+
+        function showSlide(index) {
+          if (index < 0 || index >= slides.length) return;
+          active = index;
+          slides.forEach((slide, position) => { slide.hidden = position !== active; });
+          previous.setAttribute("aria-disabled", String(active === 0));
+          next.setAttribute("aria-disabled", String(active === slides.length - 1));
+          count.textContent = (active + 1) + " of " + slides.length;
+          enlarge.href = slides[active].querySelector("img").src;
+        }
+
+        previous.addEventListener("click", () => showSlide(active - 1));
+        next.addEventListener("click", () => showSlide(active + 1));
+        enlarge.addEventListener("click", (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const image = slides[active].querySelector("img");
+          const largeImage = enlarged.querySelector("img");
+          largeImage.src = image.src;
+          largeImage.alt = image.alt;
+          enlarged.querySelector("h2").textContent = "Iowa City slide " + count.textContent;
+          enlarged.showModal();
+          enlarged.scrollTop = 0;
+        });
+
+        showSlide(0);
+        tools.hidden = false;
+      }
+
+      function showDestination(index) {
+        const stop = confirmedStops[index];
+        if (!stop) return;
+        activeDestination = index;
+        title.textContent = stop.dataset.mapLabel || stop.querySelector(".tour-city").textContent;
+        previousDestination.setAttribute("aria-disabled", String(index === 0));
+        nextDestination.setAttribute("aria-disabled", String(index === confirmedStops.length - 1));
         const panel = stop.querySelector(".tour-stop-panel").cloneNode(true);
         panel.querySelector(".tour-art").loading = "eager";
+        const viewer = panel.querySelector(".tour-slide-viewer");
+        if (viewer) setupSlideViewer(viewer);
         content.replaceChildren(panel);
-        dialog.showModal();
         dialog.scrollTop = 0;
       }
+
+      function openStop(stop, button) {
+        opener = button;
+        showDestination(confirmedStops.indexOf(stop));
+        dialog.showModal();
+      }
+
+      previousDestination.addEventListener("click", () => showDestination(activeDestination - 1));
+      nextDestination.addEventListener("click", () => showDestination(activeDestination + 1));
 
       function addGeoMark(tag, attributes) {
         const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -496,12 +649,11 @@
         leaders.append(element);
       }
 
-      const stops = [...stopList.querySelectorAll(".tour-stop")];
       const shownLocations = new Set();
       for (const [index, stop] of stops.entries()) {
         const city = stop.querySelector(".tour-city").textContent;
         const mapLabel = stop.dataset.mapLabel || city;
-        const pendingEntry = stop.querySelector(".tour-pending-entry");
+        const pendingEntry = stop.classList.contains("tour-pending");
         const [pinX, pinY] = stop.dataset.pin.split(",").map(Number);
         const [siteX, siteY] = stop.dataset.location.split(",").map(Number);
         const leaderClass = pendingEntry ? "tour-leader tour-leader-pending" : "tour-leader";
@@ -538,18 +690,19 @@
           pin.type = "button";
           pin.setAttribute("aria-haspopup", "dialog");
           pin.setAttribute("aria-label", mapLabel);
-          pin.addEventListener("click", () => openStop(stop, mapLabel, pin));
+          pin.addEventListener("click", () => openStop(stop, pin));
           const cityButton = document.createElement("button");
           cityButton.type = "button";
           cityButton.textContent = mapLabel;
           cityButton.setAttribute("aria-haspopup", "dialog");
-          cityButton.addEventListener("click", () => openStop(stop, mapLabel, cityButton));
+          cityButton.addEventListener("click", () => openStop(stop, cityButton));
           menu.append(cityButton);
         }
         map.append(pin);
       }
 
       dialog.addEventListener("close", () => {
+        activeDestination = -1;
         content.replaceChildren();
         opener?.focus();
       });
