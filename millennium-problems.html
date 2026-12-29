@@ -11,7 +11,14 @@
   <link rel="stylesheet" href="assets/explorations.css?v=20261229">
   <script defer src="assets/network.js"></script>
   <style>
-    /* Align the article and tables with the full Research Connections section. */
+    header, main, footer {
+      width: min(1080px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+    @media (max-width: 700px) {
+      header, main, footer { width: calc(100% - 30px); }
+    }
+    /* The article and Research Connections share the same centered column. */
     #top > nav,
     #content > .paper-body,
     #content .paper-body h1,
