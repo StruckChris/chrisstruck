@@ -43,6 +43,8 @@ The [thirteen preprint pages](https://struckchris.github.io/chrisstruck/index.ht
 
 [Millennium Problems Across the Research Program](https://struckchris.github.io/chrisstruck/millennium-problems.html)
 
+[Companion Work](https://struckchris.github.io/chrisstruck/companion-work.html) collects the forecasting dashboards, textbook, and Paper 10 calculations.
+
 ## Modern Mathematics
 
 This free textbook draws on published mathematics and physics from many authors and applies the nonlinear calculus method in worked examples across physics. The text credits its sources and identifies material developed for the textbook.
