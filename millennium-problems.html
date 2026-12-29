@@ -10,28 +10,33 @@
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/explorations.css">
   <script defer src="assets/network.js"></script>
+  <script defer src="assets/reading-guide.js"></script>
   <style>
-    .paper-body p,
-    .network > p {
-      max-width: none;
-    }
     .progression {
       width: 100%;
       border-collapse: collapse;
       background: white;
+      line-height: 1.55;
     }
     .progression th,
     .progression td {
       padding: 0.65rem 0.9rem;
-      border: 1px solid #d6dee5;
+      border-bottom: 1px solid #cedbdb;
       text-align: left;
       vertical-align: top;
     }
     .progression thead th {
-      background: #edf2f6;
+      background: #edf4f2;
+      color: var(--forest);
     }
     .progression tbody th {
+      width: 18%;
       font-weight: 650;
+    }
+    @media (max-width: 600px) {
+      .progression th, .progression td { padding: 0.6rem 0.4rem; }
+      .progression tbody th { width: 7.5rem; font-size: 0.95rem; }
+      .progression td { font-size: 1rem; }
     }
     .paper-status {
       display: block;
@@ -49,9 +54,21 @@
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
-  <header>
+  <header id="top">
     <p><span class="brand">Christopher M. Struck / Mathematics Preprints</span> &middot; <a href="index.html">Back to Main Page</a> · <span aria-current="page">Millennium Problems</span> · <a href="companion-work.html">Companion Work</a> · <a href="interactive-charts.html">Interactive Charts</a> · <a href="math-arcade/index.html">Math Arcade</a> · <a href="about.html">About</a> · <a href="math-on-tour.html">Tour 2027</a> · <a href="#research-network">Research Network</a></p>
   </header>
+  <div class="reading-layout">
+    <nav class="reading-guide" aria-label="On this page">
+      <div class="guide-heading">On this page</div>
+      <ol>
+        <li><a href="#top">Overview</a></li>
+        <li><a href="#progression-heading">Navier&ndash;Stokes</a></li>
+        <li><a href="#program-heading">The broader program</a></li>
+        <li><a href="#yang-mills-heading">Yang&ndash;Mills</a></li>
+        <li><a href="#riemann-heading">Why &frac12; matters</a></li>
+        <li><a href="#research-network">Research Connections</a></li>
+      </ol>
+    </nav>
   <main id="content">
     <article class="paper-body">
       <h1>Millennium Problems Across the Research Program</h1>
@@ -169,6 +186,7 @@
       </div>
     </section>
   </main>
+  </div>
   <footer>
     <p>Christopher M. Struck · <a href="index.html">Collection overview</a></p>
   </footer>
