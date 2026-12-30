@@ -6,7 +6,7 @@
   <title>Companion Work | Christopher M. Struck</title>
   <meta name="description" content="Explore Christopher M. Struck’s ARIMA forecasting studies, Modern Mathematics Volume 1, and the code and data behind the Paper 10 Yang–Mills calculations.">
   <link rel="canonical" href="https://struckchris.github.io/chrisstruck/companion-work.html">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261229-5">
   <style>
     .companion-intro {
       margin: 2.4rem 0 2rem;
@@ -91,13 +91,50 @@
       line-height: 1.5;
     }
 
-    .companion-preview-pending {
+    .returns-preview {
+      padding: 0.8rem;
+      border: 1px solid #d8e1e8;
+      border-radius: 4px;
+      background: white;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .returns-preview strong { display: block; font-size: 1rem; }
+    .returns-preview:hover strong { text-decoration: underline; }
+    .returns-preview .period { display: block; margin-top: 0.55rem; }
+    .returns-preview .result {
       display: grid;
-      place-items: center;
-      align-self: stretch;
-      border-style: dashed;
-      color: #40596b;
-      text-align: center;
+      grid-template-columns: auto 1fr 4.4em;
+      gap: 0.65em;
+      align-items: center;
+      text-align: right;
+      min-height: 1.65em;
+    }
+    .returns-preview .weight { text-align: left; width: 7.6em; }
+    /* The zero line sits 10% from the left. One tenth of a point spans 30%. */
+    .returns-preview .scale {
+      position: relative;
+      height: 100%;
+      background: linear-gradient(to right, transparent 10%, #8698a8 10%,
+        #8698a8 calc(10% + 1px), transparent calc(10% + 1px));
+    }
+    .returns-preview .scale::after {
+      content: "";
+      position: absolute;
+      top: 24%;
+      bottom: 24%;
+      left: 10%;
+      width: calc(var(--magnitude) * 300%);
+      background: var(--forest);
+    }
+    .returns-preview .loss::after {
+      left: auto;
+      right: 90%;
+      background: #a94828;
     }
 
     .companion-card a:focus-visible {
@@ -114,21 +151,27 @@
       .companion-intro {
         margin: 1.8rem 0 1.35rem;
       }
+      .companion-forecast-pair { grid-auto-rows: auto; }
+    }
+
+    @media (max-width: 390px) {
+      .returns-preview { padding: 0.6rem; font-size: 0.8rem; }
+      .returns-preview .result { gap: 0.3em; }
     }
   </style>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header>
-    <nav aria-label="Site navigation">
-      <p><a class="brand" href="index.html">Christopher M. Struck / Mathematics Preprints</a> &middot;
-        <a href="index.html">Back to Main Page</a> &middot;
-        <a href="millennium-problems.html">Millennium Problems</a> &middot;
-        <span aria-current="page">Companion Work</span> &middot;
-        <a href="interactive-charts.html">Interactive Charts</a> &middot;
-        <a href="math-arcade/index.html">Math Arcade</a> &middot;
-        <a href="about.html">About</a> &middot;
-        <a href="math-on-tour.html">Tour 2027</a></p>
+    <nav class="site-nav" aria-label="Site navigation">
+      <a class="brand" href="index.html">Christopher M. Struck / Mathematics Preprints</a>
+      <a href="index.html">Back to Main Page</a>
+      <a href="millennium-problems.html">Millennium Problems</a>
+      <span aria-current="page">Companion Work</span>
+      <a href="interactive-charts.html">Interactive Charts</a>
+      <a href="math-arcade/index.html">Math Arcade</a>
+      <a href="about.html">About</a>
+      <a href="math-on-tour.html">Tour 2027</a>
     </nav>
   </header>
 
@@ -162,11 +205,25 @@
           <div>
             <p class="eyebrow">ARIMA Part Two</p>
             <h2>Returns Forecasting</h2>
-            <p>The second study asks whether using weak-form integration with ARIMA can improve forecasts of returns.</p>
+            <p>Can the movement shared by twelve U.S. industries help predict each industry’s returns? This eight-stage study compares PCA and ARIMA forecasts with and without weak-form integration on the same dates.</p>
+            <div class="links">
+              <a class="button" href="futures-forecasting-2.html" aria-label="Open the dashboard for Returns Forecasting">Open the dashboard</a>
+              <a href="futures-forecasting-2.html#worked">Follow one forecast</a>
+            </div>
           </div>
-          <div class="companion-preview companion-preview-pending">
-            <p>Dashboard in development</p>
-          </div>
+          <figure class="companion-preview">
+            <a class="returns-preview" href="futures-forecasting-2.html#findings">
+              <strong>63-session error reduction with integration</strong>
+              Original PCA + ARIMA forecast · percentage points
+              <b class="period">2007–2023</b>
+              <span class="result"><span class="weight">Value-weighted</span><span class="scale" style="--magnitude:0.0659"></span>+0.0659</span>
+              <span class="result"><span class="weight">Equal-weighted</span><span class="scale" style="--magnitude:0.2882"></span>+0.2882</span>
+              <b class="period">2024–2025</b>
+              <span class="result"><span class="weight">Value-weighted</span><span class="scale loss" style="--magnitude:0.0228"></span>−0.0228</span>
+              <span class="result"><span class="weight">Equal-weighted</span><span class="scale" style="--magnitude:0.0366"></span>+0.0366</span>
+            </a>
+            <figcaption>In 2024–2025, the original correction still reduced average error when each stock counted equally. Error rose slightly when larger companies carried more weight.</figcaption>
+          </figure>
         </article>
       </div>
 

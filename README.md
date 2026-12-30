@@ -222,6 +222,12 @@ This seven-stage study tests whether PCA, ARIMA, and weak-form integration can i
 - [Open the Futures Forecasting Dashboard](https://struckchris.github.io/chrisstruck/futures-forecasting.html)
 - [View the companion Jupyter notebook](Futures_Results_Companion.ipynb)
 
+## Returns Forecasting Dashboard
+
+ARIMA Part Two tests whether weak-form integration improves PCA and ARIMA return forecasts for twelve U.S. industries. Follow a forecast over 63 trading sessions or compare the original and corrected forecasts on the same dates across industries and stock weightings.
+
+- [Open the Returns Forecasting Dashboard](https://struckchris.github.io/chrisstruck/futures-forecasting-2.html)
+
 ## AI-Assisted Exploration and Mathematical Checking
 
 AI tools support the exploration of candidate derivations, symbolic relationships, and computational implementations.
