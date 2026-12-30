@@ -89,7 +89,7 @@ header [aria-current="page"] {
 .research-page .paper-body { padding-top: 0; }
 .research-page h2 {
   margin-block: 2.75rem 1rem;
-  font-size: clamp(1.6rem, 2.1vw, 2rem);
+  font-size: clamp(1.6rem, 2.1vw, 1.65rem);
 }
 .research-page > h3, .research-page .eyebrow:first-child { color: var(--navy); }
 .research-page > h3 { font-size: 1.3rem; }
