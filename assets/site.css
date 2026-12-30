@@ -26,6 +26,13 @@ header {
 }
 header p { margin: 0; line-height: 2; }
 header :is(a:not(.brand), span[aria-current]) { white-space: nowrap; }
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem clamp(0.5rem, 1vw, 1.1rem);
+}
+.site-nav .brand { max-width: 100%; text-wrap: balance; }
 .brand { font-weight: 750; color: #172a3b; text-decoration: none; }
 .eyebrow {
   font-size: .82rem;
