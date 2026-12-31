@@ -46,11 +46,17 @@ function splitRoll(law,v0,range){
     distance:t=>t<change?first.distance(t):half+second.distance(t-change),
     reach:half+second.reach,end:change+second.end,crosses:second.crosses};
 }
-function mixedTurf(){return challenge==='classic'&&(round===3||round===5);}
+// Only Solo Classic changes the roll law halfway across the pitch.
+function mixedTurf(){return !shootout.active&&challenge==='classic'&&(round===3||round===5);}
 function preview(){
-  const v=mode==='charging'?power*4:4,range=Math.hypot(lineDistance,direction);
+  // Preview and launch use the same speed, rounded to 0.01 m/s at 10% power or more.
+  const v=mode==='charging'?Math.max(.4,Math.round(power*400)/100):4;
+  const range=Math.hypot(lineDistance,direction);
   if(mixedTurf())return splitRoll(model,v,range);
-  const drag=challenge==='tour'?fields[round-1][1]:1;
+  // In Shootout, power controls how quickly an exponential kick travels.
+  // k = v0 / (8 m) keeps the limit v0/k at 8 m, beyond even the widest aim.
+  const drag=shootout.active&&model==='exponential'?v/4:
+    challenge==='tour'?fields[round-1][1]:1;
   // Rescale time and range together so launch speed stays v.
   const f=roll(model,v,drag*range);
   return {...f,range,drag,end:f.end/drag,reach:f.reach/drag,
@@ -118,8 +124,10 @@ function drawChart(){
   const v=Number(f.v0.toFixed(2));
   $('formula').textContent=f.law==='linear'?'v(t) = max('+v+' - t, 0)':'v(t) = '+v+'e';
   if(f.split)$('formula').textContent=f.law==='linear'?'Halfway: Linear → Exp.':'Halfway: Exp. → Linear';
-  else if(f.law!=='linear')$('formula').appendChild(document.createElement('sup')).textContent='-t/2';
-  if(f.drag&&f.drag!==1)$('formula').textContent=f.law==='linear'?'max('+v+' - '+f.drag+'t, 0)':v+' exp(-'+f.drag+'t/2)';
+  else if(f.law!=='linear'){
+    const k=Number((f.drag/2).toFixed(5));
+    $('formula').appendChild(document.createElement('sup')).textContent=k===.5?'-t/2':'-'+k+'t';
+  }else if(f.drag!==1)$('formula').textContent='max('+v+' - '+f.drag+'t, 0)';
   graph.setAttribute('aria-label',(flight?'Shot':'Preview')+': '+$('formula').textContent+
     '. '+f.speed(t).toFixed(2)+' metres per second at '+t.toFixed(2)+' seconds.');
   curveDirty=false;
@@ -215,9 +223,8 @@ function release(key,cancel=false){
     $('exponential').disabled=$('linear').disabled=false;
     return;
   }
-  // Round the launch speed once, so the displayed law is the one in play.
-  setPower(Math.max(.1,Math.round(power*400)/400));
   flight={...preview(),aim:direction};
+  setPower(flight.v0/4);
   keys.clear();steering=null;
   if(challenge==='wall'&&flight.distance(flight.end)>=.64*flight.range){
     // Solve for the crossing instant, not the first frame after it.
