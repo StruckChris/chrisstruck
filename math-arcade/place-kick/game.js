@@ -12,6 +12,8 @@ let axisEnd = 4, curveDirty = true;
 let challenge='classic',previous=0,stars=0;
 const solo=soloMenu({classic:'Classic',tour:'Pitch tour',wall:'Wall gap',target:'Post shot'},id=>{challenge=id;prepare(true);});
 const fields=[['Wet',.88],['Mud',1.12],['Fast',.78],['Worn',1.06],['Wet',.88]];
+const maxDrag=Math.max(...fields.map(([,drag])=>drag));
+const exponentialRange=8; // metres, beyond even the widest aim
 const rivals=['Patrol','Hesitates','Anticipates','Early dive','Post guard'];
 const gapAt=t=>2.5*Math.sin(1.9*t+.9*round);
 const targetX=()=>round%2?3.1:-3.1;
@@ -21,46 +23,41 @@ function showPitch(){
     challenge==='target'?'Stars '+stars+' / '+shots:challenge==='wall'?'Aim for mint':fields[round-1][0]+' / '+rivals[round-1];
 }
 
-// Closed forms for the two ground rolls in Paper 13, Section 8.3.
-// v0 in m/s, a = 1 m/s^2, k = 1/2 per second. Never extrapolate a
-// deceleration past rest. The exponential has no finite stopping time.
-function roll(law,v0,range) {
+// Paper 13, Section 8.3: at 4 m/s on standard turf, a = 1 and k = 1/2.
+// For a softer exponential kick, reduce k with v0, not the limiting distance.
+function roll(law,v0,range,rate=law==='linear'?1:v0/exponentialRange) {
   const linear = law === 'linear';
-  const reach = linear ? v0*v0/2 : 2*v0;
-  const speed = t => linear ? Math.max(0,v0-t) : v0*Math.exp(-t/2);
-  const distance = t => linear ? (v0*v0-speed(t)**2)/2 : 2*(v0-speed(t));
+  const reach = linear ? v0*v0/(2*rate) : v0/rate;
+  const speed = t => linear ? Math.max(0,v0-rate*t) : v0*Math.exp(-rate*t);
+  const distance = t => linear ? (v0*v0-speed(t)**2)/(2*rate) : -reach*Math.expm1(-rate*t);
   const crosses = reach > range;
-  const end = crosses
-    ? (linear ? v0-Math.sqrt(v0*v0-2*range) : -2*Math.log1p(-range/reach))
-    : (linear ? v0 : 4);
-  return {law,v0,range,speed,distance,crosses,end,reach};
+  const end = linear
+    ? (v0-Math.sqrt(Math.max(0,v0*v0-2*rate*range)))/rate
+    : crosses ? -Math.log1p(-range/reach)/rate : Infinity;
+  return {law,v0,range,rate,speed,distance,crosses,end,reach};
 }
-// Match speed as well as position at the change of surface.
-function splitRoll(law,v0,range){
+// Change the drag, never the selected law. Match speed and position at the seam.
+function splitRoll(law,v0,range,rate){
   const half=range/2,first=roll(law,v0,half);
-  if(!first.crosses)return {...first,range,split:true};
+  if(!first.crosses)return {...first,range};
   const change=first.end;
-  const second=roll(law==='linear'?'exponential':'linear',first.speed(change),half);
-  return {law,v0,range,split:true,change,finishLaw:second.law,
+  const second=roll(law,first.speed(change),half,rate);
+  return {law,v0,range,change,rate:first.rate,secondRate:rate,
     speed:t=>t<change?first.speed(t):second.speed(t-change),
     distance:t=>t<change?first.distance(t):half+second.distance(t-change),
     reach:half+second.reach,end:change+second.end,crosses:second.crosses};
 }
-// Only Solo Classic changes the roll law halfway across the pitch.
 function mixedTurf(){return !shootout.active&&challenge==='classic'&&(round===3||round===5);}
 function preview(){
   // Preview and launch use the same speed, rounded to 0.01 m/s at 10% power or more.
   const v=mode==='charging'?Math.max(.4,Math.round(power*400)/100):4;
   const range=Math.hypot(lineDistance,direction);
-  if(mixedTurf())return splitRoll(model,v,range);
-  // In Shootout, power controls how quickly an exponential kick travels.
-  // k = v0 / (8 m) keeps the limit v0/k at 8 m, beyond even the widest aim.
-  const drag=shootout.active&&model==='exponential'?v/4:
-    challenge==='tour'?fields[round-1][1]:1;
-  // Rescale time and range together so launch speed stays v.
-  const f=roll(model,v,drag*range);
-  return {...f,range,drag,end:f.end/drag,reach:f.reach/drag,
-    speed:t=>f.speed(t*drag),distance:t=>f.distance(t*drag)/drag};
+  const split=mixedTurf();
+  if(!split&&challenge!=='tour')return roll(model,v,range);
+  // The slowest surface has the standard exponential range; faster ones go farther.
+  const drag=fields[round-1][1];
+  const rate=model==='linear'?drag:(v/exponentialRange)*(drag/maxDrag);
+  return split?splitRoll(model,v,range,rate):roll(model,v,range,rate);
 }
 function keeperAt(t){
   // Alternating patrols: full sweep, near-post bias, and a keeper
@@ -82,7 +79,9 @@ function drawChart(){
   const c=graph.getContext('2d');
   c.setTransform(scale,0,0,scale,0,0);
   c.clearRect(0,0,w,h);
-  const x=t=>22+(w-37)*t/axisEnd, y=v=>h-19-v*(h-27)/4;
+  // Keep slow exponential shots visibly above the zero line on small screens.
+  const top=flight&&f.law==='exponential'?Math.ceil(f.v0*5)/5:4;
+  const x=t=>28+(w-43)*t/axisEnd, y=v=>h-19-v*(h-27)/top;
   const small=h<85;
   c.font='bold '+(small?10:12)+'px Consolas,monospace';
   c.textBaseline='middle';
@@ -90,13 +89,13 @@ function drawChart(){
   c.fillStyle='#adc7dd';
   c.strokeStyle='#294160';
   c.textAlign='right';
-  for(let i=0;i<=4;i+=2){
-    c.fillText(i,12,y(i));c.beginPath();c.moveTo(x(0),y(i));c.lineTo(x(axisEnd),y(i));c.stroke();
+  for(const v of [0,top/2,top]){
+    c.fillText(v,23,y(v));c.beginPath();c.moveTo(x(0),y(v));c.lineTo(x(axisEnd),y(v));c.stroke();
   }
   c.textAlign='center';
   for(let i=0;i<=4;i++){
     const t=axisEnd*i/4;
-    c.beginPath();c.moveTo(x(t),y(4));c.lineTo(x(t),y(0));c.stroke();
+    c.beginPath();c.moveTo(x(t),y(top));c.lineTo(x(t),y(0));c.stroke();
     c.fillText(t+'s',x(t),h-6);
   }
   function curve(to){
@@ -110,7 +109,7 @@ function drawChart(){
   c.setLineDash([5,5]);c.lineWidth=2;c.strokeStyle=flight?'#58819b':'#52daca';c.stroke();
   c.setLineDash([]);
   if(f.change&&f.change<axisEnd){
-    c.fillStyle='#ffdc56';c.fillRect(x(f.change)-1,y(4),2,y(0)-y(4));
+    c.fillStyle='#ffdc56';c.fillRect(x(f.change)-1,y(top),2,y(0)-y(top));
   }
   const t=flight?elapsed:0;
   if(t>0){
@@ -123,11 +122,11 @@ function drawChart(){
   c.fillStyle=flight?'#ffdb50':'#51f6d6';c.fill();
   const v=Number(f.v0.toFixed(2));
   $('formula').textContent=f.law==='linear'?'v(t) = max('+v+' - t, 0)':'v(t) = '+v+'e';
-  if(f.split)$('formula').textContent=f.law==='linear'?'Halfway: Linear → Exp.':'Halfway: Exp. → Linear';
+  if(f.change)$('formula').textContent=(f.law==='linear'?'a':'k')+': '+Number(f.rate.toFixed(4))+' → '+Number(f.secondRate.toFixed(4));
   else if(f.law!=='linear'){
-    const k=Number((f.drag/2).toFixed(5));
+    const k=Number(f.rate.toFixed(5));
     $('formula').appendChild(document.createElement('sup')).textContent=k===.5?'-t/2':'-'+k+'t';
-  }else if(f.drag!==1)$('formula').textContent='max('+v+' - '+f.drag+'t, 0)';
+  }else if(f.rate!==1)$('formula').textContent='max('+v+' - '+f.rate+'t, 0)';
   graph.setAttribute('aria-label',(flight?'Shot':'Preview')+': '+$('formula').textContent+
     '. '+f.speed(t).toFixed(2)+' metres per second at '+t.toFixed(2)+' seconds.');
   curveDirty=false;
@@ -256,9 +255,7 @@ function finish(){
   $('verdict').hidden=false;
   art.title($('message'),result,result==='GOAL!');
   $('message').setAttribute('aria-label',result);
-  $('detail').textContent=result==='SHORT!'&&(flight.finishLaw||flight.law)==='exponential'?
-    'At '+Number(flight.end.toFixed(2))+' s: '+flight.distance(flight.end).toFixed(2)+' m | Limit: '+flight.reach.toFixed(2)+' m':
-    final?'Final score: '+total+' / '+shots:
+  $('detail').textContent=final?'Final score: '+total+' / '+shots:
     (result==='SHORT!'?'Range: '+flight.reach.toFixed(2)+' m':'Time: '+elapsed.toFixed(2)+' s')+
     '   |   '+flight.v0.toFixed(2)+' m/s start';
   if(flight.blocked)$('detail').textContent='Blocked at the wall / '+elapsed.toFixed(2)+' s'+(final?' / Goals '+total:'');
