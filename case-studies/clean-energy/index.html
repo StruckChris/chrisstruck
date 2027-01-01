@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Christopher M. Struck">
+<meta name="description" content="A comparison of the electricity that U.S. yard trimmings could produce as biogas with the electricity generated from coal, from household collection to national supply.">
+<link rel="canonical" href="https://struckchris.github.io/chrisstruck/case-studies/clean-energy/index.html">
+<title>Why yard waste cannot replace coal | U.S. electricity case study</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e52;--text:#233c55;--sub:#435c75;--blue:#1457a2;--pale:#eaf4ff;--line:#c5d8ec;--loss:#8e2030;--gain:#145e3b}
+body{margin:0;background:#eef3f9;color:var(--text);font:16px/1.46 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+article{max-width:846px;margin:24px auto;background:white}
+section{padding:36px 52px 28px}
+section+section{border-top:1px solid var(--line)}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;color:var(--sub);font-size:13px}
+header{padding-bottom:11px;border-bottom:2px solid var(--blue);flex-wrap:wrap}
+header b,.label{color:var(--blue);font-weight:700}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal 39px/1.1 Georgia,"Times New Roman",serif;color:var(--ink);text-wrap:balance;margin:19px 0 12px}
+h2{font-size:34px}
+h3{font-size:18px;color:var(--ink);margin:14px 0 4px;line-height:1.25}
+p{margin-bottom:10px;text-wrap:pretty}
+strong{color:var(--ink)}
+.intro{font-size:18px;line-height:1.42}
+.label{font-size:14px;display:block;margin-bottom:4px}
+figure{border-block:1px solid var(--line);margin:15px 0;padding:14px 0;break-inside:avoid}
+figcaption{font-size:17px;font-weight:650;color:var(--ink);margin-bottom:9px;line-height:1.3}
+.loss{color:var(--loss)}.gain{color:var(--gain)}
+.caption{font-size:13px;line-height:1.4;color:var(--sub);margin:9px 0 0}
+.plot{display:block;width:100%;height:auto;overflow:visible;font:14px "Segoe UI",Arial,sans-serif;fill:var(--sub)}
+.compact{display:none}
+.grid{stroke:#cfdeed;stroke-width:1}
+.base{stroke:#7f98b3;stroke-width:1.2}
+.mark{fill:var(--ink);font-weight:650}
+.focus{fill:var(--blue);font-weight:700}
+.positive{fill:var(--gain);font-weight:700}
+.negative{fill:var(--loss);font-weight:700}
+.legend{display:flex;align-items:center;gap:5px 20px;flex-wrap:wrap;font-size:13px;margin:3px 0 8px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;background:var(--swatch);width:19px;height:10px}
+table{border-collapse:collapse;width:100%;color:var(--ink);font-size:15px;line-height:1.32}
+th,td{text-align:right;vertical-align:middle;padding:8px 6px;border-bottom:1px solid #dce6f1}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--sub);font-weight:600}
+tbody th{font-weight:400}
+tbody tr:last-child>*{border:0}
+.total{background:var(--pale)}
+.total>*{font-weight:650}
+.total th{padding-left:7px}
+.conclusion{background:var(--pale);border-left:4px solid var(--blue);margin:14px 0 18px;padding:13px 16px}
+.conclusion p:last-child{margin:0}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:9px;align-items:flex-start;line-height:1.42}
+footer div{flex:1}
+footer span{font-weight:650;color:var(--blue);white-space:nowrap}
+a{color:var(--blue);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media screen and (max-width:760px){
+ article{margin:0}section{padding:26px 5%}
+ h1{font-size:34px}h2{font-size:30px}.intro{font-size:17px}
+}
+@media screen and (max-width:600px){
+ h1{font-size:30px}h2{font-size:27px}h3,figcaption{font-size:16px}
+ .wide{display:none}.compact{display:block}
+ table{font-size:13px}th,td{padding:8px 3px}
+ thead th{font-size:12px}
+ footer{flex-wrap:wrap;gap:10px}footer div{flex-basis:100%}.conclusion{padding:12px}
+ .legend{column-gap:14px}
+}
+@page{size:letter;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font-size:15.5px;line-height:1.4}
+ article{margin:0;max-width:none}
+ section{display:flex;flex-direction:column;min-height:10.94in;padding:35px 52px 27px;break-after:page}
+ section+section{border:0}section:last-child{break-after:auto}
+ h1{font-size:38px}h2{font-size:34px}
+ h3{font-size:17px;margin-top:10px}.intro{font-size:17px}
+ th,td{padding-block:7px}
+ p{margin-bottom:9px}
+ figure{margin:9px 0 12px;padding:12px 0}
+ .conclusion{margin:10px 0 16px}
+ footer{margin-top:auto;font-size:12.5px}
+}
+.case-nav{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;max-width:846px;margin:0 auto;padding:18px 0 0;font-size:15px}
+.case-nav a{white-space:nowrap}
+.case-nav .author{margin-right:auto;font-weight:700;color:var(--ink);text-decoration:none}
+@media screen and (max-width:880px){
+ .case-nav{padding:14px 5%;font-size:14px;gap:.4rem .8rem}
+}
+@media print{.case-nav{display:none}}
+</style>
+</head>
+<body>
+<nav class="case-nav" aria-label="Site navigation">
+ <a class="author" href="../../index.html">Christopher M. Struck</a>
+ <a href="../../index.html">Back to Main Page</a>
+ <a href="../../companion-work.html#clean-energy">Companion Work</a>
+ <a href="Yard-Waste-Biogas-Case-Study.pdf">View the three-page PDF</a>
+</nav>
+<main>
+<article>
+<section aria-labelledby="title">
+<header><b>Energy case study &nbsp;/&nbsp; U.S. electricity</b><span>Christopher M. Struck</span></header>
+<h1 id="title">Why yard waste cannot replace coal</h1>
+<p class="intro">Converting every ton of U.S. yard trimmings to fuel would offset only <strong>0.42% of 2020 coal generation</strong> in this model. The supply falls short even before collection and processing costs.</p>
+<figure>
+<figcaption>U.S. electricity generation versus the yard-waste limit, TWh per year</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="U.S. net generation in TWh. Coal fell from 1,986 to 773 and natural gas rose from 883 to 1,627 over 2008 to 2020. The dashed reference at 3.21 TWh is the maximum output from all U.S. yard trimmings in this model." class="plot wide" viewBox="0 0 712 260">
+<line x1="46" y1="232" x2="590" y2="232" class="base" />
+<text x="40" y="236" class="" text-anchor="end" style="font-size:13px">0</text>
+<line x1="46" y1="180" x2="590" y2="180" class="grid" />
+<text x="40" y="184" class="" text-anchor="end" style="font-size:13px">500</text>
+<line x1="46" y1="128" x2="590" y2="128" class="grid" />
+<text x="40" y="132" class="" text-anchor="end" style="font-size:13px">1,000</text>
+<line x1="46" y1="76" x2="590" y2="76" class="grid" />
+<text x="40" y="80" class="" text-anchor="end" style="font-size:13px">1,500</text>
+<line x1="46" y1="24" x2="590" y2="24" class="grid" />
+<text x="40" y="28" class="" text-anchor="end" style="font-size:13px">2,000</text>
+<text x="46" y="255" class="" text-anchor="middle" style="font-size:13px">2008</text>
+<text x="136.67" y="255" class="" text-anchor="middle" style="font-size:13px">2010</text>
+<text x="227.33" y="255" class="" text-anchor="middle" style="font-size:13px">2012</text>
+<text x="318" y="255" class="" text-anchor="middle" style="font-size:13px">2014</text>
+<text x="408.67" y="255" class="" text-anchor="middle" style="font-size:13px">2016</text>
+<text x="499.33" y="255" class="" text-anchor="middle" style="font-size:13px">2018</text>
+<text x="590" y="255" class="" text-anchor="middle" style="font-size:13px">2020</text>
+<polyline points="46,25.48 91.33,49.39 136.67,39.88 182,51.72 227.33,74.54 272.67,67.56 318,67.5 363.33,91.35 408.67,103.13 454,106.59 499.33,112.45 544.67,131.64 590,151.57" fill="none" stroke="#123558" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="46" cy="25.48" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="91.33" cy="49.39" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="136.67" cy="39.88" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="182" cy="51.72" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="227.33" cy="74.54" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="272.67" cy="67.56" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="318" cy="67.5" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="363.33" cy="91.35" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="408.67" cy="103.13" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="454" cy="106.59" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="499.33" cy="112.45" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="544.67" cy="131.64" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="590" cy="151.57" r="4.4" fill="#123558" stroke="white" stroke-width="1.5"/>
+<text x="600" y="148.57" class="mark" text-anchor="start" style="font-size:15px">Coal</text>
+<text x="600" y="170.57" class="" text-anchor="start" style="font-size:15px">773</text>
+<polyline points="46,140.17 91.33,136.22 136.67,129.28 182,126.58 227.33,104.51 272.67,115.02 318,114.83 363.33,93.19 408.67,88.56 454,97.04 499.33,78.93 544.67,66.79 590,62.81" fill="none" stroke="#2173be" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="46" cy="140.17" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="91.33" cy="136.22" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="136.67" cy="129.28" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="182" cy="126.58" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="227.33" cy="104.51" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="272.67" cy="115.02" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="318" cy="114.83" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="363.33" cy="93.19" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="408.67" cy="88.56" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="454" cy="97.04" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="499.33" cy="78.93" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="544.67" cy="66.79" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="590" cy="62.81" r="4.4" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<text x="600" y="59.81" class="mark" text-anchor="start" style="font-size:15px">Natural gas</text>
+<text x="600" y="81.81" class="" text-anchor="start" style="font-size:15px">1,627</text>
+<line x1="46" y1="231.66616" x2="590" y2="231.66616" stroke="#914413" stroke-width="1" stroke-dasharray="6 3"/>
+<text x="60" y="221" fill="#813f0c" font-weight="650" style="font-size:15px">3.21 TWh: maximum from all U.S. yard trimmings in this model</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="U.S. net generation in TWh. Coal fell from 1,986 to 773 and natural gas rose from 883 to 1,627 over 2008 to 2020. The dashed reference at 3.21 TWh is the maximum output from all U.S. yard trimmings in this model." class="plot compact" viewBox="0 0 340 233">
+<line x1="46" y1="205" x2="276" y2="205" class="base" />
+<text x="40" y="209" class="" text-anchor="end" style="font-size:11px">0</text>
+<line x1="46" y1="159.5" x2="276" y2="159.5" class="grid" />
+<text x="40" y="163.5" class="" text-anchor="end" style="font-size:11px">500</text>
+<line x1="46" y1="114" x2="276" y2="114" class="grid" />
+<text x="40" y="118" class="" text-anchor="end" style="font-size:11px">1,000</text>
+<line x1="46" y1="68.5" x2="276" y2="68.5" class="grid" />
+<text x="40" y="72.5" class="" text-anchor="end" style="font-size:11px">1,500</text>
+<line x1="46" y1="23" x2="276" y2="23" class="grid" />
+<text x="40" y="27" class="" text-anchor="end" style="font-size:11px">2,000</text>
+<text x="46" y="228" class="" text-anchor="middle" style="font-size:13px">2008</text>
+<text x="122.67" y="228" class="" text-anchor="middle" style="font-size:13px">2012</text>
+<text x="199.33" y="228" class="" text-anchor="middle" style="font-size:13px">2016</text>
+<text x="276" y="228" class="" text-anchor="middle" style="font-size:13px">2020</text>
+<polyline points="46,24.29 65.17,45.21 84.33,36.9 103.5,47.26 122.67,67.22 141.83,61.12 161,61.06 180.17,81.93 199.33,92.24 218.5,95.27 237.67,100.4 256.83,117.19 276,134.62" fill="none" stroke="#123558" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="46" cy="24.29" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="65.17" cy="45.21" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="84.33" cy="36.9" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="103.5" cy="47.26" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="122.67" cy="67.22" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="141.83" cy="61.12" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="161" cy="61.06" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="180.17" cy="81.93" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="199.33" cy="92.24" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="218.5" cy="95.27" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="237.67" cy="100.4" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="256.83" cy="117.19" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<circle cx="276" cy="134.62" r="3.2" fill="#123558" stroke="white" stroke-width="1.5"/>
+<text x="286" y="131.62" class="mark" text-anchor="start" style="font-size:13px">Coal</text>
+<text x="286" y="149.62" class="" text-anchor="start" style="font-size:13px">773</text>
+<polyline points="46,124.65 65.17,121.19 84.33,115.12 103.5,112.75 122.67,93.44 141.83,102.64 161,102.48 180.17,83.55 199.33,79.49 218.5,86.91 237.67,71.06 256.83,60.44 276,56.96" fill="none" stroke="#2173be" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="46" cy="124.65" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="65.17" cy="121.19" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="84.33" cy="115.12" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="103.5" cy="112.75" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="122.67" cy="93.44" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="141.83" cy="102.64" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="161" cy="102.48" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="180.17" cy="83.55" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="199.33" cy="79.49" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="218.5" cy="86.91" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="237.67" cy="71.06" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="256.83" cy="60.44" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<circle cx="276" cy="56.96" r="3.2" fill="#2173be" stroke="white" stroke-width="1.5"/>
+<text x="286" y="53.96" class="mark" text-anchor="start" style="font-size:13px">Gas</text>
+<text x="286" y="71.96" class="" text-anchor="start" style="font-size:13px">1,627</text>
+<line x1="46" y1="204.70789" x2="276" y2="204.70789" stroke="#914413" stroke-width="1" stroke-dasharray="6 3"/>
+<text x="54" y="194" fill="#813f0c" font-weight="650" style="font-size:12px">Yard waste: 3.21 TWh model limit</text>
+</svg>
+<p class="caption">Solid lines show reported generation. The dashed line marks the 2018 yard-waste estimate on the same scale.</p>
+</figure>
+<h3>Coal still generated 241 times as much electricity after a 61% decline</h3>
+<p>U.S. coal generation fell from 1,985.8 TWh in 2008 to 773.4 TWh in 2020. The model assumes that all <strong>35.4 million short tons</strong> of yard trimmings reported in 2018 qualify for conversion to liquefied methane for gas turbines. It excludes sewage, manure, food scraps and fuel crops.</p>
+<table>
+<thead><tr><th scope="col">Annual electricity</th><th scope="col">TWh</th><th scope="col">Relative to yard waste</th></tr></thead>
+<tbody>
+<tr><th scope="row">Coal generation in 2020</th><td>773.4</td><td>241&times;</td></tr>
+<tr><th scope="row">Decline in coal generation, 2008 to 2020</th><td>1,212.4</td><td>377&times;</td></tr>
+<tr class="total"><th scope="row">All U.S. yard trimmings, modeled maximum</th><td>3.21</td><td>1&times;</td></tr>
+</tbody></table>
+<p class="caption">The maximum covers 0.27% of the decline in annual generation. The data do not isolate peak demand.</p>
+<div class="conclusion"><strong class="label">Even a 1% target exceeds the national supply</strong>
+<p>Replacing 1% of 2020 coal generation would take 85.2 million short tons of yard trimmings at the modeled yield, <strong>49.8 million tons more</strong> than the entire U.S. supply.</p></div>
+<footer><div><b>Sources:</b> U.S. Energy Information Administration (EIA), net generation: <a href="https://www.eia.gov/totalenergy/data/annual/showtext.php?t=ptb0802a">2008-09</a> &middot; <a href="https://www.eia.gov/totalenergy/data/monthly/pdf/sec7_5.pdf">2010-14</a> &middot; <a href="https://www.eia.gov/electricity/annual/table.php?t=epa_03_01_a.html">2015-20</a>. U.S. Environmental Protection Agency (EPA), <a href="https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/yard-trimmings-material-specific-data">yard trimmings</a>. Conversion assumptions appear on page 2.</div><span>01 / 03</span></footer>
+</section>
+<section aria-labelledby="resource">
+<header><b>Energy case study &nbsp;/&nbsp; Resource limits</b><span>Christopher M. Struck</span></header>
+<h2 id="resource">The national total overstates usable waste</h2>
+<p class="intro">In 2018, <strong>70% of U.S. yard trimmings already had another use.</strong> Composting and mulching took 22.3 million short tons, and facilities burned another 2.57 million for energy. Counting either as new fuel would displace an existing use.</p>
+<figure>
+<figcaption>U.S. yard trimmings by destination, million short tons</figcaption>
+<div class="legend"><span><i style="--swatch:#1559a5"></i>Landfill</span><span><i style="--swatch:#9dc8f2"></i>Compost or mulch</span><span><i style="--swatch:#607b97"></i>Energy recovery</span></div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="U.S. yard waste by destination in selected years, million short tons. In 2018, 10.53 million went to landfills, 22.3 to compost or mulch and 2.57 to energy recovery." class="plot wide" viewBox="0 0 712 224">
+<line x1="39" y1="196" x2="711" y2="196" class="base" />
+<text x="29" y="200" class="" text-anchor="end" style="font-size:13px">0</text>
+<line x1="39" y1="151" x2="711" y2="151" class="grid" />
+<text x="29" y="155" class="" text-anchor="end" style="font-size:13px">10</text>
+<line x1="39" y1="106" x2="711" y2="106" class="grid" />
+<text x="29" y="110" class="" text-anchor="end" style="font-size:13px">20</text>
+<line x1="39" y1="61" x2="711" y2="61" class="grid" />
+<text x="29" y="65" class="" text-anchor="end" style="font-size:13px">30</text>
+<line x1="39" y1="16" x2="711" y2="16" class="grid" />
+<text x="29" y="20" class="" text-anchor="end" style="font-size:13px">40</text>
+<rect x="60.42" y="142.45" width="68" height="53.55" fill="#1559a5"/>
+<rect x="60.42" y="71.48" width="68" height="70.97" fill="#9dc8f2"/>
+<rect x="60.42" y="58.62" width="68" height="12.87" fill="#607b97"/>
+<text x="94.42" y="218" class="" text-anchor="middle" style="font-size:14px">2000</text>
+<text x="94.42" y="173.22" fill="white" font-weight="600" text-anchor="middle" style="font-size:14px">11.9</text>
+<rect x="171.25" y="151.05" width="68" height="44.95" fill="#1559a5"/>
+<rect x="171.25" y="61.67" width="68" height="89.37" fill="#9dc8f2"/>
+<rect x="171.25" y="51.69" width="68" height="9.99" fill="#607b97"/>
+<text x="205.25" y="218" class="" text-anchor="middle" style="font-size:14px">2005</text>
+<text x="205.25" y="177.52" fill="white" font-weight="600" text-anchor="middle" style="font-size:14px">10.0</text>
+<rect x="282.08" y="143.4" width="68" height="52.6" fill="#1559a5"/>
+<rect x="282.08" y="57" width="68" height="86.4" fill="#9dc8f2"/>
+<rect x="282.08" y="45.7" width="68" height="11.29" fill="#607b97"/>
+<text x="316.08" y="218" class="" text-anchor="middle" style="font-size:14px">2010</text>
+<text x="316.08" y="173.7" fill="white" font-weight="600" text-anchor="middle" style="font-size:14px">11.7</text>
+<rect x="392.92" y="147.4" width="68" height="48.6" fill="#1559a5"/>
+<rect x="392.92" y="51.59" width="68" height="95.81" fill="#9dc8f2"/>
+<rect x="392.92" y="39.76" width="68" height="11.84" fill="#607b97"/>
+<text x="426.92" y="218" class="" text-anchor="middle" style="font-size:14px">2015</text>
+<text x="426.92" y="175.7" fill="white" font-weight="600" text-anchor="middle" style="font-size:14px">10.8</text>
+<rect x="503.75" y="157.07" width="68" height="38.93" fill="#1559a5"/>
+<rect x="503.75" y="47.19" width="68" height="109.89" fill="#9dc8f2"/>
+<rect x="503.75" y="37.69" width="68" height="9.5" fill="#607b97"/>
+<text x="537.75" y="218" class="" text-anchor="middle" style="font-size:14px">2017</text>
+<text x="537.75" y="180.54" fill="white" font-weight="600" text-anchor="middle" style="font-size:14px">8.7</text>
+<rect x="614.58" y="148.62" width="68" height="47.38" fill="#1559a5"/>
+<rect x="614.58" y="48.27" width="68" height="100.35" fill="#9dc8f2"/>
+<rect x="614.58" y="36.7" width="68" height="11.56" fill="#607b97"/>
+<text x="648.58" y="218" class="mark" text-anchor="middle" style="font-size:14px">2018</text>
+<text x="648.58" y="176.31" fill="white" font-weight="600" text-anchor="middle" style="font-size:14px">10.5</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="U.S. yard waste by destination in selected years, million short tons. In 2018, 10.53 million went to landfills, 22.3 to compost or mulch and 2.57 to energy recovery." class="plot compact" viewBox="0 0 340 210">
+<line x1="39" y1="182" x2="339" y2="182" class="base" />
+<text x="29" y="186" class="" text-anchor="end" style="font-size:13px">0</text>
+<line x1="39" y1="142" x2="339" y2="142" class="grid" />
+<text x="29" y="146" class="" text-anchor="end" style="font-size:13px">10</text>
+<line x1="39" y1="102" x2="339" y2="102" class="grid" />
+<text x="29" y="106" class="" text-anchor="end" style="font-size:13px">20</text>
+<line x1="39" y1="62" x2="339" y2="62" class="grid" />
+<text x="29" y="66" class="" text-anchor="end" style="font-size:13px">30</text>
+<line x1="39" y1="22" x2="339" y2="22" class="grid" />
+<text x="29" y="26" class="" text-anchor="end" style="font-size:13px">40</text>
+<rect x="46.42" y="134.4" width="34" height="47.6" fill="#1559a5"/>
+<rect x="46.42" y="71.32" width="34" height="63.08" fill="#9dc8f2"/>
+<rect x="46.42" y="59.88" width="34" height="11.44" fill="#607b97"/>
+<text x="63.42" y="204" class="" text-anchor="middle" style="font-size:12px">2000</text>
+<text x="63.42" y="162.2" fill="white" font-weight="600" text-anchor="middle" style="font-size:11px">11.9</text>
+<rect x="95.25" y="142.04" width="34" height="39.96" fill="#1559a5"/>
+<rect x="95.25" y="62.6" width="34" height="79.44" fill="#9dc8f2"/>
+<rect x="95.25" y="53.72" width="34" height="8.88" fill="#607b97"/>
+<text x="112.25" y="204" class="" text-anchor="middle" style="font-size:12px">2005</text>
+<text x="112.25" y="166.02" fill="white" font-weight="600" text-anchor="middle" style="font-size:11px">10.0</text>
+<rect x="144.08" y="135.24" width="34" height="46.76" fill="#1559a5"/>
+<rect x="144.08" y="58.44" width="34" height="76.8" fill="#9dc8f2"/>
+<rect x="144.08" y="48.4" width="34" height="10.04" fill="#607b97"/>
+<text x="161.08" y="204" class="" text-anchor="middle" style="font-size:12px">2010</text>
+<text x="161.08" y="162.62" fill="white" font-weight="600" text-anchor="middle" style="font-size:11px">11.7</text>
+<rect x="192.92" y="138.8" width="34" height="43.2" fill="#1559a5"/>
+<rect x="192.92" y="53.64" width="34" height="85.16" fill="#9dc8f2"/>
+<rect x="192.92" y="43.12" width="34" height="10.52" fill="#607b97"/>
+<text x="209.92" y="204" class="" text-anchor="middle" style="font-size:12px">2015</text>
+<text x="209.92" y="164.4" fill="white" font-weight="600" text-anchor="middle" style="font-size:11px">10.8</text>
+<rect x="241.75" y="147.4" width="34" height="34.6" fill="#1559a5"/>
+<rect x="241.75" y="49.72" width="34" height="97.68" fill="#9dc8f2"/>
+<rect x="241.75" y="41.28" width="34" height="8.44" fill="#607b97"/>
+<text x="258.75" y="204" class="" text-anchor="middle" style="font-size:12px">2017</text>
+<text x="258.75" y="168.7" fill="white" font-weight="600" text-anchor="middle" style="font-size:11px">8.7</text>
+<rect x="290.58" y="139.88" width="34" height="42.12" fill="#1559a5"/>
+<rect x="290.58" y="50.68" width="34" height="89.2" fill="#9dc8f2"/>
+<rect x="290.58" y="40.4" width="34" height="10.28" fill="#607b97"/>
+<text x="307.58" y="204" class="mark" text-anchor="middle" style="font-size:12px">2018</text>
+<text x="307.58" y="164.94" fill="white" font-weight="600" text-anchor="middle" style="font-size:11px">10.5</text>
+</svg>
+<p class="caption">Selected years. Labels show landfilled tonnage. The EPA includes homes, businesses and institutions. Its totals do not identify the share of material clean enough for fuel production.</p>
+</figure>
+<h3>Landfilled trimmings alone: 0.12% of coal generation</h3>
+<p>Landfills received 10.53 million short tons in 2018. Even if every ton had been separated before disposal and met the model&rsquo;s quality assumptions, the result would be <strong>0.96 TWh, or 0.12% of 2020 coal generation</strong>. This is a hypothetical diversion, not a measured supply of clean trimmings.</p>
+<h3>How the model sets the 3.21 TWh limit</h3>
+<p>The EPA estimates that a short ton of yard trimmings generates 21.1 kg of methane. The model assumes full methane recovery from every ton. It deducts 10% for liquefaction but omits leakage, flaring, purification losses and other plant energy use.</p>
+<p>That leaves 18.99 kg of methane per short ton. At the 2020 U.S. gas turbine heat rate, this translates to <strong>90.8 kWh per short ton</strong>. Multiplying by 35.4 million tons gives 3.21 TWh. Even if liquefaction used no energy, the result would still be less than 0.47% of 2020 coal generation.</p>
+<p class="caption">Calculation: 18.99 kg &times; 2.20462 lb/kg &times; 24,000 Btu/lb &divide; 11,069 Btu/kWh. The 10% deduction is an assumption based on the EIA&rsquo;s 7-15% range for liquefied natural gas terminals. It is not a measured loss at a yard-waste facility.</p>
+<footer><div><b>Sources:</b> <a href="https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/yard-trimmings-material-specific-data">EPA yard trimmings</a> &middot; <a href="https://www.epa.gov/system/files/documents/2024-01/warm_management_practices_v16_dec.pdf#page=23">EPA WARM v16, Exhibit 3-5</a> (methane generated, not net output) &middot; <a href="https://www.energy.gov/sites/default/files/2014/03/f12/fcm01r0.pdf#page=21">DOE methane heat content</a> &middot; <a href="https://www.eia.gov/energyexplained/natural-gas/liquefied-natural-gas.php">EIA liquefaction</a> &middot; <a href="https://www.eia.gov/electricity/annual/table.php?t=epa_08_02.html">EIA gas turbine heat rates, Table 8.2</a>.</div><span>02 / 03</span></footer>
+</section>
+<section aria-labelledby="households">
+<header><b>Energy case study &nbsp;/&nbsp; Household collection</b><span>Christopher M. Struck</span></header>
+<h2 id="households">What 100,000 households add up to</h2>
+<p class="intro">U.S. power plants burned <strong>394.94 million metric tons of coal</strong> in 2020. By comparison, 30 weeks of yard waste from 100,000 households at the 2024 Minneapolis collection rate would yield just <strong>296 metric tons of liquefied methane</strong> under the model.</p>
+<figure>
+<figcaption>Annual fuel mass: reported coal use and modeled methane, metric tons</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Annual fuel mass in metric tons, with bar lengths proportional to actual mass. U.S. coal used to generate electricity in 2020: 394.94 million. Modeled liquefied methane from all U.S. yard trimmings: 672,246. Modeled from 100,000 homes: 296." class="plot wide" viewBox="0 0 712 205">
+<text x="0" y="24" class="mark" text-anchor="start" style="font-size:16px">U.S. coal burned for electricity, 2020</text>
+<text x="711" y="24" class="mark" text-anchor="end" style="font-size:21px">394,944,000</text>
+<rect x="0" y="37" width="712" height="16" fill="#e8f0f9"/>
+<rect x="0" y="37" width="712.00000000" height="16" fill="#123558"/>
+<text x="0" y="97" class="mark" text-anchor="start" style="font-size:16px">All U.S. yard trimmings, modeled methane</text>
+<text x="711" y="97" class="mark" text-anchor="end" style="font-size:21px">672,246</text>
+<rect x="0" y="110" width="712" height="16" fill="#e8f0f9"/>
+<rect x="0" y="110" width="1.21191717" height="16" fill="#1559a5"/>
+<text x="0" y="170" class="mark" text-anchor="start" style="font-size:16px">100,000 homes, modeled methane</text>
+<text x="711" y="170" class="mark" text-anchor="end" style="font-size:21px">296</text>
+<rect x="0" y="183" width="712" height="16" fill="#e8f0f9"/>
+<rect x="0" y="183" width="0.00053407" height="16" fill="#9e4816"/>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Annual fuel mass in metric tons, with bar lengths proportional to actual mass. U.S. coal used to generate electricity in 2020: 394.94 million. Modeled liquefied methane from all U.S. yard trimmings: 672,246. Modeled from 100,000 homes: 296." class="plot compact" viewBox="0 0 340 239">
+<text x="0" y="24" class="mark" text-anchor="start" style="font-size:13px">U.S. coal burned for electricity, 2020</text>
+<text x="339" y="48" class="mark" text-anchor="end" style="font-size:19px">394,944,000</text>
+<rect x="0" y="58" width="340" height="16" fill="#e8f0f9"/>
+<rect x="0" y="58" width="340.00000000" height="16" fill="#123558"/>
+<text x="0" y="103" class="mark" text-anchor="start" style="font-size:13px">All U.S. yard trimmings, modeled methane</text>
+<text x="339" y="127" class="mark" text-anchor="end" style="font-size:19px">672,246</text>
+<rect x="0" y="137" width="340" height="16" fill="#e8f0f9"/>
+<rect x="0" y="137" width="0.57872449" height="16" fill="#1559a5"/>
+<text x="0" y="182" class="mark" text-anchor="start" style="font-size:13px">100,000 homes, modeled methane</text>
+<text x="339" y="206" class="mark" text-anchor="end" style="font-size:19px">296</text>
+<rect x="0" y="216" width="340" height="16" fill="#e8f0f9"/>
+<rect x="0" y="216" width="0.00025503" height="16" fill="#9e4816"/>
+</svg>
+<p class="caption">Bar lengths use the same linear scale. The 296-ton bar is too small to see. Coal and methane differ in energy per ton, so page 1 compares electricity rather than fuel weight.</p>
+</figure>
+<h3>Less than 3 kg of methane per household per year</h3>
+<p>At 10.4 pounds per home per week, the example requires separating and processing <strong>15,600 short tons of trimmings</strong> for 296 metric tons of methane. Minneapolis already collects this waste. The model assumes none of it is rejected.</p>
+<h3>Sewage sludge and food scraps are separate from yard waste</h3>
+<p>In May 2024, <strong>sewage sludge accounted for 92%</strong> of the organic material by wet weight at New York City&rsquo;s Newtown Creek plant. Food scraps made up 8%. The plant supplied gas to the local utility. The input weights do not establish how much gas each material produced or whether it displaced any coal.</p>
+<p>In 2020, U.S. utility-scale plants generated <strong>2.20 TWh</strong> from the EIA&rsquo;s entire &ldquo;other waste biomass&rdquo; category, <strong>0.28% of coal generation</strong>. That category includes sludge, digester gases and agricultural byproducts. That figure cannot be attributed to sewage alone.</p>
+<div class="conclusion"><strong class="label">Conclusion</strong>
+<p>Household yard waste is not a viable replacement for U.S. coal generation. Even counting all yard trimmings from homes, businesses and institutions leaves <strong>99.58% of coal output unmatched</strong>.</p></div>
+<footer><div><b>Sources:</b> <a href="https://www.miamidade.gov/resources/solid-waste/documents/zero-waste/appendix-e.pdf#page=57">WSP, Appendix E, p. 57</a> (Minneapolis, 2024) &middot; <a href="https://www.minneapolismn.gov/resident-services/garbage-recycling-cleanup/yard-waste/">Minneapolis yard waste service</a> &middot; <a href="https://www.eia.gov/electricity/Annual/table.php?t=epa_05_01_a.html">EIA coal use</a> (435.351 million short tons &times; 0.907185) &middot; <a href="https://www.nyc.gov/site/dep/news/24-032/national-grid-system-converts-wastewater-renewable-energy-dep-s-newtown-creek">NYC DEP, Newtown Creek</a> &middot; <a href="https://www.eia.gov/electricity/Annual/table.php?t=epa_03_01_b.html">EIA Table 3.1.B</a>.</div><span>03 / 03</span></footer>
+</section>
+</article>
+</main>
+</body>
+</html>

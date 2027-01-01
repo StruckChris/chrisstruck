@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Christopher M. Struck">
+<meta name="description" content="How investors valued Credit Suisse, Silicon Valley Bank, Signature Bank and First Republic before the 2023 crisis, and what deposit outflows revealed about each bank.">
+<link rel="canonical" href="https://struckchris.github.io/chrisstruck/case-studies/banking-crisis/index.html">
+<title>The 2023 banking crisis: What was a dollar of book value worth?</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e52;--text:#233c55;--sub:#435c75;--blue:#1457a2;--pale:#eaf4ff;--line:#c5d8ec;--loss:#8e2030;--gain:#145e3b}
+body{margin:0;background:#eef3f9;color:var(--text);font:16px/1.46 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+article{max-width:846px;margin:24px auto;background:white}
+section{padding:36px 52px 28px}
+section+section{border-top:1px solid var(--line)}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;color:var(--sub);font-size:13px}
+header{padding-bottom:11px;border-bottom:2px solid var(--blue);flex-wrap:wrap}
+header b,.label{color:var(--blue);font-weight:700}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal 39px/1.1 Georgia,"Times New Roman",serif;color:var(--ink);text-wrap:balance;margin:19px 0 12px}
+h2{font-size:34px}
+h3{font-size:18px;color:var(--ink);margin:14px 0 4px;line-height:1.25}
+p{margin-bottom:10px;text-wrap:pretty}
+strong{color:var(--ink)}
+.intro{font-size:18px;line-height:1.42}
+.label{font-size:14px;display:block;margin-bottom:4px}
+figure{border-block:1px solid var(--line);margin:15px 0;padding:14px 0;break-inside:avoid}
+figcaption{font-size:17px;font-weight:650;color:var(--ink);margin-bottom:9px;line-height:1.3}
+.loss{color:var(--loss)}.gain{color:var(--gain)}
+.caption{font-size:13px;line-height:1.4;color:var(--sub);margin:9px 0 0}
+.plot{display:block;width:100%;height:auto;overflow:visible;font:14px "Segoe UI",Arial,sans-serif;fill:var(--sub)}
+.compact{display:none}
+.grid{stroke:#cfdeed;stroke-width:1}
+.base{stroke:#7f98b3;stroke-width:1.2}
+.mark{fill:var(--ink);font-weight:650}
+.focus{fill:var(--blue);font-weight:700}
+.positive{fill:var(--gain);font-weight:700}
+.negative{fill:var(--loss);font-weight:700}
+.legend{display:flex;align-items:center;gap:5px 20px;flex-wrap:wrap;font-size:13px;margin:3px 0 8px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;background:var(--swatch);width:19px;height:10px}
+.bank-key .quote{height:3px;position:relative;background:#465767}
+.bank-key .quote::after{content:"";position:absolute;left:6px;top:-2px;width:5px;height:5px;background:#d4dce4;border:1px solid #465767;border-radius:50%}
+.bank-key .equity{background:#d4dce4}
+.bank .mark,.bank .focus{fill:var(--label)}
+.bank polygon{fill:var(--book);fill-opacity:var(--opacity,1)}
+.bank polyline{stroke:var(--market)}
+.bank .bookline{stroke:var(--market);stroke-opacity:.58}
+.bank circle{fill:var(--book);stroke:var(--market)}
+table{border-collapse:collapse;width:100%;color:var(--ink);font-size:15px;line-height:1.32}
+th,td{text-align:right;vertical-align:middle;padding:8px 6px;border-bottom:1px solid #dce6f1}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--sub);font-weight:600}
+tbody th{font-weight:400}
+tbody tr:last-child>*{border:0}
+.total{background:var(--pale)}
+.total>*{font-weight:650}
+.total th{padding-left:7px}
+.conclusion{background:var(--pale);border-left:4px solid var(--blue);margin:14px 0 18px;padding:13px 16px}
+.conclusion p:last-child{margin:0}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:9px;align-items:flex-start;line-height:1.42}
+footer div{flex:1}
+footer span{font-weight:650;color:var(--blue);white-space:nowrap}
+a{color:var(--blue);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media screen and (max-width:760px){
+ article{margin:0}section{padding:26px 5%}
+ h1{font-size:34px}h2{font-size:30px}.intro{font-size:17px}
+}
+@media screen and (max-width:600px){
+ h1{font-size:30px}h2{font-size:27px}h3,figcaption{font-size:16px}
+ .wide{display:none}.compact{display:block}
+ table{font-size:13px}th,td{padding:8px 3px}
+ thead th{font-size:12px}
+ footer{flex-wrap:wrap;gap:10px}footer div{flex-basis:100%}.conclusion{padding:12px}
+ .legend{column-gap:14px}
+}
+@page{size:letter;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font-size:15.5px;line-height:1.4}
+ article{margin:0;max-width:none}
+ section{display:flex;flex-direction:column;min-height:10.94in;padding:35px 52px 27px;break-after:page}
+ section+section{border:0}section:last-child{break-after:auto}
+ h1{font-size:38px}h2{font-size:34px}
+ h3{font-size:17px;margin-top:10px}.intro{font-size:17px}
+ th,td{padding-block:7px}
+ p{margin-bottom:9px}
+ figure{margin:9px 0 12px;padding:12px 0}
+ .conclusion{margin:10px 0 16px}
+ footer{margin-top:auto;font-size:12.5px}
+}
+.case-nav{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;max-width:846px;margin:0 auto;padding:18px 0 0;font-size:15px}
+.case-nav a{white-space:nowrap}
+.case-nav .author{margin-right:auto;font-weight:700;color:var(--ink);text-decoration:none}
+@media screen and (max-width:880px){
+ .case-nav{padding:14px 5%;font-size:14px;gap:.4rem .8rem}
+}
+@media print{.case-nav{display:none}}
+</style>
+</head>
+<body>
+<nav class="case-nav" aria-label="Site navigation">
+ <a class="author" href="../../index.html">Christopher M. Struck</a>
+ <a href="../../index.html">Back to Main Page</a>
+ <a href="../../companion-work.html#banking-crisis">Companion Work</a>
+ <a href="Banking-Crisis-2023-Case-Study.pdf">View the three-page PDF</a>
+</nav>
+<main>
+<article>
+<section aria-labelledby="title">
+<header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
+<h1 id="title">What was a dollar of bank equity worth?</h1>
+<p class="intro">In late 2021, a dollar of book equity was worth <strong>48 cents at Credit Suisse</strong> and <strong>over $2 at three U.S. banks</strong>. None of the four survived 2023 as an independent bank.</p>
+<figure>
+<figcaption>Market capitalization and book equity, December 2019 to December 2022</figcaption>
+<div class="legend bank-key"><span><i class="quote"></i>Market capitalization (line)</span><span><i class="equity"></i>Book equity (area)</span><span>US$ billions</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot wide" viewBox="0 0 712 380">
+<g class="bank" style="--market:#002060;--book:#b4c7e7;--label:#002060;--opacity:0.75">
+<text x="0" y="16" class="mark" text-anchor="start" style="font-size:16px">Credit Suisse</text>
+<text x="338" y="16" class="focus" text-anchor="end" style="font-size:14px">0.25&times; book</text>
+<polygon points="30,158 30,55.46 38,55.46 46,55.46 54,42.52 62,42.52 70,42.52 78,46.06 86,46.06 94,46.06 102,44.3 110,44.3 118,44.3 126,47.26 134,47.26 142,47.26 150,49.67 158,49.67 166,49.67 174,49.74 182,49.74 190,49.74 198,49.03 206,49.03 214,49.03 222,47.97 230,47.97 238,47.97 246,47.97 254,47.97 262,47.97 270,48.25 278,48.25 286,48.25 294,56.59 302,56.59 310,56.59 318,46.49 318,158"/>
+<line x1="30" y1="158" x2="318" y2="158" class="base" />
+<text x="23" y="160" class="" text-anchor="end" style="font-size:12px">0</text>
+<line x1="30" y1="101.18" x2="318" y2="101.18" class="grid" />
+<text x="23" y="103.18" class="" text-anchor="end" style="font-size:12px">25</text>
+<line x1="30" y1="44.36" x2="318" y2="44.36" class="grid" />
+<text x="23" y="46.36" class="" text-anchor="end" style="font-size:12px">50</text>
+<text x="30" y="179" class="" text-anchor="middle" style="font-size:12px">2019</text>
+<text x="126" y="179" class="" text-anchor="middle" style="font-size:12px">2020</text>
+<text x="222" y="179" class="" text-anchor="middle" style="font-size:12px">2021</text>
+<text x="318" y="179" class="" text-anchor="middle" style="font-size:12px">2022</text>
+<polyline points="30,55.46 38,55.46 46,55.46 54,42.52 62,42.52 70,42.52 78,46.06 86,46.06 94,46.06 102,44.3 110,44.3 118,44.3 126,47.26 134,47.26 142,47.26 150,49.67 158,49.67 166,49.67 174,49.74 182,49.74 190,49.74 198,49.03 206,49.03 214,49.03 222,47.97 230,47.97 238,47.97 246,47.97 254,47.97 262,47.97 270,48.25 278,48.25 286,48.25 294,56.59 302,56.59 310,56.59 318,46.49" fill="none" class="bookline" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="30,83.08 38,88.24 46,96.22 54,112.54 62,109.15 70,108.44 78,100.95 86,98.9 94,97 102,102.22 110,106.11 118,84.99 126,86.19 134,85.2 142,78.75 150,100.53 158,101.59 166,99.54 174,101.45 182,104.35 190,99.75 198,103.29 206,101.52 214,105.55 222,105.19 230,106.32 238,109.15 246,110 254,117.91 262,115.3 270,124.27 278,123.56 286,127.87 294,134.3 302,134.65 310,133.03 318,130.63" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="30" cy="83.08" r="4" stroke-width="1.5"/>
+<circle cx="126" cy="86.19" r="4" stroke-width="1.5"/>
+<circle cx="222" cy="105.19" r="4" stroke-width="1.5"/>
+<circle cx="318" cy="130.63" r="4" stroke-width="1.5"/>
+</g>
+<g class="bank" style="--market:#385723;--book:#a9d18e;--label:#385723">
+<text x="370" y="16" class="mark" text-anchor="start" style="font-size:16px">First Republic</text>
+<text x="708" y="16" class="focus" text-anchor="end" style="font-size:14px">1.28&times; book</text>
+<polygon points="400,158 400,135.64 408,135.64 416,135.64 424,134.44 432,134.44 440,134.44 448,133.95 456,133.95 464,133.95 472,132.25 480,132.25 488,132.25 496,131.26 504,131.26 512,131.26 520,128.58 528,128.58 536,128.58 544,127.87 552,127.87 560,127.87 568,124.34 576,124.34 584,124.34 592,121.87 600,121.87 608,121.87 616,121.3 624,121.3 632,121.3 640,120.66 648,120.66 656,120.66 664,119.11 672,119.11 680,119.11 688,118.34 688,158"/>
+<line x1="400" y1="158" x2="688" y2="158" class="base" />
+<text x="393" y="160" class="" text-anchor="end" style="font-size:12px">0</text>
+<line x1="400" y1="101.18" x2="688" y2="101.18" class="grid" />
+<text x="393" y="103.18" class="" text-anchor="end" style="font-size:12px">25</text>
+<line x1="400" y1="44.36" x2="688" y2="44.36" class="grid" />
+<text x="393" y="46.36" class="" text-anchor="end" style="font-size:12px">50</text>
+<text x="400" y="179" class="" text-anchor="middle" style="font-size:12px">2019</text>
+<text x="496" y="179" class="" text-anchor="middle" style="font-size:12px">2020</text>
+<text x="592" y="179" class="" text-anchor="middle" style="font-size:12px">2021</text>
+<text x="688" y="179" class="" text-anchor="middle" style="font-size:12px">2022</text>
+<polyline points="400,135.64 408,135.64 416,135.64 424,134.44 432,134.44 440,134.44 448,133.95 456,133.95 464,133.95 472,132.25 480,132.25 488,132.25 496,131.26 504,131.26 512,131.26 520,128.58 528,128.58 536,128.58 544,127.87 552,127.87 560,127.87 568,124.34 576,124.34 584,124.34 592,121.87 600,121.87 608,121.87 616,121.3 624,121.3 632,121.3 640,120.66 648,120.66 656,120.66 664,119.11 672,119.11 680,119.11 688,118.34" fill="none" class="bookline" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="400,113.03 408,115.51 416,118.83 424,125.96 432,117.34 440,115.86 448,116.71 456,114.17 464,113.81 472,115.37 480,108.66 488,107.31 496,100.53 504,101.24 512,92.48 520,91.49 528,85.41 536,81.32 544,83.01 552,78.49 560,78.07 568,78.56 576,71.09 584,72.56 592,73.9 600,87.25 608,90.92 616,91.84 624,97.07 632,94.67 640,97.85 648,91.56 656,94.95 664,103.78 672,108.02 680,105.55 688,107.31" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="400" cy="113.03" r="4" stroke-width="1.5"/>
+<circle cx="496" cy="100.53" r="4" stroke-width="1.5"/>
+<circle cx="592" cy="73.9" r="4" stroke-width="1.5"/>
+<circle cx="688" cy="107.31" r="4" stroke-width="1.5"/>
+</g>
+<g class="bank" style="--market:#00b0f0;--book:#00ccff;--label:#00678d;--opacity:0.75">
+<text x="0" y="206" class="mark" text-anchor="start" style="font-size:16px">SVB Financial</text>
+<text x="338" y="206" class="focus" text-anchor="end" style="font-size:14px">0.83&times; book</text>
+<polygon points="30,348 30,332.99 38,332.99 46,332.99 54,331.65 62,331.65 70,331.65 78,331.01 86,331.01 94,331.01 102,329.88 110,329.88 118,329.88 126,328.82 134,328.82 142,328.82 150,325 158,325 166,325 174,320.77 182,320.77 190,320.77 198,314.69 206,314.69 214,314.69 222,310.24 230,310.24 238,310.24 246,310.2 254,310.2 262,310.2 270,311.02 278,311.02 286,311.02 294,312.08 302,312.08 310,312.08 318,310.95 318,348"/>
+<line x1="30" y1="348" x2="318" y2="348" class="base" />
+<text x="23" y="350" class="" text-anchor="end" style="font-size:12px">0</text>
+<line x1="30" y1="291.18" x2="318" y2="291.18" class="grid" />
+<text x="23" y="293.18" class="" text-anchor="end" style="font-size:12px">25</text>
+<line x1="30" y1="234.36" x2="318" y2="234.36" class="grid" />
+<text x="23" y="236.36" class="" text-anchor="end" style="font-size:12px">50</text>
+<text x="30" y="369" class="" text-anchor="middle" style="font-size:12px">2019</text>
+<text x="126" y="369" class="" text-anchor="middle" style="font-size:12px">2020</text>
+<text x="222" y="369" class="" text-anchor="middle" style="font-size:12px">2021</text>
+<text x="318" y="369" class="" text-anchor="middle" style="font-size:12px">2022</text>
+<polyline points="30,332.99 38,332.99 46,332.99 54,331.65 62,331.65 70,331.65 78,331.01 86,331.01 94,331.01 102,329.88 110,329.88 118,329.88 126,328.82 134,328.82 142,328.82 150,325 158,325 166,325 174,320.77 182,320.77 190,320.77 198,314.69 206,314.69 214,314.69 222,310.24 230,310.24 238,310.24 246,310.2 254,310.2 262,310.2 270,311.02 278,311.02 286,311.02 294,312.08 302,312.08 310,312.08 318,310.95" fill="none" class="bookline" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="30,318.51 38,319.78 46,323.59 54,330.3 62,325.36 70,322.89 78,322.67 86,321.62 94,317.94 102,319.71 110,313.77 118,307.42 126,302.33 134,296.4 142,288.41 150,288.69 158,277.46 166,276.05 174,279.3 182,275.34 190,271.81 198,261.71 206,252.32 214,258.03 222,257.54 230,273.44 238,267 246,274.77 254,282.83 262,282.69 270,294.42 278,293.85 286,294.98 294,297.45 302,316.95 310,317.8 318,317.1" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="30" cy="318.51" r="4" stroke-width="1.5"/>
+<circle cx="126" cy="302.33" r="4" stroke-width="1.5"/>
+<circle cx="222" cy="257.54" r="4" stroke-width="1.5"/>
+<circle cx="318" cy="317.1" r="4" stroke-width="1.5"/>
+</g>
+<g class="bank" style="--market:#bf9000;--book:#ffd966;--label:#805e00">
+<text x="370" y="206" class="mark" text-anchor="start" style="font-size:16px">Signature Bank</text>
+<text x="708" y="206" class="focus" text-anchor="end" style="font-size:14px">0.91&times; book</text>
+<polygon points="400,348 400,337.16 408,337.16 416,337.16 424,337.18 432,337.18 440,337.18 448,336.95 456,336.95 464,336.95 472,336.66 480,336.66 488,336.66 496,334.76 504,334.76 512,334.76 520,332.92 528,332.92 536,332.92 544,332.43 552,332.43 560,332.43 568,330.52 576,330.52 584,330.52 592,330.16 600,330.16 608,330.16 616,329.43 624,329.43 632,329.43 640,329.74 648,329.74 656,329.74 664,330.52 672,330.52 680,330.52 688,329.81 688,348"/>
+<line x1="400" y1="348" x2="688" y2="348" class="base" />
+<text x="393" y="350" class="" text-anchor="end" style="font-size:12px">0</text>
+<line x1="400" y1="291.18" x2="688" y2="291.18" class="grid" />
+<text x="393" y="293.18" class="" text-anchor="end" style="font-size:12px">25</text>
+<line x1="400" y1="234.36" x2="688" y2="234.36" class="grid" />
+<text x="393" y="236.36" class="" text-anchor="end" style="font-size:12px">50</text>
+<text x="400" y="369" class="" text-anchor="middle" style="font-size:12px">2019</text>
+<text x="496" y="369" class="" text-anchor="middle" style="font-size:12px">2020</text>
+<text x="592" y="369" class="" text-anchor="middle" style="font-size:12px">2021</text>
+<text x="688" y="369" class="" text-anchor="middle" style="font-size:12px">2022</text>
+<polyline points="400,337.16 408,337.16 416,337.16 424,337.18 432,337.18 440,337.18 448,336.95 456,336.95 464,336.95 472,336.66 480,336.66 488,336.66 496,334.76 504,334.76 512,334.76 520,332.92 528,332.92 536,332.92 544,332.43 552,332.43 560,332.43 568,330.52 576,330.52 584,330.52 592,330.16 600,330.16 608,330.16 616,329.43 624,329.43 632,329.43 640,329.74 648,329.74 656,329.74 664,330.52 672,330.52 680,330.52 688,329.81" fill="none" class="bookline" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="400,331.36 408,330.73 416,332.85 424,338.2 432,334.97 440,335.46 448,334.97 456,335.53 464,336.17 472,337.86 480,338.22 488,333.91 496,331.5 504,327.9 512,321.19 520,318.51 528,315.05 536,315.19 544,315.75 552,317.73 560,313.63 568,310.45 576,306.92 584,306.35 592,303.46 600,306.5 608,301.54 616,306.14 624,313.42 632,317.1 640,320.98 648,320.7 656,323.1 664,326.42 672,325.29 680,328.54 688,331.5" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="400" cy="331.36" r="4" stroke-width="1.5"/>
+<circle cx="496" cy="331.5" r="4" stroke-width="1.5"/>
+<circle cx="592" cy="303.46" r="4" stroke-width="1.5"/>
+<circle cx="688" cy="331.5" r="4" stroke-width="1.5"/>
+</g>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot compact" viewBox="0 0 340 680">
+<g class="bank" style="--market:#002060;--book:#b4c7e7;--label:#002060;--opacity:0.75">
+<text x="0" y="16" class="mark" text-anchor="start" style="font-size:16px">Credit Suisse</text>
+<text x="337" y="16" class="focus" text-anchor="end" style="font-size:14px">0.25&times; book</text>
+<polygon points="30,138 30,51.87 37.97,51.87 45.94,51.87 53.92,41 61.89,41 69.86,41 77.83,43.97 85.81,43.97 93.78,43.97 101.75,42.49 109.72,42.49 117.69,42.49 125.67,44.98 133.64,44.98 141.61,44.98 149.58,47 157.56,47 165.53,47 173.5,47.06 181.47,47.06 189.44,47.06 197.42,46.46 205.39,46.46 213.36,46.46 221.33,45.58 229.31,45.58 237.28,45.58 245.25,45.58 253.22,45.58 261.19,45.58 269.17,45.81 277.14,45.81 285.11,45.81 293.08,52.81 301.06,52.81 309.03,52.81 317,44.33 317,138"/>
+<line x1="30" y1="138" x2="317" y2="138" class="base" />
+<text x="23" y="140" class="" text-anchor="end" style="font-size:12px">0</text>
+<line x1="30" y1="90.27" x2="317" y2="90.27" class="grid" />
+<text x="23" y="92.27" class="" text-anchor="end" style="font-size:12px">25</text>
+<line x1="30" y1="42.55" x2="317" y2="42.55" class="grid" />
+<text x="23" y="44.55" class="" text-anchor="end" style="font-size:12px">50</text>
+<text x="30" y="159" class="" text-anchor="middle" style="font-size:12px">2019</text>
+<text x="125.67" y="159" class="" text-anchor="middle" style="font-size:12px">2020</text>
+<text x="221.33" y="159" class="" text-anchor="middle" style="font-size:12px">2021</text>
+<text x="317" y="159" class="" text-anchor="middle" style="font-size:12px">2022</text>
+<polyline points="30,51.87 37.97,51.87 45.94,51.87 53.92,41 61.89,41 69.86,41 77.83,43.97 85.81,43.97 93.78,43.97 101.75,42.49 109.72,42.49 117.69,42.49 125.67,44.98 133.64,44.98 141.61,44.98 149.58,47 157.56,47 165.53,47 173.5,47.06 181.47,47.06 189.44,47.06 197.42,46.46 205.39,46.46 213.36,46.46 221.33,45.58 229.31,45.58 237.28,45.58 245.25,45.58 253.22,45.58 261.19,45.58 269.17,45.81 277.14,45.81 285.11,45.81 293.08,52.81 301.06,52.81 309.03,52.81 317,44.33" fill="none" class="bookline" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="30,75.07 37.97,79.4 45.94,86.11 53.92,99.81 61.89,96.97 69.86,96.37 77.83,90.08 85.81,88.36 93.78,86.76 101.75,91.15 109.72,94.41 117.69,76.67 125.67,77.68 133.64,76.85 141.61,71.43 149.58,89.73 157.56,90.62 165.53,88.9 173.5,90.5 181.47,92.93 189.44,89.07 197.42,92.04 205.39,90.56 213.36,93.94 221.33,93.64 229.31,94.59 237.28,96.97 245.25,97.68 253.22,104.32 261.19,102.13 269.17,109.67 277.14,109.07 285.11,112.69 293.08,118.09 301.06,118.39 309.03,117.02 317,115.01" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="30" cy="75.07" r="4" stroke-width="1.5"/>
+<circle cx="125.67" cy="77.68" r="4" stroke-width="1.5"/>
+<circle cx="221.33" cy="93.64" r="4" stroke-width="1.5"/>
+<circle cx="317" cy="115.01" r="4" stroke-width="1.5"/>
+</g>
+<g class="bank" style="--market:#385723;--book:#a9d18e;--label:#385723">
+<text x="0" y="186" class="mark" text-anchor="start" style="font-size:16px">First Republic</text>
+<text x="337" y="186" class="focus" text-anchor="end" style="font-size:14px">1.28&times; book</text>
+<polygon points="30,308 30,289.22 37.97,289.22 45.94,289.22 53.92,288.21 61.89,288.21 69.86,288.21 77.83,287.79 85.81,287.79 93.78,287.79 101.75,286.37 109.72,286.37 117.69,286.37 125.67,285.54 133.64,285.54 141.61,285.54 149.58,283.28 157.56,283.28 165.53,283.28 173.5,282.69 181.47,282.69 189.44,282.69 197.42,279.72 205.39,279.72 213.36,279.72 221.33,277.65 229.31,277.65 237.28,277.65 245.25,277.17 253.22,277.17 261.19,277.17 269.17,276.64 277.14,276.64 285.11,276.64 293.08,275.33 301.06,275.33 309.03,275.33 317,274.68 317,308"/>
+<line x1="30" y1="308" x2="317" y2="308" class="base" />
+<text x="23" y="310" class="" text-anchor="end" style="font-size:12px">0</text>
+<line x1="30" y1="260.27" x2="317" y2="260.27" class="grid" />
+<text x="23" y="262.27" class="" text-anchor="end" style="font-size:12px">25</text>
+<line x1="30" y1="212.55" x2="317" y2="212.55" class="grid" />
+<text x="23" y="214.55" class="" text-anchor="end" style="font-size:12px">50</text>
+<text x="30" y="329" class="" text-anchor="middle" style="font-size:12px">2019</text>
+<text x="125.67" y="329" class="" text-anchor="middle" style="font-size:12px">2020</text>
+<text x="221.33" y="329" class="" text-anchor="middle" style="font-size:12px">2021</text>
+<text x="317" y="329" class="" text-anchor="middle" style="font-size:12px">2022</text>
+<polyline points="30,289.22 37.97,289.22 45.94,289.22 53.92,288.21 61.89,288.21 69.86,288.21 77.83,287.79 85.81,287.79 93.78,287.79 101.75,286.37 109.72,286.37 117.69,286.37 125.67,285.54 133.64,285.54 141.61,285.54 149.58,283.28 157.56,283.28 165.53,283.28 173.5,282.69 181.47,282.69 189.44,282.69 197.42,279.72 205.39,279.72 213.36,279.72 221.33,277.65 229.31,277.65 237.28,277.65 245.25,277.17 253.22,277.17 261.19,277.17 269.17,276.64 277.14,276.64 285.11,276.64 293.08,275.33 301.06,275.33 309.03,275.33 317,274.68" fill="none" class="bookline" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="30,270.23 37.97,272.31 45.94,275.09 53.92,281.09 61.89,273.85 69.86,272.6 77.83,273.32 85.81,271.18 93.78,270.88 101.75,272.19 109.72,266.55 117.69,265.42 125.67,259.73 133.64,260.32 141.61,252.96 149.58,252.13 157.56,247.03 165.53,243.59 173.5,245.01 181.47,241.21 189.44,240.86 197.42,241.27 205.39,235 213.36,236.23 221.33,237.35 229.31,248.57 237.28,251.66 245.25,252.43 253.22,256.82 261.19,254.8 269.17,257.47 277.14,252.19 285.11,255.04 293.08,262.45 301.06,266.02 309.03,263.94 317,265.42" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="30" cy="270.23" r="4" stroke-width="1.5"/>
+<circle cx="125.67" cy="259.73" r="4" stroke-width="1.5"/>
+<circle cx="221.33" cy="237.35" r="4" stroke-width="1.5"/>
+<circle cx="317" cy="265.42" r="4" stroke-width="1.5"/>
+</g>
+<g class="bank" style="--market:#00b0f0;--book:#00ccff;--label:#00678d;--opacity:0.75">
+<text x="0" y="356" class="mark" text-anchor="start" style="font-size:16px">SVB Financial</text>
+<text x="337" y="356" class="focus" text-anchor="end" style="font-size:14px">0.83&times; book</text>
+<polygon points="30,478 30,465.39 37.97,465.39 45.94,465.39 53.92,464.26 61.89,464.26 69.86,464.26 77.83,463.73 85.81,463.73 93.78,463.73 101.75,462.78 109.72,462.78 117.69,462.78 125.67,461.89 133.64,461.89 141.61,461.89 149.58,458.68 157.56,458.68 165.53,458.68 173.5,455.12 181.47,455.12 189.44,455.12 197.42,450.02 205.39,450.02 213.36,450.02 221.33,446.28 229.31,446.28 237.28,446.28 245.25,446.25 253.22,446.25 261.19,446.25 269.17,446.94 277.14,446.94 285.11,446.94 293.08,447.82 301.06,447.82 309.03,447.82 317,446.88 317,478"/>
+<line x1="30" y1="478" x2="317" y2="478" class="base" />
+<text x="23" y="480" class="" text-anchor="end" style="font-size:12px">0</text>
+<line x1="30" y1="430.27" x2="317" y2="430.27" class="grid" />
+<text x="23" y="432.27" class="" text-anchor="end" style="font-size:12px">25</text>
+<line x1="30" y1="382.55" x2="317" y2="382.55" class="grid" />
+<text x="23" y="384.55" class="" text-anchor="end" style="font-size:12px">50</text>
+<text x="30" y="499" class="" text-anchor="middle" style="font-size:12px">2019</text>
+<text x="125.67" y="499" class="" text-anchor="middle" style="font-size:12px">2020</text>
+<text x="221.33" y="499" class="" text-anchor="middle" style="font-size:12px">2021</text>
+<text x="317" y="499" class="" text-anchor="middle" style="font-size:12px">2022</text>
+<polyline points="30,465.39 37.97,465.39 45.94,465.39 53.92,464.26 61.89,464.26 69.86,464.26 77.83,463.73 85.81,463.73 93.78,463.73 101.75,462.78 109.72,462.78 117.69,462.78 125.67,461.89 133.64,461.89 141.61,461.89 149.58,458.68 157.56,458.68 165.53,458.68 173.5,455.12 181.47,455.12 189.44,455.12 197.42,450.02 205.39,450.02 213.36,450.02 221.33,446.28 229.31,446.28 237.28,446.28 245.25,446.25 253.22,446.25 261.19,446.25 269.17,446.94 277.14,446.94 285.11,446.94 293.08,447.82 301.06,447.82 309.03,447.82 317,446.88" fill="none" class="bookline" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="30,453.23 37.97,454.29 45.94,457.5 53.92,463.14 61.89,458.98 69.86,456.9 77.83,456.73 85.81,455.84 93.78,452.75 101.75,454.23 109.72,449.25 117.69,443.91 125.67,439.63 133.64,434.65 141.61,427.95 149.58,428.18 157.56,418.75 165.53,417.56 173.5,420.29 181.47,416.97 189.44,414 197.42,405.51 205.39,397.63 213.36,402.43 221.33,402.01 229.31,415.37 237.28,409.96 245.25,416.49 253.22,423.26 261.19,423.14 269.17,432.99 277.14,432.52 285.11,433.46 293.08,435.54 301.06,451.92 309.03,452.63 317,452.04" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="30" cy="453.23" r="4" stroke-width="1.5"/>
+<circle cx="125.67" cy="439.63" r="4" stroke-width="1.5"/>
+<circle cx="221.33" cy="402.01" r="4" stroke-width="1.5"/>
+<circle cx="317" cy="452.04" r="4" stroke-width="1.5"/>
+</g>
+<g class="bank" style="--market:#bf9000;--book:#ffd966;--label:#805e00">
+<text x="0" y="526" class="mark" text-anchor="start" style="font-size:16px">Signature Bank</text>
+<text x="337" y="526" class="focus" text-anchor="end" style="font-size:14px">0.91&times; book</text>
+<polygon points="30,648 30,638.89 37.97,638.89 45.94,638.89 53.92,638.91 61.89,638.91 69.86,638.91 77.83,638.71 85.81,638.71 93.78,638.71 101.75,638.48 109.72,638.48 117.69,638.48 125.67,636.88 133.64,636.88 141.61,636.88 149.58,635.33 157.56,635.33 165.53,635.33 173.5,634.92 181.47,634.92 189.44,634.92 197.42,633.31 205.39,633.31 213.36,633.31 221.33,633.02 229.31,633.02 237.28,633.02 245.25,632.4 253.22,632.4 261.19,632.4 269.17,632.66 277.14,632.66 285.11,632.66 293.08,633.31 301.06,633.31 309.03,633.31 317,632.72 317,648"/>
+<line x1="30" y1="648" x2="317" y2="648" class="base" />
+<text x="23" y="650" class="" text-anchor="end" style="font-size:12px">0</text>
+<line x1="30" y1="600.27" x2="317" y2="600.27" class="grid" />
+<text x="23" y="602.27" class="" text-anchor="end" style="font-size:12px">25</text>
+<line x1="30" y1="552.55" x2="317" y2="552.55" class="grid" />
+<text x="23" y="554.55" class="" text-anchor="end" style="font-size:12px">50</text>
+<text x="30" y="669" class="" text-anchor="middle" style="font-size:12px">2019</text>
+<text x="125.67" y="669" class="" text-anchor="middle" style="font-size:12px">2020</text>
+<text x="221.33" y="669" class="" text-anchor="middle" style="font-size:12px">2021</text>
+<text x="317" y="669" class="" text-anchor="middle" style="font-size:12px">2022</text>
+<polyline points="30,638.89 37.97,638.89 45.94,638.89 53.92,638.91 61.89,638.91 69.86,638.91 77.83,638.71 85.81,638.71 93.78,638.71 101.75,638.48 109.72,638.48 117.69,638.48 125.67,636.88 133.64,636.88 141.61,636.88 149.58,635.33 157.56,635.33 165.53,635.33 173.5,634.92 181.47,634.92 189.44,634.92 197.42,633.31 205.39,633.31 213.36,633.31 221.33,633.02 229.31,633.02 237.28,633.02 245.25,632.4 253.22,632.4 261.19,632.4 269.17,632.66 277.14,632.66 285.11,632.66 293.08,633.31 301.06,633.31 309.03,633.31 317,632.72" fill="none" class="bookline" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<polyline points="30,634.03 37.97,633.49 45.94,635.27 53.92,639.77 61.89,637.05 69.86,637.47 77.83,637.05 85.81,637.53 93.78,638.06 101.75,639.49 109.72,639.78 117.69,636.16 125.67,634.14 133.64,631.12 141.61,625.48 149.58,623.23 157.56,620.32 165.53,620.44 173.5,620.91 181.47,622.57 189.44,619.13 197.42,616.46 205.39,613.49 213.36,613.02 221.33,610.59 229.31,613.14 237.28,608.98 245.25,612.84 253.22,618.95 261.19,622.04 269.17,625.3 277.14,625.06 285.11,627.08 293.08,629.87 301.06,628.92 309.03,631.65 317,634.14" fill="none" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="30" cy="634.03" r="4" stroke-width="1.5"/>
+<circle cx="125.67" cy="634.14" r="4" stroke-width="1.5"/>
+<circle cx="221.33" cy="610.59" r="4" stroke-width="1.5"/>
+<circle cx="317" cy="634.14" r="4" stroke-width="1.5"/>
+</g>
+</svg>
+<p class="caption">All four charts use the same scale. Dots mark December. Each multiple compares market value with book equity at year-end 2022. Values are approximate.</p>
+</figure>
+<h3>The bank with the most equity traded at the largest discount</h3>
+<p>In December 2021, Credit Suisse had about $48 billion of net assets. SVB Financial had about $17 billion, yet investors valued SVB at nearly $40 billion and Credit Suisse at $23 billion. By the end of 2022, only First Republic still traded above book.</p>
+<div class="conclusion"><strong class="label">My interpretation</strong>
+<p>In my view, investors undervalued Credit Suisse and overvalued the three U.S. banks in 2021. What could each bank still earn if depositors moved their money?</p></div>
+<footer><div><b>Sources:</b> My four-bank chart (March 2026, slide 12), reconstructed from the plotted series. Multiples use net assets without adjusting for preferred shares, currency translation or accounting differences.</div><span>01 / 03</span></footer>
+</section>
+<section aria-labelledby="swiss">
+<header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
+<h2 id="swiss">Credit Suisse lost deposits as equity rose</h2>
+<p class="intro">In 2022, Credit Suisse lost <strong>CHF 159.6 billion in customer deposits</strong>. Shareholders&rsquo; equity ended the year slightly higher, at <strong>CHF 45.1 billion</strong>.</p>
+<figure>
+<figcaption>How much of each 2021 balance remained a year later?</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2022 as an index of 2021: market value 47, deposits 59, assets under management 80 and equity 103." class="plot wide" viewBox="0 0 712 170">
+<text x="0" y="46" class="mark" text-anchor="start" style="font-size:15px">Market capitalization</text>
+<rect x="200" y="31" width="407.27" height="19" fill="#e6eff8"/>
+<rect x="200" y="31" width="193.41" height="19" fill="#1559a5"/>
+<text x="402.41" y="46" class="mark" text-anchor="start" style="font-size:14px">47</text>
+<text x="0" y="84" class="mark" text-anchor="start" style="font-size:15px">Customer deposits</text>
+<rect x="200" y="69" width="407.27" height="19" fill="#e6eff8"/>
+<rect x="200" y="69" width="241.84" height="19" fill="#1559a5"/>
+<text x="450.84" y="84" class="mark" text-anchor="start" style="font-size:14px">59</text>
+<text x="0" y="122" class="mark" text-anchor="start" style="font-size:15px">Assets under management</text>
+<rect x="200" y="107" width="407.27" height="19" fill="#e6eff8"/>
+<rect x="200" y="107" width="326.43" height="19" fill="#1559a5"/>
+<text x="535.43" y="122" class="mark" text-anchor="start" style="font-size:14px">80</text>
+<text x="0" y="160" class="mark" text-anchor="start" style="font-size:15px">Shareholders&rsquo; equity</text>
+<rect x="200" y="145" width="407.27" height="19" fill="#e6eff8"/>
+<rect x="200" y="145" width="418.15" height="19" fill="#123558"/>
+<text x="627.15" y="160" class="mark" text-anchor="start" style="font-size:14px">103</text>
+<line x1="607.27" y1="19" x2="607.27" y2="168" class="base" stroke-dasharray="4 3"/>
+<text x="607.27" y="12" class="" text-anchor="end" style="font-size:12px">2021 = 100</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2022 as an index of 2021: market value 47, deposits 59, assets under management 80 and equity 103." class="plot compact" viewBox="0 0 340 224">
+<text x="0" y="24" class="mark" text-anchor="start" style="font-size:13px">Market capitalization</text>
+<rect x="12" y="31" width="254.55" height="19" fill="#e6eff8"/>
+<rect x="12" y="31" width="120.88" height="19" fill="#1559a5"/>
+<text x="141.88" y="46" class="mark" text-anchor="start" style="font-size:14px">47</text>
+<text x="0" y="79" class="mark" text-anchor="start" style="font-size:13px">Customer deposits</text>
+<rect x="12" y="86" width="254.55" height="19" fill="#e6eff8"/>
+<rect x="12" y="86" width="151.15" height="19" fill="#1559a5"/>
+<text x="172.15" y="101" class="mark" text-anchor="start" style="font-size:14px">59</text>
+<text x="0" y="134" class="mark" text-anchor="start" style="font-size:13px">Assets under management</text>
+<rect x="12" y="141" width="254.55" height="19" fill="#e6eff8"/>
+<rect x="12" y="141" width="204.02" height="19" fill="#1559a5"/>
+<text x="225.02" y="156" class="mark" text-anchor="start" style="font-size:14px">80</text>
+<text x="0" y="189" class="mark" text-anchor="start" style="font-size:13px">Shareholders&rsquo; equity</text>
+<rect x="12" y="196" width="254.55" height="19" fill="#e6eff8"/>
+<rect x="12" y="196" width="261.34" height="19" fill="#123558"/>
+<text x="282.34" y="211" class="mark" text-anchor="start" style="font-size:14px">103</text>
+<line x1="266.55" y1="19" x2="266.55" y2="223" class="base" stroke-dasharray="4 3"/>
+<text x="266.55" y="12" class="" text-anchor="end" style="font-size:12px">2021 = 100</text>
+</svg>
+<p class="caption">Index, December 2021 = 100. Calculated from figures in Swiss francs. Assets under management include changes in markets and exchange rates as well as client flows.</p>
+</figure>
+<table>
+<thead><tr><th scope="col">Credit Suisse Group, CHF billions</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">Change</th></tr></thead>
+<tbody>
+<tr><th scope="row">Market capitalization</th><td>23.3</td><td>11.1</td><td class="loss">&minus;53%</td></tr>
+<tr><th scope="row">Customer deposits</th><td>392.8</td><td>233.2</td><td class="loss">&minus;41%</td></tr>
+<tr><th scope="row">Assets under management</th><td>1,614.0</td><td>1,293.6</td><td class="loss">&minus;20%</td></tr>
+<tr><th scope="row">Shareholders&rsquo; equity</th><td>44.0</td><td>45.1</td><td class="gain">+3%</td></tr>
+</tbody></table>
+<h3>What the book value left out</h3>
+<p>After the Archegos losses and other scandals, withdrawals accelerated in October 2022. A CHF 4 billion capital raise helped sustain book equity despite a CHF 7.3 billion annual loss.</p>
+<p>Clients still held <strong>CHF 1.29 trillion</strong> with the bank. Those assets generated fees for Credit Suisse but belonged to clients, who took out CHF 123.2 billion in net assets during the year.</p>
+<div class="conclusion"><strong class="label">What survived the loss of confidence</strong>
+<p>Credit Suisse failed as an independent bank. Its wealth management operations still had value to UBS, which agreed to buy the group on March 19, 2023.</p></div>
+<footer><div><b>Sources:</b> <a href="https://www.ubs.com/global/en/investor-relations/complementary-financial-information/disclosure-legal-entities/archive-credit-suisse/_jcr_content/root/contentarea/mainpar/toplevelgrid_1145414446/col_1/accordionbox/accordionsplit_1343042181/innergrid/col_1/table.616503185.file/dGFibGVUZXh0PS9jb250ZW50L2RhbS9hc3NldHMvY2MvaW52ZXN0b3ItcmVsYXRpb25zL2NvbXBsZW1lbnRhcnktZmluYW5jaWFsLWluZm9ybWF0aW9uL2FyY2hpdmUvMjAyMi9jc2dhZy1jc2FnLWFyLWVuLTIwMjIucGRm/csgag-csag-ar-en-2022.pdf#page=2">Credit Suisse Group 2022 annual report</a> &middot; <a href="https://www.snb.ch/public/asset/en/www-snb-ch/publications/financial-stability-report/2023/stabrep_2023/publications0_en/stabrep_2023.en.pdf#page=25">Swiss National Bank, 2023 chronology</a> &middot; <a href="https://www.finma.ch/en/news/2023/03/20230319-mm-cs-ubs/">FINMA</a>. UBS completed the group acquisition on <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20230612-ubs-credit-suisse-acquisition.html">June 12, 2023</a>. Credit Suisse AG merged into UBS AG on <a href="https://www.ubs.com/global/en/investor-relations/press-releases/overview-news-display-ndp/en-20240531-pbm.html">May 31, 2024</a>.</div><span>02 / 03</span></footer>
+</section>
+<section aria-labelledby="deposits">
+<header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
+<h2 id="deposits">What made deposits move in the U.S.?</h2>
+<p class="intro">My question was how savers balanced <strong>a competitive return</strong> with <strong>confidence they could get their money back</strong>. The data show two distinct pressures: a shift toward higher yields in 2022 and a run on uninsured deposits in March 2023.</p>
+<h3>Higher rates changed the cost of keeping customers</h3>
+<p>U.S. consumer prices rose 9.1% in the year to June 2022. First Republic&rsquo;s deposits grew 12.9% in 2022, but checking balances fell $8.3 billion while certificates of deposit rose $17.9 billion. Savers could earn more without leaving the bank. The bank had to pay more to keep them.</p>
+<figure>
+<figcaption>Share of deposits lost from March 6 to March 17, 2023</figcaption>
+<div class="legend"><span><i style="--swatch:#679bd1"></i>Insured balances (left)</span><span><i style="--swatch:#123558"></i>Uninsured balances (right)</span></div><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Percentage decline in insured versus uninsured balances: SVB 30 vs 62, Signature 33 vs 68, First Republic 7 vs 47." class="plot wide" viewBox="0 0 712 195">
+<line x1="188" y1="28" x2="188" y2="194" class="grid" />
+<text x="188" y="16" class="" text-anchor="middle" style="font-size:12px">0%</text>
+<line x1="309.25" y1="28" x2="309.25" y2="194" class="grid" />
+<text x="309.25" y="16" class="" text-anchor="middle" style="font-size:12px">20%</text>
+<line x1="430.5" y1="28" x2="430.5" y2="194" class="grid" />
+<text x="430.5" y="16" class="" text-anchor="middle" style="font-size:12px">40%</text>
+<line x1="551.75" y1="28" x2="551.75" y2="194" class="grid" />
+<text x="551.75" y="16" class="" text-anchor="middle" style="font-size:12px">60%</text>
+<line x1="673" y1="28" x2="673" y2="194" class="grid" />
+<text x="673" y="16" class="" text-anchor="middle" style="font-size:12px">80%</text>
+<text x="0" y="58" class="mark" text-anchor="start" style="font-size:15px">Silicon Valley Bank</text>
+<line x1="369.88" y1="53" x2="563.88" y2="53" class="" stroke="#a4bdd3" stroke-width="4"/>
+<circle cx="369.88" cy="53" r="7" fill="#679bd1" stroke="white" stroke-width="1.5"/>
+<circle cx="563.88" cy="53" r="7" fill="#123558" stroke="white" stroke-width="1.5"/>
+<text x="358.88" y="58" class="mark" text-anchor="end" style="font-size:14px">30%</text>
+<text x="573.88" y="58" class="mark" text-anchor="start" style="font-size:14px">62%</text>
+<text x="0" y="113" class="mark" text-anchor="start" style="font-size:15px">Signature Bank</text>
+<line x1="388.06" y1="108" x2="600.25" y2="108" class="" stroke="#a4bdd3" stroke-width="4"/>
+<circle cx="388.06" cy="108" r="7" fill="#679bd1" stroke="white" stroke-width="1.5"/>
+<circle cx="600.25" cy="108" r="7" fill="#123558" stroke="white" stroke-width="1.5"/>
+<text x="377.06" y="113" class="mark" text-anchor="end" style="font-size:14px">33%</text>
+<text x="610.25" y="113" class="mark" text-anchor="start" style="font-size:14px">68%</text>
+<text x="0" y="168" class="mark" text-anchor="start" style="font-size:15px">First Republic</text>
+<line x1="230.44" y1="163" x2="472.94" y2="163" class="" stroke="#a4bdd3" stroke-width="4"/>
+<circle cx="230.44" cy="163" r="7" fill="#679bd1" stroke="white" stroke-width="1.5"/>
+<circle cx="472.94" cy="163" r="7" fill="#123558" stroke="white" stroke-width="1.5"/>
+<text x="219.44" y="168" class="mark" text-anchor="end" style="font-size:14px">7%</text>
+<text x="482.94" y="168" class="mark" text-anchor="start" style="font-size:14px">47%</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Percentage decline in insured versus uninsured balances: SVB 30 vs 62, Signature 33 vs 68, First Republic 7 vs 47." class="plot compact" viewBox="0 0 340 246">
+<line x1="13" y1="28" x2="13" y2="244" class="grid" />
+<text x="13" y="16" class="" text-anchor="middle" style="font-size:12px">0%</text>
+<line x1="86" y1="28" x2="86" y2="244" class="grid" />
+<text x="86" y="16" class="" text-anchor="middle" style="font-size:12px">20%</text>
+<line x1="159" y1="28" x2="159" y2="244" class="grid" />
+<text x="159" y="16" class="" text-anchor="middle" style="font-size:12px">40%</text>
+<line x1="232" y1="28" x2="232" y2="244" class="grid" />
+<text x="232" y="16" class="" text-anchor="middle" style="font-size:12px">60%</text>
+<line x1="305" y1="28" x2="305" y2="244" class="grid" />
+<text x="305" y="16" class="" text-anchor="middle" style="font-size:12px">80%</text>
+<text x="0" y="46" class="mark" text-anchor="start" style="font-size:14px">Silicon Valley Bank</text>
+<line x1="122.5" y1="70" x2="239.3" y2="70" class="" stroke="#a4bdd3" stroke-width="4"/>
+<circle cx="122.5" cy="70" r="7" fill="#679bd1" stroke="white" stroke-width="1.5"/>
+<circle cx="239.3" cy="70" r="7" fill="#123558" stroke="white" stroke-width="1.5"/>
+<text x="111.5" y="75" class="mark" text-anchor="end" style="font-size:14px">30%</text>
+<text x="249.3" y="75" class="mark" text-anchor="start" style="font-size:14px">62%</text>
+<text x="0" y="122" class="mark" text-anchor="start" style="font-size:14px">Signature Bank</text>
+<line x1="133.45" y1="146" x2="261.2" y2="146" class="" stroke="#a4bdd3" stroke-width="4"/>
+<circle cx="133.45" cy="146" r="7" fill="#679bd1" stroke="white" stroke-width="1.5"/>
+<circle cx="261.2" cy="146" r="7" fill="#123558" stroke="white" stroke-width="1.5"/>
+<text x="122.45" y="151" class="mark" text-anchor="end" style="font-size:14px">33%</text>
+<text x="271.2" y="151" class="mark" text-anchor="start" style="font-size:14px">68%</text>
+<text x="0" y="198" class="mark" text-anchor="start" style="font-size:14px">First Republic</text>
+<line x1="38.55" y1="222" x2="184.55" y2="222" class="" stroke="#a4bdd3" stroke-width="4"/>
+<circle cx="38.55" cy="222" r="7" fill="#679bd1" stroke="white" stroke-width="1.5"/>
+<circle cx="184.55" cy="222" r="7" fill="#123558" stroke="white" stroke-width="1.5"/>
+<text x="27.55" y="227" class="mark" text-anchor="end" style="font-size:14px">7%</text>
+<text x="194.55" y="227" class="mark" text-anchor="start" style="font-size:14px">47%</text>
+</svg>
+<p class="caption">FDIC estimates of the decline in each group&rsquo;s domestic balances under ordinary insurance limits. First Republic lost 71% of uninsured balances if the $30 billion that 11 banks placed on March 16 is excluded.</p>
+</figure>
+<h3>Three banks, three vulnerabilities</h3>
+<p><strong>Silicon Valley Bank</strong> relied on closely connected technology clients while rising rates reduced the value of long-term securities. <strong>Signature</strong> had already lost deposits linked to digital assets. <strong>First Republic</strong> had to replace low-cost deposits while its long-term loans still earned low rates.</p>
+<p>At First Republic, consumer deposits fell 34%, yet fully insured retail balances, a category that also includes some small businesses and trusts, rose 8%. Large accounts drove much of the U.S. outflow.</p>
+<div class="conclusion"><strong class="label">What the comparison establishes</strong>
+<p>Uninsured balances fell faster at all three banks. The figures cannot identify each depositor&rsquo;s motive or show that Credit Suisse triggered the U.S. runs. Those runs began before the UBS agreement. Swiss regulators concluded that U.S. turmoil intensified the crisis at Credit Suisse.</p></div>
+<footer><div><b>Sources:</b> <a href="https://www.bls.gov/news.release/archives/cpi_07132022.htm">U.S. CPI</a> &middot; <a href="https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm">SVB</a> &middot; <a href="https://www.fdic.gov/news/press-releases/2023/pr23033a.pdf">Signature</a> &middot; <a href="https://archive.fdic.gov/view/fdic/14605/fdic_14605_DS1.pdf#page=15">First Republic</a> &middot; <a href="https://www.fdic.gov/center-financial-research/staff-studies-may-2026.pdf#page=35">FDIC depositor study</a> &middot; <a href="https://www.newyorkfed.org/research/staff_reports/sr1104.html">New York Fed</a> &middot; <a href="https://www.finma.ch/en/news/2023/03/20230319-mm-cs-ubs/">FINMA</a>.</div><span>03 / 03</span></footer>
+</section>
+</article>
+</main>
+</body>
+</html>
