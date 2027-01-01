@@ -48,6 +48,13 @@ figcaption{font-size:17px;font-weight:650;color:var(--ink);margin-bottom:9px;lin
 .bank polyline{stroke:var(--market)}
 .bank .bookline{stroke:var(--market);stroke-opacity:.58}
 .bank circle{fill:var(--book);stroke:var(--market)}
+.event{fill:var(--loss);font-weight:700}
+.event text{fill:#fff;text-anchor:middle;font-size:12px}
+.events{border-top:0;margin-top:0;padding-top:0}
+.events th:first-child{width:23%}
+.events th:nth-child(2),.events td:nth-child(2){text-align:left}
+.events td:last-child{white-space:nowrap;font-weight:650}
+.events b{color:var(--loss);margin-right:6px}
 table{border-collapse:collapse;width:100%;color:var(--ink);font-size:15px;line-height:1.32}
 th,td{text-align:right;vertical-align:middle;padding:8px 6px;border-bottom:1px solid #dce6f1}
 th:first-child{text-align:left;padding-left:0}
@@ -112,11 +119,11 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <section aria-labelledby="title">
 <header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
 <h1 id="title">What was a dollar of bank equity worth?</h1>
-<p class="intro">In late 2021, a dollar of book equity was worth <strong>48 cents at Credit Suisse</strong> and <strong>over $2 at three U.S. banks</strong>. None of the four survived 2023 as an independent bank.</p>
+<p class="intro">At year-end 2021, investors paid about <strong>48 cents per dollar of book equity at Credit Suisse</strong> and <strong>over $2 at each U.S. bank</strong> shown here. All four lost their independence in 2023.</p>
 <figure>
 <figcaption>Market capitalization and book equity, December 2019 to December 2022</figcaption>
-<div class="legend bank-key"><span><i class="quote"></i>Market capitalization (line)</span><span><i class="equity"></i>Book equity (area)</span><span>US$ billions</span></div>
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot wide" viewBox="0 0 712 380">
+<div class="legend bank-key"><span><i class="quote"></i>Market capitalization (line)</span><span><i class="equity"></i>Book equity (area)</span><span class="loss">1, 2, 3: Events on page 2</span><span>US$ billions</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Red numbers mark March 2021, January 2022 and October 2022. See the dated events on page 2. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot wide" viewBox="0 0 712 380">
 <g class="bank" style="--market:#002060;--book:#b4c7e7;--label:#002060;--opacity:0.75">
 <text x="0" y="16" class="mark" text-anchor="start" style="font-size:16px">Credit Suisse</text>
 <text x="338" y="16" class="focus" text-anchor="end" style="font-size:14px">0.25&times; book</text>
@@ -137,6 +144,11 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <circle cx="126" cy="86.19" r="4" stroke-width="1.5"/>
 <circle cx="222" cy="105.19" r="4" stroke-width="1.5"/>
 <circle cx="318" cy="130.63" r="4" stroke-width="1.5"/>
+</g>
+<g class="event" aria-hidden="true">
+<g transform="translate(150 100.53)"><path d="M -4 -18 L 0 -5 L 4 -18 Z"/><circle cy="-24" r="9.5"/><text y="-20">1</text></g>
+<g transform="translate(230 106.32)"><path d="M -4 -18 L 0 -5 L 4 -18 Z"/><circle cy="-24" r="9.5"/><text y="-20">2</text></g>
+<g transform="translate(302 134.65)"><path d="M -4 -18 L 0 -5 L 4 -18 Z"/><circle cy="-24" r="9.5"/><text y="-20">3</text></g>
 </g>
 <g class="bank" style="--market:#385723;--book:#a9d18e;--label:#385723">
 <text x="370" y="16" class="mark" text-anchor="start" style="font-size:16px">First Republic</text>
@@ -202,7 +214,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <circle cx="688" cy="331.5" r="4" stroke-width="1.5"/>
 </g>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot compact" viewBox="0 0 340 680">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Red numbers mark March 2021, January 2022 and October 2022. See the dated events on page 2. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot compact" viewBox="0 0 340 680">
 <g class="bank" style="--market:#002060;--book:#b4c7e7;--label:#002060;--opacity:0.75">
 <text x="0" y="16" class="mark" text-anchor="start" style="font-size:16px">Credit Suisse</text>
 <text x="337" y="16" class="focus" text-anchor="end" style="font-size:14px">0.25&times; book</text>
@@ -223,6 +235,11 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <circle cx="125.67" cy="77.68" r="4" stroke-width="1.5"/>
 <circle cx="221.33" cy="93.64" r="4" stroke-width="1.5"/>
 <circle cx="317" cy="115.01" r="4" stroke-width="1.5"/>
+</g>
+<g class="event" aria-hidden="true">
+<g transform="translate(149.58 89.73)"><path d="M -4 -18 L 0 -5 L 4 -18 Z"/><circle cy="-24" r="9.5"/><text y="-20">1</text></g>
+<g transform="translate(229.31 94.59)"><path d="M -4 -18 L 0 -5 L 4 -18 Z"/><circle cy="-24" r="9.5"/><text y="-20">2</text></g>
+<g transform="translate(301.06 118.39)"><path d="M -4 -18 L 0 -5 L 4 -18 Z"/><circle cy="-24" r="9.5"/><text y="-20">3</text></g>
 </g>
 <g class="bank" style="--market:#385723;--book:#a9d18e;--label:#385723">
 <text x="0" y="186" class="mark" text-anchor="start" style="font-size:16px">First Republic</text>
@@ -288,20 +305,20 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <circle cx="317" cy="634.14" r="4" stroke-width="1.5"/>
 </g>
 </svg>
-<p class="caption">All four charts use the same scale. Dots mark December. Each multiple compares market value with book equity at year-end 2022. Values are approximate.</p>
+<p class="caption">All panels use the same scale. Dots mark December. Multiples show market value divided by book equity at year-end 2022. Red markers identify months, not daily share prices.</p>
 </figure>
 <h3>The bank with the most equity traded at the largest discount</h3>
-<p>In December 2021, Credit Suisse had about $48 billion of net assets. SVB Financial had about $17 billion, yet investors valued SVB at nearly $40 billion and Credit Suisse at $23 billion. By the end of 2022, only First Republic still traded above book.</p>
-<div class="conclusion"><strong class="label">My interpretation</strong>
-<p>In my view, investors undervalued Credit Suisse and overvalued the three U.S. banks in 2021. What could each bank still earn if depositors moved their money?</p></div>
-<footer><div><b>Sources:</b> My four-bank chart (March 2026, slide 12), reconstructed from the plotted series. Multiples use net assets without adjusting for preferred shares, currency translation or accounting differences.</div><span>01 / 03</span></footer>
+<p>At year-end 2021, Credit Suisse had roughly $48 billion in book equity, nearly three times SVB Financial&rsquo;s $17 billion. Yet the market valued Credit Suisse at $23 billion and SVB at nearly $40 billion. By the end of 2022, only First Republic still traded above book.</p>
+<div class="conclusion"><strong class="label">Repeated scandals weakened Credit Suisse</strong>
+<p>The spying scandal, the closure of four Greensill funds and losses on Archegos eroded trust in Credit Suisse. Two divisions remained profitable in 2022, but the bank lost <strong>CHF 138 billion in deposits in the fourth quarter alone</strong>.</p></div>
+<footer><div><b>Sources:</b> Christopher M. Struck, March 2026, slide 12. Approximate monthly values reconstructed from the original chart, without accounting or currency adjustments. <a href="https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/finma-publikationen/cs-bericht/20231219-finma-bericht-cs.pdf?hash=3F13A6D9398F2F55B90347A64E269F44&amp;sc_lang=en#page=6">FINMA crisis review</a>, pp. 6-7, 29, 63 &middot; <a href="https://www.ubs.com/global/en/investor-relations/complementary-financial-information/disclosure-legal-entities/archive-credit-suisse/_jcr_content/root/contentarea/mainpar/toplevelgrid_1145414446/col_1/accordionbox/accordionsplit_1343042181/innergrid/col_1/table.616503185.file/dGFibGVUZXh0PS9jb250ZW50L2RhbS9hc3NldHMvY2MvaW52ZXN0b3ItcmVsYXRpb25zL2NvbXBsZW1lbnRhcnktZmluYW5jaWFsLWluZm9ybWF0aW9uL2FyY2hpdmUvMjAyMi9jc2dhZy1jc2FnLWFyLWVuLTIwMjIucGRm/csgag-csag-ar-en-2022.pdf#page=65">Credit Suisse results</a>.</div><span>01 / 03</span></footer>
 </section>
 <section aria-labelledby="swiss">
 <header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
-<h2 id="swiss">Credit Suisse lost deposits as equity rose</h2>
-<p class="intro">In 2022, Credit Suisse lost <strong>CHF 159.6 billion in customer deposits</strong>. Shareholders&rsquo; equity ended the year slightly higher, at <strong>CHF 45.1 billion</strong>.</p>
+<h2 id="swiss">Two divisions still earned a profit in 2022</h2>
+<p class="intro">Before tax, Credit Suisse&rsquo;s <strong>Swiss Bank earned CHF 1.545 billion</strong> and <strong>Asset Management earned CHF 146 million</strong>. The Investment Bank alone lost CHF 3.116 billion. The group&rsquo;s total pretax loss was CHF 3.258 billion.</p>
 <figure>
-<figcaption>How much of each 2021 balance remained a year later?</figcaption>
+<figcaption>Shareholders&rsquo; equity rose 3% while deposits fell 41%</figcaption>
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2022 as an index of 2021: market value 47, deposits 59, assets under management 80 and equity 103." class="plot wide" viewBox="0 0 712 170">
 <text x="0" y="46" class="mark" text-anchor="start" style="font-size:15px">Market capitalization</text>
 <rect x="200" y="31" width="407.27" height="19" fill="#e6eff8"/>
@@ -342,27 +359,29 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <line x1="266.55" y1="19" x2="266.55" y2="223" class="base" stroke-dasharray="4 3"/>
 <text x="266.55" y="12" class="" text-anchor="end" style="font-size:12px">2021 = 100</text>
 </svg>
-<p class="caption">Index, December 2021 = 100. Calculated from figures in Swiss francs. Assets under management include changes in markets and exchange rates as well as client flows.</p>
+<p class="caption">December 2021 = 100, based on balances in Swiss francs. A CHF 4 billion capital raise helped sustain equity. Customer deposits fell from CHF 392.8 billion to CHF 233.2 billion.</p>
 </figure>
-<table>
-<thead><tr><th scope="col">Credit Suisse Group, CHF billions</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">Change</th></tr></thead>
+<figure class="events">
+<figcaption>Credit Suisse shares fell on these three announcement dates</figcaption>
+<table aria-label="Selected announcements and same-day share price changes in Zurich">
+<thead><tr><th scope="col">Date</th><th scope="col">Announcement</th><th scope="col">Change</th></tr></thead>
 <tbody>
-<tr><th scope="row">Market capitalization</th><td>23.3</td><td>11.1</td><td class="loss">&minus;53%</td></tr>
-<tr><th scope="row">Customer deposits</th><td>392.8</td><td>233.2</td><td class="loss">&minus;41%</td></tr>
-<tr><th scope="row">Assets under management</th><td>1,614.0</td><td>1,293.6</td><td class="loss">&minus;20%</td></tr>
-<tr><th scope="row">Shareholders&rsquo; equity</th><td>44.0</td><td>45.1</td><td class="gain">+3%</td></tr>
+<tr><th scope="row"><b>1</b> Mar 29, 2021</th><td>Credit Suisse warned of major losses after the Archegos default.</td><td class="loss">&minus;13.8%</td></tr>
+<tr><th scope="row"><b>2</b> Jan 17, 2022</th><td>The chairman resigned after a COVID-19 quarantine inquiry.</td><td class="loss">&minus;2.3%</td></tr>
+<tr><th scope="row"><b>3</b> Oct 27, 2022</th><td>The bank reported a loss and proposed a CHF 4 billion capital raise.</td><td class="loss">&minus;18.6%</td></tr>
 </tbody></table>
-<h3>What the book value left out</h3>
-<p>After the Archegos losses and other scandals, withdrawals accelerated in October 2022. A CHF 4 billion capital raise helped sustain book equity despite a CHF 7.3 billion annual loss.</p>
-<p>Clients still held <strong>CHF 1.29 trillion</strong> with the bank. Those assets generated fees for Credit Suisse but belonged to clients, who took out CHF 123.2 billion in net assets during the year.</p>
-<div class="conclusion"><strong class="label">What survived the loss of confidence</strong>
-<p>Credit Suisse failed as an independent bank. Its wealth management operations still had value to UBS, which agreed to buy the group on March 19, 2023.</p></div>
-<footer><div><b>Sources:</b> <a href="https://www.ubs.com/global/en/investor-relations/complementary-financial-information/disclosure-legal-entities/archive-credit-suisse/_jcr_content/root/contentarea/mainpar/toplevelgrid_1145414446/col_1/accordionbox/accordionsplit_1343042181/innergrid/col_1/table.616503185.file/dGFibGVUZXh0PS9jb250ZW50L2RhbS9hc3NldHMvY2MvaW52ZXN0b3ItcmVsYXRpb25zL2NvbXBsZW1lbnRhcnktZmluYW5jaWFsLWluZm9ybWF0aW9uL2FyY2hpdmUvMjAyMi9jc2dhZy1jc2FnLWFyLWVuLTIwMjIucGRm/csgag-csag-ar-en-2022.pdf#page=2">Credit Suisse Group 2022 annual report</a> &middot; <a href="https://www.snb.ch/public/asset/en/www-snb-ch/publications/financial-stability-report/2023/stabrep_2023/publications0_en/stabrep_2023.en.pdf#page=25">Swiss National Bank, 2023 chronology</a> &middot; <a href="https://www.finma.ch/en/news/2023/03/20230319-mm-cs-ubs/">FINMA</a>. UBS completed the group acquisition on <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20230612-ubs-credit-suisse-acquisition.html">June 12, 2023</a>. Credit Suisse AG merged into UBS AG on <a href="https://www.ubs.com/global/en/investor-relations/press-releases/overview-news-display-ndp/en-20240531-pbm.html">May 31, 2024</a>.</div><span>02 / 03</span></footer>
+<p class="caption">One-day share-price changes in Zurich. The figures do not isolate the effect of each announcement.</p>
+</figure>
+<h3>Loss of confidence became a liquidity crisis</h3>
+<p>FINMA found that repeated scandals eroded trust. In October 2022, rumors about the bank&rsquo;s finances accelerated withdrawals. Credit Suisse still managed CHF 1.29 trillion at year-end, but client assets under management were not a cash reserve for the bank.</p>
+<div class="conclusion"><strong class="label">Why the bank failed</strong>
+<p>Credit Suisse risked running out of cash as deposits left. Its profitable businesses retained value, but the bank could not survive independently. UBS agreed to buy it on March 19, 2023.</p></div>
+<footer><div><b>Sources:</b> <a href="https://www.ubs.com/global/en/investor-relations/complementary-financial-information/disclosure-legal-entities/archive-credit-suisse/_jcr_content/root/contentarea/mainpar/toplevelgrid_1145414446/col_1/accordionbox/accordionsplit_1343042181/innergrid/col_1/table.616503185.file/dGFibGVUZXh0PS9jb250ZW50L2RhbS9hc3NldHMvY2MvaW52ZXN0b3ItcmVsYXRpb25zL2NvbXBsZW1lbnRhcnktZmluYW5jaWFsLWluZm9ybWF0aW9uL2FyY2hpdmUvMjAyMi9jc2dhZy1jc2FnLWFyLWVuLTIwMjIucGRm/csgag-csag-ar-en-2022.pdf#page=2">Credit Suisse 2022 annual report</a>, p. 63 &middot; <a href="https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/finma-publikationen/cs-bericht/20231219-finma-bericht-cs.pdf?hash=3F13A6D9398F2F55B90347A64E269F44&amp;sc_lang=en#page=63">FINMA review</a>. Share prices: <a href="https://za.investing.com/news/stock-market-news/update-2european-stocks-edge-higher-credit-suisse-tumbles-2283385">1 Reuters</a> &middot; <a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2022/1/credit-suisse-underperformed-wider-bank-index-by-nearly-19-under-horta-os-243-rio-68445902">2 S&amp;P Global</a> &middot; <a href="https://www.investing.com/news/stock-market-news/credit-suisse-says-to-raise-4-billion-francs-of-capital-2923051">3 Reuters</a>.<br><a href="https://www.snb.ch/public/asset/en/www-snb-ch/publications/financial-stability-report/2023/stabrep_2023/publications0_en/stabrep_2023.en.pdf#page=25">Swiss National Bank</a> &middot; <a href="https://www.finma.ch/en/news/2023/03/20230319-mm-cs-ubs/">FINMA</a>. UBS bought the group on <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20230612-ubs-credit-suisse-acquisition.html">June 12, 2023</a>. Credit Suisse AG merged into UBS AG on <a href="https://www.ubs.com/global/en/investor-relations/press-releases/overview-news-display-ndp/en-20240531-pbm.html">May 31, 2024</a>.</div><span>02 / 03</span></footer>
 </section>
 <section aria-labelledby="deposits">
 <header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
 <h2 id="deposits">What made deposits move in the U.S.?</h2>
-<p class="intro">My question was how savers balanced <strong>a competitive return</strong> with <strong>confidence they could get their money back</strong>. The data show two distinct pressures: a shift toward higher yields in 2022 and a run on uninsured deposits in March 2023.</p>
+<p class="intro">In 2022, savers shifted money toward accounts that paid <strong>higher yields</strong>. In March 2023, customers at all three banks withdrew a much larger share of <strong>uninsured deposits</strong> than insured deposits.</p>
 <h3>Higher rates changed the cost of keeping customers</h3>
 <p>U.S. consumer prices rose 9.1% in the year to June 2022. First Republic&rsquo;s deposits grew 12.9% in 2022, but checking balances fell $8.3 billion while certificates of deposit rose $17.9 billion. Savers could earn more without leaving the bank. The bank had to pay more to keep them.</p>
 <figure>
