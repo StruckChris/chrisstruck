@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A case study of Microsoft’s $95 bid for Activision Blizzard, the cash flow forecast behind it and the role of Call of Duty releases and Game Pass after closing.">
+<link rel="canonical" href="https://struckchris.github.io/chrisstruck/case-studies/activision-valuation/index.html">
+<title>Microsoft&rsquo;s Acquisition of Activision Blizzard | Valuation and execution</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e52;--text:#233c55;--sub:#435c75;--blue:#1457a2;--pale:#eaf4ff;--line:#c5d8ec;--loss:#8e2030;--gain:#145e3b}
+body{margin:0;background:#eef3f9;color:var(--text);font:16px/1.46 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+article{max-width:846px;margin:24px auto;background:white}
+section{padding:36px 52px 28px}
+section+section{border-top:1px solid var(--line)}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;color:var(--sub);font-size:13px}
+header{padding-bottom:11px;border-bottom:2px solid var(--blue);flex-wrap:wrap}
+header b,.label{color:var(--blue);font-weight:700}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal 39px/1.1 Georgia,"Times New Roman",serif;color:var(--ink);text-wrap:balance;margin:19px 0 12px}
+h2{font-size:34px}
+h3{font-size:18px;color:var(--ink);margin:14px 0 4px;line-height:1.25}
+p{margin-bottom:10px;text-wrap:pretty}
+strong{color:var(--ink)}
+.intro{font-size:18px;line-height:1.42}
+.label{font-size:14px;display:block;margin-bottom:4px}
+figure{border-block:1px solid var(--line);margin:15px 0;padding:14px 0;break-inside:avoid}
+figcaption{font-size:17px;font-weight:650;color:var(--ink);margin-bottom:9px;line-height:1.3}
+.loss{color:var(--loss)}.gain{color:var(--gain)}
+.caption{font-size:13px;line-height:1.4;color:var(--sub);margin:9px 0 0}
+.plot{display:block;width:100%;height:auto;overflow:visible;font:14px "Segoe UI",Arial,sans-serif;fill:var(--sub)}
+.compact{display:none}
+.grid{stroke:#cfdeed;stroke-width:1}
+.base{stroke:#7f98b3;stroke-width:1.2}
+.mark{fill:var(--ink);font-weight:650}
+.focus{fill:var(--blue);font-weight:700}
+.positive{fill:var(--gain);font-weight:700}
+.negative{fill:var(--loss);font-weight:700}
+.legend{display:flex;align-items:center;gap:5px 20px;flex-wrap:wrap;font-size:13px;margin:3px 0 8px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;background:var(--swatch);width:19px;height:10px}
+table{border-collapse:collapse;width:100%;color:var(--ink);font-size:15px;line-height:1.32}
+th,td{text-align:right;vertical-align:middle;padding:8px 6px;border-bottom:1px solid #dce6f1}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--sub);font-weight:600}
+tbody th{font-weight:400}
+tbody tr:last-child>*{border:0}
+.total{background:var(--pale)}
+.total>*{font-weight:650}
+.total th{padding-left:7px}
+.conclusion{background:var(--pale);border-left:4px solid var(--blue);margin:14px 0 18px;padding:13px 16px}
+.conclusion p:last-child{margin:0}
+footer{border-top:1px solid var(--line);margin-top:26px;padding-top:9px;align-items:flex-start;line-height:1.42}
+footer div{flex:1}
+footer span{font-weight:650;color:var(--blue);white-space:nowrap}
+a{color:var(--blue);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media screen and (max-width:760px){
+ article{margin:0}section{padding:26px 5%}
+ h1{font-size:34px}h2{font-size:30px}.intro{font-size:17px}
+}
+@media screen and (max-width:600px){
+ h1{font-size:30px}h2{font-size:27px}h3,figcaption{font-size:16px}
+ .wide{display:none}.compact{display:block}
+ table{font-size:13px}th,td{padding:8px 3px}
+ thead th{font-size:12px}
+ footer{flex-wrap:wrap;gap:10px}footer div{flex-basis:100%}.conclusion{padding:12px}
+ .legend{column-gap:14px}
+}
+@page{size:letter;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font-size:15.5px;line-height:1.4}
+ article{margin:0;max-width:none}
+ section{display:flex;flex-direction:column;min-height:10.94in;padding:35px 52px 27px;break-after:page}
+ section+section{border:0}section:last-child{break-after:auto}
+ h1{font-size:38px}h2{font-size:34px}
+ h3{font-size:17px;margin-top:10px}.intro{font-size:17px}
+ th,td{padding-block:7px}
+ p{margin-bottom:9px}
+ figure{margin:9px 0 12px;padding:12px 0}
+ .conclusion{margin:10px 0 16px}
+ footer{margin-top:auto;font-size:12.5px}
+}
+.explain{margin-top:10px}.tick{font-size:13px}
+.endprice,.mark,.negative{paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+.join{stroke:#52799e;stroke-width:1.3;stroke-dasharray:4 2}
+.endprice{font-weight:600;fill:var(--ink)}
+.compact{font-size:13px}.compact .endprice,.compact .tick,.compact .cat{font-size:12px}
+h1{font-size:36px}
+.compact .cat{font-size:12px}
+table.split2 th,table.split2 td{padding-block:6px}
+@media screen and (max-width:450px){.split2 th,.split2 td{font-size:12px;padding-inline:1px}.split2 th:first-child{max-width:90px}}
+.smallwrap{white-space:nowrap}
+@media screen and (max-width:600px){h1{font-size:30px}.compact{max-width:425px;margin:auto}}
+@media screen and (max-width:390px){.split th,.split td{font-size:12px;padding:7px 2px}}
+.price{font-size:17px}.compact .price{font-size:14px}
+.compact .focus{font-size:12px}
+.compact .cat{font-size:12px}
+.comparison td:last-child{font-weight:650}
+@media screen and (max-width:430px){.comparison th:first-child{max-width:128px}.comparison th,.comparison td{font-size:12px;padding-inline:2px}}
+.flows caption{font-size:17px;font-weight:650;text-align:left;color:var(--ink);padding:4px 0 6px}
+.flows thead{background:#f0f5fa}
+.flows th,.flows td{padding:6px 10px}
+.flows tbody td:nth-child(3){font-weight:650}
+.readout{margin:12px 0 0}
+@media screen and (max-width:600px){
+ .flows caption{font-size:16px}
+ .flows th,.flows td{padding:7px 3px}
+ .flows th:nth-child(2),.flows th:nth-child(3){width:30%}
+}
+@media screen and (max-width:365px){.flows thead th{font-size:11px}.flows td,.flows th{padding-inline:2px}}
+.return-line{display:grid;grid-template-columns:105px minmax(0,1fr) 48px;align-items:center;gap:10px;font-size:15px;line-height:1.6}
+.return-line strong{text-align:right}
+.return-scale{background:#e4effa;height:13px}
+.return-scale i{display:block;background:#225e9b;height:100%}
+.return-sample{margin:0 0 7px}
+@media screen and (max-width:600px){.return-line{font-size:14px;grid-template-columns:80px minmax(0,1fr) 38px;gap:7px}}
+.bank h2{font-size:32px}
+.bank .label{font-size:15px}
+.bank .matrix th,.bank .matrix td{padding:7px 10px}
+.bank .matrix thead{background:#f0f5fa}
+.bank .matrix th:first-child{padding-left:5px}
+.bank .matrix td.emph{font-weight:700;background:var(--blue);color:white}
+.bank .matrix td.soft{background:#ddecfc}
+.bank .matrix td.rich{background:#bddaf7}
+.bank .matrix td.light{background:#eff6fe}
+.bank .matrix .subrow th,.bank .matrix .subrow td{font-size:14px;color:var(--sub)}
+.bids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:11px 0 12px;border-block:1px solid var(--line);padding-block:11px;line-height:1.3}
+.bids>div{padding-left:17px;border-left:1px solid var(--line)}
+.bids>div:first-child{padding-left:0;border:0}
+.bids b{display:block;color:var(--ink);font:normal 27px/1.22 Georgia,serif}
+.bids div:last-child b{color:var(--blue);font-weight:bold}
+.bids span{font-size:13px;color:var(--sub)}
+.field{--offer:53.846%;--left:168px;display:grid;grid-template-columns:var(--left) minmax(0,1fr);line-height:1.2;font-size:14px;margin:4px 0}
+.field .method{align-self:center;font-weight:600;color:var(--ink)}
+.field .range,.field .axis{position:relative;margin:0 14px 0 8px}
+.field .axis{height:23px}
+.field .axis b{position:absolute;left:var(--offer);transform:translateX(-50%);white-space:nowrap;color:var(--loss)}
+.field .range{height:47px;background:linear-gradient(to right,#e3edf7 1px,transparent 1px) 0 0/15.384615% 100%}
+.field .range:after{content:"";position:absolute;left:var(--offer);height:100%;border-left:2px dashed var(--loss)}
+.field .range i{position:absolute;top:25px;height:12px;left:var(--start);width:var(--length);background:var(--shade)}
+.field .range b{position:absolute;top:4px;transform:translateX(-50%);font-weight:600;color:var(--ink);line-height:1}
+.field .range b:first-child{left:var(--start)}
+.field .range b:nth-child(2){left:calc(var(--start) + var(--length))}
+.field .range:nth-last-child(3) b:nth-child(2){transform:translateX(-87%)}
+.field .range b{z-index:1;background:white}
+@media screen and (max-width:730px){
+ .field .range:nth-child(6) b:nth-child(2){transform:translateX(-72%)}
+ .field .range:nth-child(8) b:nth-child(2){transform:translateX(-24%)}
+}
+.field .range i:after,.field .range i:before{content:"";position:absolute;height:16px;top:-2px;width:2px;background:#24558a}
+.field .range i:after{right:0}
+.field .axis.low{height:20px;border-top:1px solid #adc3da}
+.field .axis span{position:absolute;top:5px;font-size:12px;transform:translateX(-50%);color:var(--sub)}
+.fcf-bar{height:17px;display:flex;margin:10px 0 7px}
+.fcf-bar i{border-right:2px solid white}
+.fcf-bar i:last-child{border:0}
+.bank .key{display:flex;gap:6px 17px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.key span:before{display:inline-block;content:"";width:10px;height:10px;background:var(--swatch);margin-right:5px}
+.bank .dim{font-size:14px;color:var(--sub)}
+.bank .moneyline{border-left:3px solid #508bc9;padding:1px 0 1px 13px;color:var(--ink);font-weight:600;margin:10px 0 13px}
+@media screen and (max-width:600px){
+ .bank h2{font-size:27px}
+ .field{grid-template-columns:1fr;font-size:13px}
+ .field .method{margin-top:6px}
+ .field .range,.field .axis{margin:0 16px}
+ .field .range{height:39px}
+ .field .range i{top:22px}
+ .field .range b{font-size:12px}
+ .field .axis{height:18px}
+ .bank .matrix th,.bank .matrix td{padding:7px 3px;font-size:13px}
+ .bank .matrix thead th,.bank .matrix .subrow>*{font-size:12px}
+ .bids>div{padding:0 5px 0 8px}.bids b{font-size:23px}.bids span{font-size:12px}
+}
+@media screen and (max-width:390px){
+ .bank .matrix th,.bank .matrix td,.bank .matrix .subrow>*{font-size:12px;padding:6px 2px}
+ .bank .matrix thead th{font-size:11px}
+ .field .range b{font-size:11px}
+}
+.bank .eps-bridge th,.bank .eps-bridge td{padding-block:5px}
+.earnings-grid{display:grid;grid-template-columns:145px 74px minmax(0,1fr) 64px;gap:10px 14px;align-items:center;color:var(--ink);line-height:1.3;font-size:15px}
+.earnings-grid .bar{display:block;background:#edf3f9;height:16px}
+.earnings-grid i{display:block;height:100%;background:#3776b2}
+.earnings-grid .adjusted{background:#86b7e5}
+.earnings-grid .later{background:#143c69}
+.earnings-grid .r,.earnings-grid strong{text-align:right}
+.earnings-grid small{color:var(--sub);font-size:13px;font-weight:600}
+@media screen and (max-width:600px){
+ .earnings-grid{grid-template-columns:100px 40px minmax(0,1fr) 44px;gap:10px 7px;font-size:13px}
+ .earnings-grid small{font-size:12px}
+ .earnings-grid .bar{height:13px}
+}
+@media print{.bank .deal-gap th,.bank .deal-gap td{padding-block:5px}}
+.cod-play .return-line{grid-template-columns:94px minmax(0,1fr) 60px}
+.cod-play .return-scale i{background:#316eae}
+@media screen and (max-width:600px){.cod-play .return-line{grid-template-columns:75px minmax(0,1fr) 53px}}
+.bank .bid-tests th:first-child{width:35%}
+.bank .walk th:first-child{width:53%}
+@media screen and (max-width:600px){
+ .bank .bid-tests,.bank .walk,.bank .pass-test{table-layout:fixed}
+ .bank .bid-tests th:first-child{width:33%}
+ .bank .walk th:first-child{width:48%}
+ .bank .walk th:nth-child(2){width:24%}
+}
+@media screen and (max-width:365px){
+ .bank .bid-tests thead th,.bank .pass-test thead th,.bank .walk thead th{font-size:10.5px}
+}
+@media print{h1{font-size:34px}.bank .pass-test th,.bank .pass-test td{padding-block:6px}}
+.case-nav{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;max-width:846px;margin:0 auto;padding:18px 0 0;font-size:15px}
+.case-nav a{white-space:nowrap}
+.case-nav .author{margin-right:auto;font-weight:700;color:var(--ink);text-decoration:none}
+@media screen and (max-width:880px){
+ .case-nav{padding:14px 5%;font-size:14px;gap:.4rem .8rem}
+}
+@media print{.case-nav{display:none}}
+</style>
+</head>
+<body>
+<nav class="case-nav" aria-label="Site navigation">
+ <a class="author" href="../../index.html">Christopher M. Struck</a>
+ <a href="../../index.html">Back to Main Page</a>
+ <a href="../../companion-work.html#activision-valuation">Companion Work</a>
+ <a href="Activision-Blizzard-Valuation.pdf">View the 15-page PDF</a>
+</nav>
+<main>
+<article>
+<section aria-labelledby="p1">
+<header><b>Acquisition valuation &nbsp;/&nbsp; Price at signing and execution after closing</b><span>Research draft</span></header>
+<h1 id="p1">Microsoft&rsquo;s Acquisition of Activision Blizzard</h1>
+<p class="intro"><strong>At $95 a share, Microsoft paid too much, but the price was defensible.</strong> In hindsight, the biggest risk was management&rsquo;s gamble on <em>Black Ops 7</em>.</p>
+<table class="flows">
+<caption>2023 cash flow growth: 92% forecast in January 2022, 5% estimated later</caption>
+<thead><tr><th scope="col">Year</th><th scope="col">Management forecast</th><th scope="col">Estimate from filings</th><th scope="col">vs. forecast</th></tr></thead>
+<tbody>
+<tr><th scope="row">2022</th><td>$1.77B</td><td>$1.62B</td><td class="loss">&minus;8%</td></tr>
+<tr><th scope="row">2023</th><td>$3.39B</td><td>$1.71B</td><td class="loss">&minus;50%</td></tr>
+<tr><th scope="row">2024</th><td>$3.40B</td><td>$1.72B</td><td class="loss">&minus;49%</td></tr>
+<tr><th scope="row">2025</th><td>$3.77B</td><td>$1.74B</td><td class="loss">&minus;54%</td></tr>
+<tr><th scope="row">2026</th><td>$3.89B</td><td>$1.66B</td><td class="loss">&minus;57%</td></tr>
+<tr class="total"><th scope="row">Total</th><td>$16.21B</td><td>$8.45B</td><td class="loss">&minus;48%</td></tr>
+</tbody></table>
+<p class="caption">Unlevered free cash flow, calendar years, US$ billions. Estimates use adjusted cash flows through June 2023, then sales and historical margins. Microsoft does not report standalone cash flow. Figures rounded.</p>
+<p class="readout">The seller&rsquo;s forecast supported <strong>$100.82</strong>. The $95 bid exceeded both peer ranges and stood <strong>90% above</strong> the later standalone estimate of <strong>$49.96</strong>.</p>
+<figure>
+<figcaption>Could one strong year close the gap to $95?</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" class="plot wide" role="img" aria-label="Starting at $49.96 a share, substituting the forecast in 2026 adds $2.00. Keeping that increase in future years adds $43.13, for a total of $95.09." viewBox="0 0 714 173"><line x1="0" y1="126" x2="714" y2="126" class="base"/><line x1="0" y1="31.95" x2="714" y2="31.95" class="join"/><text x="14" y="22.95" class="focus" text-anchor="start">Microsoft offer: $95</text><rect x="43.25" y="76.535" width="113" height="49.465" fill="#508bc9"/><line x1="156.25" y1="76.535" x2="214.75" y2="76.535" class="join"/><text x="99.75" y="67.535" class="mark price" text-anchor="middle">$49.96</text><text x="99.75" y="146" class="cat" text-anchor="middle">Estimated</text><text x="99.75" y="166" class="cat" text-anchor="middle">cash flows</text><rect x="214.75" y="74.557" width="113" height="1.979" fill="#154e8a"/><line x1="327.75" y1="74.557" x2="386.25" y2="74.557" class="join"/><text x="271.25" y="65.557" class="mark price" text-anchor="middle">+$2.00</text><text x="271.25" y="146" class="cat" text-anchor="middle">2026 only</text><rect x="386.25" y="31.861" width="113" height="42.695" fill="#85b6e6"/><line x1="499.25" y1="31.861" x2="557.75" y2="31.861" class="join"/><text x="442.75" y="22.861" class="mark price" text-anchor="middle">+$43.13</text><text x="442.75" y="146" class="cat" text-anchor="middle">2027 and</text><text x="442.75" y="166" class="cat" text-anchor="middle">beyond</text><rect x="557.75" y="31.861" width="113" height="94.139" fill="#123965"/><text x="614.25" y="22.861" class="mark price" text-anchor="middle">$95.09</text><text x="614.25" y="146" class="cat" text-anchor="middle">Sustained</text><text x="614.25" y="166" class="cat" text-anchor="middle">increase</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="plot compact" role="img" aria-label="Starting at $49.96 a share, substituting the forecast in 2026 adds $2.00. Keeping that increase in future years adds $43.13, for a total of $95.09." viewBox="0 0 348 226"><line x1="0" y1="177" x2="348" y2="177" class="base"/><line x1="0" y1="44.95" x2="348" y2="44.95" class="join"/><text x="5" y="35.95" class="focus" text-anchor="start">Microsoft offer: $95</text><rect x="16.75" y="107.55" width="61" height="69.45" fill="#508bc9"/><line x1="77.75" y1="107.55" x2="101.25" y2="107.55" class="join"/><text x="47.25" y="98.55" class="mark price" text-anchor="middle">$49.96</text><text x="47.25" y="197" class="cat" text-anchor="middle">Estimated</text><text x="47.25" y="214" class="cat" text-anchor="middle">cash flows</text><rect x="101.25" y="104.772" width="61" height="2.778" fill="#154e8a"/><line x1="162.25" y1="104.772" x2="185.75" y2="104.772" class="join"/><text x="131.75" y="95.772" class="mark price" text-anchor="middle">+$2.00</text><text x="131.75" y="197" class="cat" text-anchor="middle">2026 only</text><rect x="185.75" y="44.825" width="61" height="59.946" fill="#85b6e6"/><line x1="246.75" y1="44.825" x2="270.25" y2="44.825" class="join"/><text x="216.25" y="35.825" class="mark price" text-anchor="middle">+$43.13</text><text x="216.25" y="197" class="cat" text-anchor="middle">2027 and</text><text x="216.25" y="214" class="cat" text-anchor="middle">beyond</text><rect x="270.25" y="44.825" width="61" height="132.175" fill="#123965"/><text x="300.75" y="35.825" class="mark price" text-anchor="middle">$95.09</text><text x="300.75" y="197" class="cat" text-anchor="middle">Sustained</text><text x="300.75" y="214" class="cat" text-anchor="middle">increase</text></svg>
+<p class="caption">Keep 2022&ndash;25 estimates fixed. Replacing only the 2026 estimate with management&rsquo;s $3.89 billion raises the value to $51.96. Growing from that higher base in 2027 and beyond brings it to $95.09.</p>
+</figure>
+<div class="conclusion"><strong class="label">A record launch is a poor guide to recurring cash flow</strong>
+<p>Of the $45.13 increase, <strong>$43.13 (95.6%) comes from years after 2026</strong>. The release history gave little assurance that a few franchises could sustain nearly $3.9 billion in annual cash flow.</p></div>
+<footer><div><b>Sources:</b> Activision Blizzard <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922036155/tm225196-4_defm14a.htm">merger proxy</a> and <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922046544/tm2212788d1_8k.htm">January forecast</a>. DCF Dashboard 8&ndash;21, 40&ndash;45. 7.25% discount rate, 2.5% growth. Bid: pp. 2&ndash;7. Execution: pp. 8&ndash;15. Assumptions: p. 10.</div><span>01 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p2">
+<header><b>Part I &nbsp;/&nbsp; The January 2022 bid</b><span>Research draft</span></header>
+<h2 id="p2">How Microsoft got to $95</h2>
+<p class="intro">Activision Blizzard asked for $100. Its board had authorized talks at $95. Microsoft reached that threshold after a $93 proposal tied to 30 days of exclusive talks.</p>
+<div class="bids"><div><span>Dec. 10, 2021</span><b>$90</b><span>Microsoft&rsquo;s written proposal</span></div><div><span>Dec. 15, 2021</span><b>$100</b><span>Seller&rsquo;s counteroffer</span></div><div><span>Dec. 16, 2021</span><b>$95</b><span>Revised cash proposal</span></div></div>
+<p>On January 18, 2022, the companies announced the deal at a <strong>45.3% premium</strong> to the January 14 close. Activision also secured a $2 billion to $3 billion payment from Microsoft if the deal failed under specified conditions in the original agreement.</p>
+<figure><figcaption>Where the offer fell in the seller&rsquo;s valuation ranges</figcaption>
+<div class="field">
+<div></div><div class="axis"><b>$95 offer</b></div>
+<span class="method">Public peers, 2022E</span><div class="range" style="--start:13.9692%;--length:30.7231%;--shade:#78aadd"><b>$69.08</b><b>$89.05</b><i></i></div>
+<span class="method">Public peers, 2023E</span><div class="range" style="--start:27.5846%;--length:21.1385%;--shade:#78aadd"><b>$77.93</b><b>$91.67</b><i></i></div>
+<span class="method">Prior acquisitions</span><div class="range" style="--start:19.0769%;--length:41.6769%;--shade:#3776b2"><b>$72.40</b><b>$99.49</b><i></i></div>
+<span class="method">Standalone DCF</span><div class="range" style="--start:38.0462%;--length:60.2154%;--shade:#153f71"><b>$84.73</b><b>$123.87</b><i></i></div>
+<div></div><div class="axis low"><span style="left:0.0000%">$60</span><span style="left:15.3846%">$70</span><span style="left:30.7692%">$80</span><span style="left:46.1538%">$90</span><span style="left:61.5385%">$100</span><span style="left:76.9231%">$110</span><span style="left:92.3077%">$120</span></div>
+</div>
+<p class="caption">US$ per share. Allen &amp; Company&rsquo;s January 17 analysis for Activision&rsquo;s board. The peer ranges use estimated calendar-year EBITDA. Prior deals use the preceding 12 months. The DCF uses management&rsquo;s forecasts.</p>
+</figure>
+<h3>What the seller achieved</h3>
+<p>The offer cleared both public-company ranges. It was <strong>$3.33 above</strong> the 2023 peer ceiling but <strong>$4.49 below</strong> the upper end of prior acquisitions, where buyers also paid for control.</p>
+<div class="conclusion"><strong class="label">The buyer faced a different question</strong><p>Allen &amp; Company assessed the price for Activision shareholders. For Microsoft, the extra $5 above its written proposal had to come from the publisher&rsquo;s cash flow or the benefits of owning it.</p></div>
+<footer><div><b>Sources:</b> Activision Blizzard <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922036155/tm225196-4_defm14a.htm">merger proxy</a>, background of the merger, pp. 33&ndash;43; financial analyses, pp. 55&ndash;57; reverse termination fee, p. 93. <a href="https://news.microsoft.com/source/2022/01/18/microsoft-to-acquire-activision-blizzard-to-bring-the-joy-and-community-of-gaming-to-everyone-across-every-device/">Microsoft announcement</a>, Jan. 18, 2022. The adviser&rsquo;s ranges are historical references, not a new fairness opinion.</div><span>02 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p3">
+<header><b>Part I &nbsp;/&nbsp; Comparable valuations</b><span>Research draft</span></header>
+<h2 id="p3">Which comparisons support the price?</h2>
+<p class="intro">The $95 bid valued Activision above the peer median. Only Take-Two had higher multiples. Its own bid for Zynga also depended on execution.</p>
+<figure><figcaption>Enterprise value as a multiple of forecast EBITDA</figcaption>
+<table class="matrix"><thead><tr><th scope="col">Publisher or benchmark</th><th scope="col">2022 estimate</th><th scope="col">2023 estimate</th></tr></thead>
+<tbody><tr><th scope="row">Ubisoft</th><td>8.4&times;</td><td>7.3&times;</td></tr>
+<tr><th scope="row">Electronic Arts (median)</th><td>13.0&times;</td><td>12.0&times;</td></tr>
+<tr><th scope="row">Take-Two</th><td>19.1&times;</td><td>15.6&times;</td></tr>
+<tr class="subrow"><th scope="row">Adviser&rsquo;s selected range</th><td>13.5&ndash;18.0&times;</td><td>12.5&ndash;15.0&times;</td></tr>
+<tr class="total"><th scope="row">Activision at $95, modeled</th><td>19.0&times;</td><td>15.3&times;</td></tr></tbody></table>
+<p class="caption">Allen &amp; Company used January 14, 2022, prices except for Take-Two (January 7, before its Zynga announcement). Adviser ranges reflect judgment.</p></figure>
+<h3>Rebuilding the offer on a common basis</h3>
+<p class="moneyline">$95 &times; 784M shares = $74.48B equity value<br>$74.48B less $7.01B net cash = $67.47B enterprise value</p>
+<p>Forecast EBITDA of $3.552B in 2022 and $4.403B in 2023 implies 19.0&times; and <strong>15.3&times;</strong>. At the 12.0&times; peer median, 2023 EBITDA supports <strong>$76.33 a share</strong> after adding net cash.</p>
+<h3>How much weight should Zynga carry?</h3>
+<p>Take-Two offered <strong>19.4&times;</strong> trailing EBITDA for Zynga, close to Activision at <strong>18.7&times;</strong> estimated 2021 EBITDA ($3.615B). In 2011, Zynga relied on Facebook for nearly all revenue. In the first nine months of 2021, Apple and Google platforms accounted for an estimated 96%.</p>
+<div class="conclusion"><strong class="label">Zynga may have been overpriced too</strong><p>Take-Two targeted $100M in annual savings and identified over $500M in potential annual net bookings. Capturing those sales and turning them into profit depended on execution. That bid cannot establish fair value for Activision.</p></div>
+<footer><div><b>Sources:</b> <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922046544/tm2212788d1_8k.htm">Deal multiples</a>; <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922036155/tm225196-4_defm14a.htm">proxy</a>, pp. 55&ndash;56; <a href="https://www.sec.gov/Archives/edgar/data/718877/000162828023004842/atvi-20221231.htm">2021 net cash and average diluted shares</a>, not closing shares. Adjusted EBITDA excludes stock pay. Model EV differs from <a href="https://news.microsoft.com/source/2022/01/18/microsoft-to-acquire-activision-blizzard-to-bring-the-joy-and-community-of-gaming-to-everyone-across-every-device/">$68.7B announced</a>. Zynga <a href="https://www.sec.gov/Archives/edgar/data/1439404/000119312511341923/d198836ds1a.htm">2011 filing</a>, <a href="https://www.sec.gov/Archives/edgar/data/1439404/000156459021055405/znga-10q_20210930.htm">2021 10-Q</a>; <a href="https://www.sec.gov/Archives/edgar/data/946581/000119312522005771/d282059dex991.htm">Take-Two outlook</a>.</div><span>03 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p4">
+<header><b>Part I &nbsp;/&nbsp; Earnings quality</b><span>Research draft</span></header>
+<h2 id="p4">Which earnings did $95 buy?</h2>
+<p class="intro">The $95 offer valued Activision at <strong>27.6 times</strong> 2021 GAAP earnings or <strong>23.3 times</strong> adjusted earnings. Stock-based pay accounted for the largest adjustment.</p>
+<figure>
+<figcaption>Price-to-earnings ratio at $95 per share</figcaption>
+<div class="earnings-grid">
+<small>Earnings basis</small><small class="r">EPS</small><span></span><small class="r">P/E</small>
+<span>2020 GAAP</span><span class="r">$2.82</span><span class="bar" aria-hidden="true"><i style="width:67.38%"></i></span><strong>33.7&times;</strong>
+<span>2021 GAAP</span><span class="r">$3.44</span><span class="bar" aria-hidden="true"><i style="width:55.23%"></i></span><strong>27.6&times;</strong>
+<span>2021 adjusted</span><span class="r">$4.08</span><span class="bar" aria-hidden="true"><i class="adjusted" style="width:46.57%"></i></span><strong>23.3&times;</strong>
+<span>2022 GAAP</span><span class="r">$1.92</span><span class="bar" aria-hidden="true"><i class="later" style="width:98.96%"></i></span><strong>49.5&times;</strong>
+</div>
+<p class="caption">P/E = $95 divided by diluted earnings per share (EPS). Scale: 0 to 50&times;. Only 2020 results were public at the January 18, 2022 bid. Activision released 2021 results on February 3, 2022.</p>
+</figure>
+<h3>What Activision added back in 2021</h3>
+<table class="matrix eps-bridge">
+<thead><tr><th scope="col">From GAAP to adjusted earnings</th><th scope="col">US$ millions</th><th scope="col">Diluted EPS</th></tr></thead>
+<tbody>
+<tr><th scope="row">GAAP net income</th><td>2,699</td><td>$3.44</td></tr>
+<tr><th scope="row">Stock-based compensation</th><td>+508</td><td>+$0.65</td></tr>
+<tr><th scope="row">Restructuring and related costs</th><td>+77</td><td>+$0.10</td></tr>
+<tr><th scope="row">Amortization of intangible assets</th><td>+10</td><td>+$0.01</td></tr>
+<tr><th scope="row">Tax effect of the adjustments</th><td>&minus;98</td><td>&minus;$0.13</td></tr>
+<tr class="total"><th scope="row">Adjusted net income</th><td>3,196</td><td>$4.08</td></tr>
+</tbody></table>
+<p class="caption">Rounding explains the one-cent difference between the EPS components and Activision&rsquo;s $4.08 total.</p>
+<h3>What happens to the EBITDA multiple?</h3>
+<p>Adjusted EBITDA excluded stock compensation and other costs that reduced GAAP earnings. Deducting just the <strong>$526M</strong> of stock compensation forecast for 2023 lowers EBITDA from $4.403B to $3.877B. At the same $67.47B enterprise value, the multiple rises from <strong>15.3&times; to 17.4&times;</strong>.</p>
+<div class="conclusion"><strong class="label">Count the cost once</strong>
+<p>A buyer still has to pay the teams making the games. Management already deducted stock compensation in its free cash flow forecast. Deducting it again in the DCF would count it twice.</p></div>
+<footer><div><b>Sources:</b> Activision Blizzard <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922011402/tm225196d2_ex99-1.htm">2021 reconciliation</a>, <a href="https://www.sec.gov/Archives/edgar/data/718877/000162828023004842/atvi-20221231.htm">2022 Form 10-K</a> and <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922046544/tm2212788d1_8k.htm">proxy supplement</a>, notes 3&ndash;4. P/E is retrospective. The 17.4&times; calculation changes only Activision&rsquo;s forecast, not the peers on page 3.</div><span>04 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p5">
+<header><b>Part I &nbsp;/&nbsp; Forecast diligence</b><span>Research draft</span></header>
+<h2 id="p5">What drove the 92% jump in cash flow?</h2>
+<p class="intro">Management expected sales to rise 23% in 2023 and free cash flow to nearly double. A closer look at the January forecast shows that stronger operating profit explained less than half of the cash increase.</p>
+<figure><figcaption>From operating profit to unlevered free cash flow</figcaption>
+<table class="matrix"><thead><tr><th scope="col">US$ millions, forecast</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">Change</th></tr></thead>
+<tbody><tr><th scope="row">Operating profit after tax</th><td>2,321</td><td>3,076</td><td>+755</td></tr>
+<tr><th scope="row">Software amortization</th><td>286</td><td>818</td><td>+532</td></tr>
+<tr><th scope="row">Capitalized software costs</th><td>(541)</td><td>(434)</td><td>+107</td></tr>
+<tr><th scope="row">Change in working capital</th><td>(275)</td><td>(50)</td><td>+225</td></tr>
+<tr><th scope="row">Other adjustments and rounding</th><td>(23)</td><td>(23)</td><td>0</td></tr>
+<tr class="total"><th scope="row">Free cash flow</th><td>1,768</td><td>3,387</td><td>+1,619</td></tr></tbody></table>
+<p class="caption">In both years: $103M depreciation and amortization less $100M capital spending and $25M restructuring, plus a $1M deduction to reconcile rounded figures to reported forecast totals.</p>
+<div class="fcf-bar" aria-hidden="true"><i style="width:46.63372%;background:#153f71"></i><i style="width:39.46881%;background:#377abb"></i><i style="width:13.89747%;background:#8ebbe7"></i></div><div class="key"><span style="--swatch:#153f71">Operating profit 46.6%</span><span style="--swatch:#377abb">Software adjustments 39.5%</span><span style="--swatch:#8ebbe7">Working capital 13.9%</span></div>
+</figure>
+<h3>How much could repeat?</h3>
+<p>The net software adjustment swung from a $255M deduction to a $384M addition. Less cash tied up in working capital added another $225M. Together those changes account for <strong>$864M, or 53.4%</strong>, of the increase. Amortization adds back an expense already reflected in profit; it generates no cash on its own.</p>
+<p>Management&rsquo;s own 2024 forecast shows the reversal. After-tax operating profit rose another $442M, but the net software adjustment fell $434M. Cash flow rose just <strong>$9M</strong>, to $3.396B.</p>
+<div class="conclusion"><strong class="label">What to check with management</strong><p>Match each major release to its development spending, launch date, amortization and collections. A delayed title can shift all four. The buyer needs to know how much cash remains after funding the next game.</p></div>
+<footer><div><b>Sources:</b> Activision Blizzard <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922046544/tm2212788d1_8k.htm">proxy supplement</a>, management forecasts for 2022&ndash;2024 and notes 1&ndash;4. Amounts in millions as disclosed. Sales exclude online revenue deferrals. The breakdown describes forecast movements, not reported results.</div><span>05 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p6">
+<header><b>Part I &nbsp;/&nbsp; Buyer valuation</b><span>Research draft</span></header>
+<h2 id="p6">How much room was there for a miss?</h2>
+<p class="intro">Even granting all of management&rsquo;s 2022&ndash;25 cash flows, the $95 bid required <strong>$3.60B in 2026</strong> and 2.5% annual growth thereafter. The seller forecast $3.89B. A shortfall of just <strong>7.4%</strong> would use up that cushion.</p>
+<figure><figcaption>Annual cash flow needed in 2026 at each negotiated price</figcaption>
+<div class="bids"><div><span>$90 proposal</span><b>$3.35B</b><span>13.7% below forecast</span></div><div><span>$100 request</span><b>$3.85B</b><span>1.0% below forecast</span></div><div><span>$95 agreement</span><b>$3.60B</b><span>7.4% below forecast</span></div></div>
+<p>Moving from $90 to $95 added <strong>$3.92B</strong> to modeled equity value. At a 7.25% discount rate, the buyer needed another <strong>$246M</strong> of cash in 2026, growing each year after that, to cover the increase.</p>
+<p class="caption">Price comparison at December 31, 2021. Year-end cash flows, 784M shares, $7.01B net cash and no synergies. The model compares the quoted bids directly, without discounting the payment to reflect time to closing.</p>
+</figure>
+<h3>Required 2026 cash flow at $95, US$ billions</h3>
+<p class="dim">Each column assumes a different annual growth rate after 2026.</p>
+<table class="matrix"><thead><tr><th scope="col">Discount rate</th><th scope="col">2.25% growth</th><th scope="col">2.50% growth</th><th scope="col">2.75% growth</th></tr></thead>
+<tbody><tr><th scope="row">6.50%</th><td class="light">$3.12</td><td class="light">$2.94</td><td class="light">$2.75</td></tr>
+<tr><th scope="row">7.25%</th><td class="soft">$3.79</td><td class="emph">$3.60</td><td class="soft">$3.41</td></tr>
+<tr><th scope="row">8.00%</th><td class="rich">$4.49</td><td class="rich">$4.30</td><td class="rich">$4.10</td></tr></tbody></table>
+<p class="caption">At 8%, all three cases require more than management forecast. At 6.5%, all three allow for a miss.</p>
+<h3>Why the later estimate needs $3.88B instead</h3>
+<p>Page 1 replaces the first four years of forecast cash flow with lower estimates. Their present value falls by <strong>$4.49B</strong>. To keep the price at $95, nearly the entire 2026 forecast must then materialize and grow.</p>
+<div class="conclusion"><strong class="label">A test of the price, not a forecast of the next hit</strong><p>The 95.6% on page 1 follows from assuming a lasting cash increase at these rates. Can player spending sustain it after paying for the next game?</p></div>
+<footer><div><b>Sources:</b> <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922036155/tm225196-4_defm14a.htm">Merger proxy</a>, p. 56; <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922046544/tm2212788d1_8k.htm">supplement</a>, forecast and rate ranges. Case calculations extend the DCF workbook, Valuation C7:C11 and C16:G18. Required 2026 cash = (bid enterprise value less discounted 2022&ndash;25 cash) &times; (discount rate less growth rate) &times; (1 + discount rate)<sup>4</sup>.</div><span>06 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p7">
+<header><b>Part I &nbsp;/&nbsp; Valuation at signing</b><span>Research draft</span></header>
+<h2 id="p7">Was $95 a reasonable price for Activision?</h2>
+<p class="intro"><strong>The price was too high, but defensible.</strong> Microsoft paid more than the public company comparisons supported. A buyer taking control of the business could defend that premium, but only with confidence in future releases.</p>
+<h3>Why the price was too high</h3>
+<p>The offer exceeded the upper ends of the adviser&rsquo;s 2022 and 2023 peer ranges by <strong>$5.95 and $3.33 a share</strong>. More than half of the projected 2023 cash flow increase came from software accounting and working capital changes. That made the increase a poor guide to sustainable cash generation.</p>
+<h3>Why Microsoft could defend it</h3>
+<p>The adviser&rsquo;s <strong>$72.40&ndash;$99.49</strong> deal range puts the price in context. Excluding Zynga lowers the full sample median from 12.75&times; to 11.9&times; EBITDA but raises the recent median from 23.4&times; to 27.4&times;. The stronger case for $95 rested on Activision&rsquo;s cash flow.</p>
+<p>The bid fell within the adviser&rsquo;s <strong>$84.73&ndash;$123.87</strong> discounted cash flow range. The seller&rsquo;s forecast supports $100.82 in this model, leaving $5.82 a share at $95, versus $0.82 at $100.</p>
+<figure>
+<figcaption>How much did the valuation depend on the forecast?</figcaption>
+<table class="matrix bid-tests">
+<thead><tr><th scope="col">Cash flow assumption</th><th scope="col">Per share</th><th scope="col">Above or below $95</th><th scope="col">Total shortfall</th></tr></thead>
+<tbody>
+<tr><th scope="row">Full seller forecast</th><td>$100.82</td><td class="gain">+$5.82</td><td>None</td></tr>
+<tr><th scope="row">10% lower from 2022</th><td>$91.63</td><td class="loss">&minus;$3.37</td><td>$2.64B</td></tr>
+<tr><th scope="row">20% lower from 2022</th><td>$82.44</td><td class="loss">&minus;$12.56</td><td>$9.85B</td></tr>
+<tr><th scope="row">10% lower from 2026</th><td>$92.93</td><td class="loss">&minus;$2.07</td><td>$1.62B</td></tr>
+</tbody></table>
+<p class="caption">Illustrations only. Each reduction continues indefinitely from the year shown. Total shortfall equals the difference from $95 multiplied by 784M shares, before rounding. No case assumes any benefits from ownership.</p>
+</figure>
+<p>A <strong>6.3% shortfall across all years</strong> would erase the cushion. If the first four years met the forecast, a <strong>7.4% shortfall from 2026</strong> would do it. At $100, that threshold drops to 1.0%.</p>
+<div class="conclusion"><strong class="label">Activision secured the premium. Microsoft took the risk.</strong>
+<p>Activision could accept cash for the value of future hits. Microsoft had to deliver them. The weakness of <em>Vanguard</em> had already shown how quickly a release could upset the forecast.</p></div>
+<footer><div><b>Sources:</b> Activision Blizzard <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922036155/tm225196-4_defm14a.htm">merger proxy</a>, negotiations and pp. 55&ndash;56; <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922046544/tm2212788d1_8k.htm">forecast supplement</a>. Valuation judgment based on pages 2&ndash;6. Dec. 2021 values, 7.25% discount rate, 2.5% growth, unchanged net cash. Of 11 <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922046544/tm2212788d1_8k.htm">transactions</a>, 10 disclosed multiples (ZeniMax did not). Four dated from 2020 to January 2022, ranging from 15.8&times; to 29.9&times;.</div><span>07 / 15</span></footer>
+</section>
+<section aria-labelledby="p8">
+<header><b>Part II &nbsp;/&nbsp; Before the bid through closing</b><span>Research draft</span></header>
+<h2 id="p8">Franchise concentration and release risk</h2>
+<p class="intro">In 2020, <em>Call of Duty</em> had a record year. Together with <em>Candy Crush</em> and <em>World of Warcraft</em>, it generated <strong>76% of Activision Blizzard&rsquo;s revenue</strong> and an even larger share of operating profit.</p>
+<figure>
+<figcaption>Activision Blizzard net bookings versus the January 2022 forecast</figcaption>
+<svg xmlns="http://www.w3.org/2000/svg" class="plot wide" viewBox="0 0 714 194" role="img" aria-label="Activision Blizzard net bookings, US dollars: 2019 6.39 billion, 2020 8.42 billion, 2021 8.35 billion, 2022 8.51 billion, 2026 forecast 12.60 billion."><line x1="143" y1="0" x2="143" y2="192" class="base"/><text x="1" y="21" class="mark">2019</text><rect x="143" y="4" width="240.29" height="23" fill="#98c2e6"/><text x="388.29" y="21" class="mark">$6.39B</text><text x="1" y="56" class="mark">2020</text><rect x="143" y="39" width="316.68" height="23" fill="#528cc5"/><text x="464.68" y="56" class="mark">$8.42B</text><text x="1" y="91" class="mark">2021</text><rect x="143" y="74" width="314.24" height="23" fill="#98c2e6"/><text x="462.24" y="91" class="mark">$8.35B</text><text x="1" y="126" class="mark">2022</text><rect x="143" y="109" width="320.26" height="23" fill="#98c2e6"/><text x="468.26" y="126" class="mark">$8.51B</text><line x1="0" y1="145" x2="714" y2="145" class="grid"/><text x="1" y="176" class="focus">2026 forecast</text><rect x="143" y="159" width="474.1" height="23" fill="#123965"/><text x="622.1" y="176" class="mark">$12.60B</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="plot compact" viewBox="0 0 342 208" role="img" aria-label="Activision Blizzard net bookings, US dollars: 2019 6.39 billion, 2020 8.42 billion, 2021 8.35 billion, 2022 8.51 billion, 2026 forecast 12.60 billion."><line x1="77" y1="0" x2="77" y2="206" class="base"/><text x="1" y="21" class="mark">2019</text><rect x="77" y="4" width="100.73" height="24" fill="#98c2e6"/><text x="182.73" y="21" class="mark">$6.39B</text><text x="1" y="59" class="mark">2020</text><rect x="77" y="42" width="132.76" height="24" fill="#528cc5"/><text x="214.76" y="59" class="mark">$8.42B</text><text x="1" y="97" class="mark">2021</text><rect x="77" y="80" width="131.74" height="24" fill="#98c2e6"/><text x="213.74" y="97" class="mark">$8.35B</text><text x="1" y="135" class="mark">2022</text><rect x="77" y="118" width="134.26" height="24" fill="#98c2e6"/><text x="216.26" y="135" class="mark">$8.51B</text><line x1="0" y1="157" x2="342" y2="157" class="grid"/><text x="1" y="188" class="focus">2026F</text><rect x="77" y="171" width="198.76" height="24" fill="#123965"/><text x="280.76" y="188" class="mark">$12.60B</text></svg>
+<p class="caption">US$ billions. Net bookings measure sales before online revenue deferrals, consistent with management&rsquo;s forecast. The 2026 target was <strong>50% above 2020 sales</strong>. The 2022 result came after the bid.</p>
+</figure>
+<h3>Warning signs before the January 2022 offer</h3>
+<p>Monthly active users at the Activision division fell from 150 million in Q1 2021 to 119 million in Q3, still above 111 million a year earlier. On November 3, shares fell as much as <strong>17%</strong> after a weak outlook and delays to <em>Diablo IV</em> and <em>Overwatch 2</em>, amid leadership changes and workplace allegations.</p>
+<p>In December, management lowered its projections partly because <em>Call of Duty: Vanguard</em> had underperformed.</p>
+<h3>Between the offer and the October 2023 closing</h3>
+<p>U.S. video game spending rose 8% in 2021, its second record year, then fell 5% in 2022. Management also cited its own decisions: <em>Vanguard</em>&rsquo;s World War II setting appealed to fewer players than expected, and the game offered too little that was new.</p>
+<p>In 2022, <em>Modern Warfare II</em> set a franchise record for opening-quarter sales. Even so, <strong>annual bookings fell $203 million</strong> at the Activision division. Lower <em>Vanguard</em> sales more than offset the new release&rsquo;s gains.</p>
+<div class="conclusion"><strong class="label">Management had already identified the risk</strong>
+<p>Activision&rsquo;s 2022 filing warned that one weak flagship release could hurt the whole company. <em>Diablo IV</em> then helped lift first-half 2023 bookings <strong>38% year over year</strong>.</p></div>
+<footer><div><b>Sources:</b> Activision Blizzard <a href="https://www.sec.gov/Archives/edgar/data/718877/000162828021002828/atvi-20201231.htm">2020 10-K</a>, <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465921012239/tm213853d1_ex99-1.htm">2020 results</a>, <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465921133016/tm2131449d1_ex99-1.htm">Q3 2021</a>, <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922036155/tm225196-4_defm14a.htm">merger proxy</a>, <a href="https://www.annualreports.com/HostedData/AnnualReportArchive/a/NASDAQ_ATVI_2021.pdf#page=4">shareholder letter</a>, <a href="https://www.sec.gov/Archives/edgar/data/718877/000110465922046544/tm2212788d1_8k.htm">forecast</a>, <a href="https://www.sec.gov/Archives/edgar/data/718877/000162828023004842/atvi-20221231.htm">2022 10-K</a>, <a href="https://www.sec.gov/Archives/edgar/data/718877/000162828023002422/atvi123122ex991prtables.htm">2022 results</a> and <a href="https://www.sec.gov/Archives/edgar/data/718877/000162828023026269/atvi-20230630.htm">June 2023</a>. ESA/NPD: U.S. spending, <a href="https://www.theesa.com/u-s-consumer-video-game-spending-totaled-60-4-billion-in-2021/">2021</a> and <a href="https://www.theesa.com/u-s-consumer-video-game-spending-totaled-56-6-billion-in-2022/">2022</a>. <a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2021/11/activision-s-stock-sinks-on-game-delays-weak-outlook-amid-harassment-scandal-67431776">S&amp;P Global: Nov. 3 share price</a>.</div><span>08 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p9">
+<header><b>Part II &nbsp;/&nbsp; After the acquisition</b><span>Research draft</span></header>
+<h2 id="p9">Estimating Activision&rsquo;s results after closing</h2>
+<p class="intro">Microsoft closed the deal on October 13, 2023. Through June 2024 it reported a <strong>$5.73B increase in revenue</strong> and a <strong class="loss">$1.36B operating loss</strong> from the acquisition. Neither figure measures the cash Activision could have earned on its own.</p>
+<figure><figcaption>Where the $75.41B purchase price went</figcaption>
+<table class="matrix"><thead><tr><th scope="col">Final allocation at closing</th><th scope="col">US$ billions</th></tr></thead>
+<tbody><tr><th scope="row">Cash, less long-term debt</th><td>$10.177</td></tr>
+<tr><th scope="row">Identifiable intangible assets</th><td>$21.969</td></tr>
+<tr><th scope="row">Other assets, less remaining liabilities</th><td>($7.739)</td></tr>
+<tr class="total"><th scope="row">Net identifiable assets</th><td>$24.407</td></tr>
+<tr><th scope="row">Goodwill</th><td>$51.001</td></tr>
+<tr class="total"><th scope="row">Total purchase price</th><td>$75.408</td></tr></tbody></table>
+<div class="fcf-bar" aria-hidden="true"><i style="width:32.367%;background:#8ebbe7"></i><i style="width:67.633%;background:#153f71"></i></div>
+<div class="key"><span style="--swatch:#8ebbe7">Net identifiable assets 32.4%</span><span style="--swatch:#153f71">Goodwill 67.6%</span></div>
+<p class="caption">Microsoft attributed goodwill primarily to expected integration benefits. Goodwill is the residual, not a measure of realized benefits or proof of overpayment.</p>
+</figure>
+<h3>How the case estimates Activision&rsquo;s share of Xbox</h3>
+<p>For fiscal 2024, Microsoft reported $245.122B of revenue. It estimated $247.442B if the companies had combined earlier. The model assigns the <strong>$2.320B difference</strong> to the pre-close portion of Xbox revenue.</p>
+<p class="moneyline">Estimated publisher share = ($5.729B + $2.320B) &divide; ($21.503B + $2.320B) = 33.8%</p>
+<p>Microsoft&rsquo;s $5.729B already reflects the switch from third-party to first-party sales. Applying the resulting share to later Xbox revenue also exposes the estimate to console sales. In fiscal 2026, hardware revenue fell 29% while content and services fell only 5%.</p>
+<div class="conclusion"><strong class="label">How much weight to give $49.96</strong><p>A hardware slump can pull the estimate down even if game sales hold up. The $49.96 scenario tests a risk. It cannot establish what Activision earned or whether Microsoft overpaid.</p></div>
+<footer><div><b>Sources:</b> Microsoft <a href="https://www.microsoft.com/investor/reports/ar24/index.html">FY2024, Note 8</a> (net impact); <a href="https://www.microsoft.com/investor/reports/ar25/index.html">FY2025, Note 7</a> (final allocation and pro forma revenue); <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm">FY2026 10-K</a> (Xbox sales and mix). DCF workbook, Cash flows C23:C27. Closing purchase accounting differs from both the announced net-cash figure and the simplified bid model on page 3.</div><span>09 / 15</span></footer>
+</section>
+<section aria-labelledby="p10">
+<header><b>Part II &nbsp;/&nbsp; Player retention</b><span>Research draft</span></header>
+<h2 id="p10">Did the Black Ops 6 boost last?</h2>
+<p class="intro">Following <em>Black Ops 6</em>, Ampere estimated <strong>33.7 million</strong> monthly <em>Call of Duty</em> players in November 2024, up 13 million year over year. By March 2025, that lead had vanished: <strong>20.6 million</strong> players versus 20.8 million a year earlier.</p>
+<figure>
+<figcaption>August 2025 return rates after trying the Battlefield 6 beta</figcaption>
+<p class="return-sample">Among July <em>Call of Duty</em> players who tried the beta, what share played <em>Call of Duty</em> again?</p>
+<div class="return-line"><span>PlayStation</span><span class="return-scale" aria-hidden="true"><i style="width:76%"></i></span><strong>76%</strong></div>
+<div class="return-line"><span>Xbox</span><span class="return-scale" aria-hidden="true"><i style="width:71%"></i></span><strong>71%</strong></div>
+<div class="return-line"><span>Steam</span><span class="return-scale" aria-hidden="true"><i style="width:52%"></i></span><strong>52%</strong></div>
+<p class="caption">These rates apply only to players who tried both games. Franchise totals cannot tell us which November players returned in March. Neither source reports retention for each Black Ops title separately.</p>
+</figure>
+<h3>What the next release had to fix</h3>
+<p>In January 2025, the developers acknowledged cheating in ranked matches, lag and disconnects in <em>Black Ops 6</em>. Before asking the same players to buy another game, Activision had to persuade them that a competitive match was worth their time.</p>
+<h3>How much cash would $95 require?</h3>
+<p>With 2022&ndash;25 estimates fixed, $95 requires <strong>$3.88 billion</strong> in 2026 free cash flow, growing 2.5% a year. At a 22.7% cash margin, $7.32 billion of estimated sales yields <strong>$1.66 billion</strong>.</p>
+<table class="comparison"><thead><tr><th scope="col">Standalone scenarios</th><th scope="col">2026 sales</th><th scope="col">Cash margin</th><th scope="col">Per share</th></tr></thead>
+<tbody><tr><th scope="row">Other Xbox sales stay flat</th><td>$5.89B</td><td>22.7%</td><td>$43.05</td></tr>
+<tr class="total"><th scope="row">Fixed share of Xbox sales</th><td>$7.32B</td><td>22.7%</td><td>$49.96</td></tr>
+<tr><th scope="row">Fixed share, seller&rsquo;s margins</th><td>$7.32B</td><td>30.8%</td><td>$63.23</td></tr></tbody></table>
+<p class="caption">The model uses a 33.8% Xbox share from October 2024 and flat Q4 2026 Xbox sales year over year. The last row uses seller margins from 2024. Net sales may understate publisher sales. No buyer synergies.</p>
+<div class="conclusion"><strong class="label">What matters between releases</strong>
+<p>At a 30.8% cash margin, $95 requires <strong>$12.6 billion in sales</strong>, 50% above 2020 bookings. By March the audience advantage had vanished. The next release had to win those players back.</p></div>
+<footer><div><b>Sources:</b> Ampere via The Game Business: <a href="https://www.thegamebusiness.com/p/has-xboxs-call-of-duty-game-pass">monthly players</a>, <a href="https://www.thegamebusiness.com/p/about-that-ea-deal">beta study</a>. <a href="https://www.callofduty.com/blog/2025/01/call-of-duty-black-ops-6-warzone-community-update">Black Ops 6 feedback</a>. Microsoft <a href="https://www.microsoft.com/investor/reports/ar24/index.html">FY2024, Note 8</a>, <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/msft-20251231.htm">Dec. 2025</a>, <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm">FY2026</a> and <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm">Sept. 2026</a>. The DCF discounts cash flows to Dec. 31, 2021, adds $7.01B net cash and assumes 784M diluted shares.</div><span>10 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p11">
+<header><b>Part II &nbsp;/&nbsp; Franchise risk</b><span>Research draft</span></header>
+<h2 id="p11">Where <span class="smallwrap">Black Ops 7</span> failed its players</h2>
+<p class="intro">Just a year after <em>Black Ops 6</em>, Microsoft and Activision asked fans to spend another <strong>$69.99</strong>. They pushed the sequel out too soon and changed too much of what kept players coming back.</p>
+<h3>What happened to the single-player campaign?</h3>
+<p>Fans looking for a military thriller instead found shared hallucinations and giant boss fights. The campaign favored four-player co-op. In one mission, a solo player had to plant all four explosives meant for a team. At launch, even solo players had to stay online. They couldn&rsquo;t pause or save mid-mission. If they stepped away, the game could disconnect them for inactivity and force them to replay the mission from the start.</p>
+<p><strong>Was another sequel worth full price?</strong> Some reviewers praised multiplayer, but players reported bugs and poor matchmaking. To fans who saw signs of AI in the artwork on calling cards, Activision was cutting corners while charging full price.</p>
+<p>In December 2025, the team said it would end back-to-back releases in the same subseries. Activision marketing chief Tyler Bahl later said of the quick sequels: &ldquo;It was not something that our community was looking for.&rdquo;</p>
+<h3>First place in November still fell short</h3>
+<p><em>Black Ops 7</em> led U.S. full-game sales in November 2025, but dollar sales fell by double digits versus <em>Black Ops 6</em> the previous November. That comparison <strong>excludes the predecessor&rsquo;s October launch week</strong>. For the year, <em>Battlefield 6</em> ranked first and <em>Black Ops 7</em> fifth.</p>
+<figure class="cod-play">
+<figcaption>Call of Duty activity after the November 2025 release</figcaption>
+<div class="return-line"><span>Dec. 2025</span><span class="return-scale" aria-hidden="true"><i style="width:88.51%"></i></span><strong>44,254</strong></div>
+<div class="return-line"><span>Mar. 2026</span><span class="return-scale" aria-hidden="true"><i style="width:63.11%"></i></span><strong>31,557</strong></div>
+<div class="return-line"><span>June 2026</span><span class="return-scale" aria-hidden="true"><i style="width:60.53%"></i></span><strong>30,265</strong></div>
+<p class="caption">Monthly average players online at once in the shared Steam app, down 32% from December to June. Includes Warzone and other titles. This measures activity on one platform, not individual retention or the effect of any one complaint.</p>
+</figure>
+<div class="conclusion"><strong class="label">What if a disappointed fan stops buying?</strong>
+<p>A delay can shift sales by months. Losing a fan can cost years of in-game spending and repeat sales. A hypothetical $100M cash shortfall in 2026 alone cuts value by <strong>$0.09 a share</strong>. If the gap persists and grows 2.5% a year, the cost rises to <strong>$2.03 a share</strong>.</p></div>
+<footer><div><b>Sources:</b> <a href="https://www.xbox.com/en-US/games/store/call-of-duty-black-ops-7-cross-gen-bundle/9N8KMNW6942X">Xbox list price</a>; <a href="https://www.videogameschronicle.com/review/call-of-duty-black-ops-7-review/">VGC review</a>; <a href="https://www.techspot.com/news/110269-call-duty-black-ops-7-campaign-cant-paused.html">solo play</a>; <a href="https://kotaku.com/call-of-duty-black-ops-7-ai-art-user-reviews-steam-2000644734">player reviews</a>; <a href="https://www.callofduty.com/blog/2025/12/call-of-duty-message-from-the-team">developer response</a>; <a href="https://www.thegamebusiness.com/p/fixing-call-of-duty-inside-activisions">Bahl interview</a>. Circana via <a href="https://www.theringer.com/2025/12/30/video-games/how-call-of-duty-got-dethroned-in-2025-black-ops-7-battlefield-arc-raiders">The Ringer</a> and <a href="https://www.videogameschronicle.com/news/battlefield-outsold-call-of-duty-for-the-first-time-ever-last-year-as-black-ops-7-dropped-to-5th-place/">VGC</a> (U.S. full-game dollars, excluding subscriptions). <a href="https://steamcharts.com/app/1938090">Steam Charts</a>, app 1938090. Illustration, not an estimate of game losses. Page 6: Dec. 2021 value, 7.25% discount rate, 784M shares.</div><span>11 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p12">
+<header><b>Part II &nbsp;/&nbsp; Operating performance</b><span>Research draft</span></header>
+<h2 id="p12">What did Xbox report after launch?</h2>
+<p class="intro"><strong><em>Black Ops 7</em> hurt Microsoft&rsquo;s earnings.</strong> Its U.S. full-game dollar sales fell by double digits versus <em>Black Ops 6</em> the previous November. Microsoft attributed the Xbox content and services miss to its own games and reported that Gaming weighed on gross profit.</p>
+<figure>
+<figcaption>Xbox content and services revenue, year-over-year change</figcaption>
+<svg class="plot wide" viewBox="0 0 704 174" role="img" aria-label="Year-over-year revenue growth, quarter ended September 2025: plus 1 percent. December 2025: minus 5. March 2026: minus 5. June 2026: minus 10. September 2026: minus 2."><line class="base" x1="48" x2="701" y1="43" y2="43"/><text class="tick" x="43" y="47" text-anchor="end">0%</text><line class="grid" x1="48" x2="701" y1="88" y2="88"/><text class="tick" x="43" y="92" text-anchor="end">&minus;5%</text><line class="grid" x1="48" x2="701" y1="133" y2="133"/><text class="tick" x="43" y="137" text-anchor="end">&minus;10%</text><rect x="76.0" width="74.3" y="34" height="9" fill="#19603d"/><text class="positive" x="113.2" y="27" text-anchor="middle">+1%</text><text class="cat" x="113.2" y="171" text-anchor="middle">Sep. 2025</text><rect x="206.4" width="74.3" y="43" height="45" fill="#184d85"/><text class="negative" x="243.60000000000002" y="103" text-anchor="middle">&minus;5%</text><text class="focus" x="243.60000000000002" y="171" text-anchor="middle">Dec. 2025</text><rect x="336.8" width="74.3" y="43" height="45" fill="#6b9ac8"/><text class="negative" x="374" y="103" text-anchor="middle">&minus;5%</text><text class="cat" x="374" y="171" text-anchor="middle">Mar. 2026</text><rect x="467.2" width="74.3" y="43" height="90" fill="#6b9ac8"/><text class="negative" x="504.40000000000003" y="148" text-anchor="middle">&minus;10%</text><text class="cat" x="504.40000000000003" y="171" text-anchor="middle">June 2026</text><rect x="597.6" width="74.3" y="43" height="18" fill="#6b9ac8"/><text class="negative" x="634.8000000000001" y="76" text-anchor="middle">&minus;2%</text><text class="cat" x="634.8000000000001" y="171" text-anchor="middle">Sep. 2026</text></svg>
+<svg class="plot compact" viewBox="0 0 342 170" role="img" aria-label="Year-over-year revenue growth, quarter ended September 2025: plus 1 percent. December 2025: minus 5. March 2026: minus 5. June 2026: minus 10. September 2026: minus 2."><line class="base" x1="34" x2="339" y1="43" y2="43"/><text class="tick" x="29" y="47" text-anchor="end">0%</text><line class="grid" x1="34" x2="339" y1="88" y2="88"/><text class="tick" x="29" y="92" text-anchor="end">&minus;5%</text><line class="grid" x1="34" x2="339" y1="133" y2="133"/><text class="tick" x="29" y="137" text-anchor="end">&minus;10%</text><rect x="47.1" width="34.7" y="34" height="9" fill="#19603d"/><text class="positive" x="64.4" y="27" text-anchor="middle">+1%</text><text class="cat" x="64.4" y="167" text-anchor="middle">Sep 25</text><rect x="107.9" width="34.7" y="43" height="45" fill="#184d85"/><text class="negative" x="125.19999999999999" y="103" text-anchor="middle">&minus;5%</text><text class="focus" x="125.19999999999999" y="167" text-anchor="middle">Dec 25</text><rect x="168.7" width="34.7" y="43" height="45" fill="#6b9ac8"/><text class="negative" x="186" y="103" text-anchor="middle">&minus;5%</text><text class="cat" x="186" y="167" text-anchor="middle">Mar 26</text><rect x="229.5" width="34.7" y="43" height="90" fill="#6b9ac8"/><text class="negative" x="246.79999999999998" y="148" text-anchor="middle">&minus;10%</text><text class="cat" x="246.79999999999998" y="167" text-anchor="middle">Jun 26</text><rect x="290.3" width="34.7" y="43" height="18" fill="#6b9ac8"/><text class="negative" x="307.59999999999997" y="76" text-anchor="middle">&minus;2%</text><text class="cat" x="307.59999999999997" y="167" text-anchor="middle">Sep 26</text></svg>
+<p class="caption">Calendar quarter ends. Dark blue marks the quarter when <em>Black Ops 7</em> launched. Xbox content and services excludes consoles and includes subscriptions, Microsoft games and third-party content. Reported dollar growth.</p>
+</figure>
+<h3>How the sales miss reached the bottom line</h3>
+<p>Microsoft expected a decline against a strong prior year. It still missed expectations as content and services revenue fell <strong>5%</strong> in the December quarter. Gaming dragged down gross profit growth in More Personal Computing, offsetting some of the gains from Windows and search advertising.</p>
+<p>By June, content and services revenue was down <strong>10%</strong> year over year. In September, Microsoft&rsquo;s own games returned to growth while Game Pass and third-party content declined. Microsoft did not disclose the dollar impact of <em>Black Ops 7</em> on profit.</p>
+<h3>The gamble was the release strategy</h3>
+<p>Microsoft and Activision put a second <em>Black Ops</em> on the market in just over a year and changed the experience for returning players. In December 2025, the developers said they would stop releasing consecutive titles in the same subseries.</p>
+<div class="conclusion"><strong class="label">The cost of taking chances on a flagship</strong>
+<p>A weaker launch costs sales immediately. Disappointing repeat customers puts future releases and in-game spending at risk as well. At $95 a share, Microsoft depended on both.</p></div>
+<footer><div><b>Sources:</b> Microsoft earnings calls, FY2026 <a href="https://www.microsoft.com/en-us/investor/events/FY-2026/earnings-fy-2026-q1">Q1</a>, <a href="https://www.microsoft.com/en-us/investor/events/FY-2026/earnings-fy-2026-q2">Q2</a>, <a href="https://www.microsoft.com/en-us/investor/events/FY-2026/earnings-fy-2026-q3">Q3</a>, <a href="https://www.microsoft.com/en-us/investor/events/FY-2026/earnings-fy-2026-q4">Q4</a> and <a href="https://www.microsoft.com/en-us/Investor/events/fy-2027/earnings-fy-2027-q1">FY2027 Q1</a>; <a href="https://www.microsoft.com/en-us/investor/earnings/fy-2026-q2/more-personal-computing-performance">FY2026 Q2 gross profit</a>; <a href="https://www.theringer.com/2025/12/30/video-games/how-call-of-duty-got-dethroned-in-2025-black-ops-7-battlefield-arc-raiders">Circana via The Ringer</a>; <a href="https://www.callofduty.com/blog/2025/12/call-of-duty-message-from-the-team">Call of Duty team</a>. The title&rsquo;s contribution to the earnings shortfall is the case assessment. Microsoft reports results at the broader business level.</div><span>12 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p13">
+<header><b>Part II &nbsp;/&nbsp; Buyer economics</b><span>Research draft</span></header>
+<h2 id="p13">What did Microsoft need to earn?</h2>
+<p class="intro">At $95, Microsoft needed hit after hit. In the retrospective model, Activision alone accounts for <strong>$49.96 a share</strong>, or <strong>53% of the price</strong>. The remaining $35.31B had to come from better game sales, additional subscriptions or operating savings.</p>
+<figure>
+<figcaption>How much additional cash would support $95 a share?</figcaption>
+<table class="matrix deal-gap">
+<thead><tr><th scope="col">Standalone case</th><th scope="col">Per share</th><th scope="col">Value gap</th><th scope="col">Extra 2026 cash</th></tr></thead>
+<tbody>
+<tr><th scope="row">Full seller forecast</th><td>$100.82</td><td>None</td><td>None</td></tr>
+<tr><th scope="row">10% lower from 2026</th><td>$92.93</td><td>$1.62B</td><td>$102M</td></tr>
+<tr><th scope="row">20% lower from 2026</th><td>$85.04</td><td>$7.81B</td><td>$491M</td></tr>
+<tr><th scope="row">Xbox estimate, seller&rsquo;s margin</th><td>$63.23</td><td>$24.91B</td><td>$1.57B</td></tr>
+<tr class="total"><th scope="row">Page 1 estimate</th><td>$49.96</td><td>$35.31B</td><td>$2.22B</td></tr>
+<tr><th scope="row">Other Xbox sales stay flat</th><td>$43.05</td><td>$40.73B</td><td>$2.56B</td></tr>
+</tbody></table>
+<p class="caption">The 10% and 20% cases keep the 2022&ndash;25 forecasts. The final three rows use the estimates on page 10. The gap is present value in December 2021. Extra cash starts in 2026 and grows 2.5% annually.</p>
+</figure>
+<h3>Why repeat sales mattered</h3>
+<p class="moneyline">2026 cash gap: $3.88B required less $1.66B estimated = $2.22B.</p>
+<p>Even restoring the seller&rsquo;s 30.8% cash margin on estimated sales leaves a $1.57B annual gap in 2026. If growth after 2026 slows from 2.5% to 1.5%, the $49.96 estimate falls to <strong>$44.10</strong>. Keeping fans between releases mattered as much as attracting them at launch.</p>
+<h3>Test unproven ideas on smaller titles first</h3>
+<p>Whether the change involves gameplay, storytelling, pricing or release timing, test it where fewer sales are at risk. Bring it to <em>Call of Duty</em> only when players show they want it.</p>
+<div class="conclusion"><strong class="label">Management knew what was at stake</strong>
+<p>Activision had already warned that one weak flagship release could hurt the whole company. Yet with <em>Black Ops 7</em>, Microsoft and Activision chose to change the very formula the deal depended on.</p></div>
+<footer><div><b>Basis:</b> Activision Blizzard <a href="https://www.sec.gov/Archives/edgar/data/718877/000162828023004842/atvi-20221231.htm">2022 10-K, Item 1A</a>. DCF Dashboard rows 8&ndash;12, 19&ndash;20 and 28&ndash;32. Value gap = ($95 less standalone value) &times; 784M shares, floored at zero. Extra cash = gap &times; (7.25% &minus; 2.5%) &times; 1.0725<sup>4</sup>. Unrounded inputs. Page 9 explains the Xbox estimate.</div><span>13 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p14">
+<header><b>Part II &nbsp;/&nbsp; Game Pass</b><span>Research draft</span></header>
+<h2 id="p14">Could Game Pass make up the difference?</h2>
+<p class="intro">A player who joins Game Pass for <em>Call of Duty</em> can add value. A subscriber who would have stayed anyway and now skips a full-price purchase can reduce it. The distinction matters when the annual cash gap is <strong>$2.22 billion</strong>.</p>
+<h3>What Microsoft reported</h3>
+<p>Game Pass had over 25 million members when Microsoft announced the deal. <em>Black Ops 6</em> later set a record for launch-day sign-ups. The entire service generated nearly <strong>$5 billion in FY2025 revenue</strong> before costs. The $2.22B needed in 2026 is additional net cash, not sales.</p>
+<figure>
+<figcaption>Extra subscriptions needed if Game Pass alone covered the gap</figcaption>
+<table class="matrix pass-test">
+<thead><tr><th scope="col">Standalone value</th><th scope="col">Cash needed</th><th scope="col">At $100 net</th><th scope="col">At $50 net</th></tr></thead>
+<tbody>
+<tr><th scope="row">$63.23 per share</th><td>$1.57B</td><td>15.7M</td><td>31.3M</td></tr>
+<tr class="total"><th scope="row">$49.96 per share</th><td>$2.22B</td><td>22.2M</td><td>44.4M</td></tr>
+<tr><th scope="row">$43.05 per share</th><td>$2.56B</td><td>25.6M</td><td>51.2M</td></tr>
+</tbody></table>
+<p class="caption">Full-year equivalents in 2026. Divide the unrounded cash gap on page 13 by $100 or $50 of assumed cash after costs, taxes and lost game profits. These are break-even tests, not estimates of subscriber profitability.</p>
+</figure>
+<h3>Which customers count?</h3>
+<p>Count paid months from new subscribers and existing members who would otherwise have left. Twelve players staying one extra month each equal one extra full-year subscription. The $49.96 case at $100 net therefore requires <strong>266 million extra paid months</strong> in a year.</p>
+<h3>The trade-off in delaying Game Pass access</h3>
+<p>In April 2026, Xbox announced that future <em>Call of Duty</em> releases would reach Ultimate and PC Game Pass about a year after launch. That gives Microsoft more time to sell games at full price. The gain depends on how many fans still want to buy them.</p>
+<div class="conclusion"><strong class="label">A record launch does not settle the economics</strong>
+<p>Microsoft reported sign-ups, not the extra paid months attributable to the franchise. Other savings could narrow the gap, but the public figures do not show that subscriptions made up for weaker game sales.</p></div>
+<footer><div><b>Sources:</b> Microsoft <a href="https://news.microsoft.com/source/2022/01/18/microsoft-to-acquire-activision-blizzard-to-bring-the-joy-and-community-of-gaming-to-everyone-across-every-device/">deal announcement</a>, <a href="https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q1">FY2025 Q1 sign-ups</a> and <a href="https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4">FY2025 revenue</a>; <a href="https://news.xbox.com/en-us/2026/04/21/xbox-game-pass-update/">Xbox Game Pass change</a>. Page 13 cash needs grow 2.5% annually. No credit for distribution or operating savings and no separate integration charge in this subscription-only test.</div><span>14 / 15</span></footer>
+</section>
+<section class="bank" aria-labelledby="p15">
+<header><b>Part II &nbsp;/&nbsp; Investment conclusion</b><span>Research draft</span></header>
+<h2 id="p15">Too high, but defensible at signing</h2>
+<p class="intro">At $95, Microsoft paid more than both peer ranges implied. The seller&rsquo;s cash flow forecast supported the bid. <strong>In hindsight, execution was the bigger risk.</strong> Microsoft and Activision gambled on a quick sequel and a new direction for <em>Black Ops 7</em>.</p>
+<figure>
+<figcaption>What changed between the two valuations?</figcaption>
+<table class="matrix walk">
+<thead><tr><th scope="col">Replace the seller&rsquo;s forecast in stages</th><th scope="col">Change</th><th scope="col">Value per share</th></tr></thead>
+<tbody>
+<tr><th scope="row">January 2022 forecast</th><td>Starting value</td><td>$100.82</td></tr>
+<tr><th scope="row">Use estimated 2022&ndash;24 cash flow</th><td class="loss">&minus;$3.77</td><td>$97.05</td></tr>
+<tr class="total"><th scope="row">Then replace 2025</th><td class="loss">&minus;$1.96</td><td>$95.09</td></tr>
+<tr><th scope="row">Then replace 2026 alone</th><td class="loss">&minus;$2.00</td><td>$93.09</td></tr>
+<tr><th scope="row">Grow from the lower base in 2027 onward</th><td class="loss">&minus;$43.13</td><td><strong>$49.96</strong></td></tr>
+</tbody></table>
+<p class="caption">Both columns use Dec. 31, 2021 dollars. Rows are cumulative, with rounding. This compares cash flow assumptions, not traded prices, today&rsquo;s valuation or Microsoft&rsquo;s realized return.</p>
+</figure>
+<h3>What management could control</h3>
+<p>Replacing 2022&ndash;24 cash flows alone uses up <strong>65% of the $5.82 cushion</strong>. Some of that period predates the October 2023 closing. By the time Microsoft and Activision scheduled another <em>Black Ops</em> so soon after the last one, they had little room to disappoint returning players.</p>
+<h3>Why the distinction matters</h3>
+<p><strong>84.8% of the difference</strong> between $100.82 and $49.96 comes from carrying a lower cash flow base past 2026. One weak game cannot establish that the shortfall will last.</p>
+<p>Reaching the 2026 forecast and growing from there supports <strong>$95.09</strong>. A single year at that level, followed by a return to the lower cash flow path, supports only <strong>$51.96</strong>. That is why repeat purchases mattered more than launch records.</p>
+<div class="conclusion"><strong class="label">The central mistake was taking the risk on the flagship</strong>
+<p>Microsoft needed hit after hit. Instead, management rushed the next <em>Black Ops</em> release and changed the formula fans came back for. Testing those ideas on a smaller title would have put far less of the acquisition&rsquo;s value at risk.</p></div>
+<footer><div><b>Basis:</b> Page 1 cash flows and DCF workbook, Dashboard rows 8&ndash;12, 19&ndash;20 and 40&ndash;45. Discount rate 7.25%, growth 2.5%, 784M shares. Percentages use unrounded values. Pages 9&ndash;12 distinguish Xbox results from estimates. Microsoft acquired Activision on <a href="https://www.microsoft.com/investor/reports/ar24/index.html">October 13, 2023</a>.</div><span>15 / 15</span></footer>
+</section>
+</article>
+</main>
+</body>
+</html>
