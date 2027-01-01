@@ -98,6 +98,31 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
  .conclusion{margin:10px 0 16px}
  footer{margin-top:auto;font-size:12.5px}
 }
+.funding thead tr:first-child th{padding:5px 4px;text-align:center;background:#edf4fb}
+.funding tr>*:nth-child(4),.funding thead tr:first-child th:last-child{border-left:1px solid var(--line)}
+.funding th,.funding td{padding:5px 9px}
+.funding th:first-child{padding-left:0}
+.funding tr.total th{padding-left:6px}
+.funding .cs-name{color:#002060}
+.funding .svb-name{color:#00678d}
+.leverage-bars{display:grid;grid-template-columns:44px minmax(0,1fr) 51px;align-items:center;gap:5px 10px;font-size:14px;color:var(--ink)}
+.leverage-bars .year{grid-row:span 2;font-weight:600}
+.leverage-bars strong{text-align:right}
+.leverage-bars .rail{background:#edf3f9;height:13px}
+.leverage-bars i{display:block;height:100%;background:var(--series)}
+.leverage-bars .year:not(:first-child){border-top:1px solid var(--line)}
+.leverage-figure{--cs:#002060;--svb:#00b0f0}
+.leverage-figure .legend{margin-bottom:10px}
+.leverage-figure .cs{--series:var(--cs);--swatch:var(--cs)}
+.leverage-figure .svb{--series:var(--svb);--swatch:var(--svb)}
+@media screen and (max-width:600px){
+ .funding td,.funding th{padding:6px 3px;font-size:12px}
+ .funding thead tr:first-child th{font-size:12px}
+ .leverage-bars{font-size:13px;grid-template-columns:35px minmax(0,1fr) 45px;column-gap:6px}
+}
+@media screen and (max-width:370px){
+ .funding td,.funding th{padding-inline:1px;font-size:11px}
+}
 .case-nav{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;max-width:846px;margin:0 auto;padding:18px 0 0;font-size:15px}
 .case-nav a{white-space:nowrap}
 .case-nav .author{margin-right:auto;font-weight:700;color:var(--ink);text-decoration:none}
@@ -112,18 +137,18 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
  <a class="author" href="../../index.html">Christopher M. Struck</a>
  <a href="../../index.html">Back to Main Page</a>
  <a href="../../companion-work.html#banking-crisis">Companion Work</a>
- <a href="Banking-Crisis-2023-Case-Study.pdf">View the three-page PDF</a>
+ <a href="Banking-Crisis-2023-Case-Study.pdf">View the four-page PDF</a>
 </nav>
 <main>
 <article>
 <section aria-labelledby="title">
 <header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
 <h1 id="title">What was a dollar of bank equity worth?</h1>
-<p class="intro">At year-end 2021, investors paid about <strong>48 cents per dollar of book equity at Credit Suisse</strong> and <strong>over $2 at each U.S. bank</strong> shown here. All four lost their independence in 2023.</p>
+<p class="intro">At year-end 2021, investors paid about <strong>48 cents per dollar of book equity at Credit Suisse</strong> and <strong>over $2 at each U.S. bank</strong> in the original chart. All four lost their independence in 2023.</p>
 <figure>
 <figcaption>Market capitalization and book equity, December 2019 to December 2022</figcaption>
-<div class="legend bank-key"><span><i class="quote"></i>Market capitalization (line)</span><span><i class="equity"></i>Book equity (area)</span><span class="loss">1, 2, 3: Events on page 2</span><span>US$ billions</span></div>
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Red numbers mark March 2021, January 2022 and October 2022. See the dated events on page 2. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot wide" viewBox="0 0 712 380">
+<div class="legend bank-key"><span><i class="quote"></i>Market capitalization (line)</span><span><i class="equity"></i>Book equity (area)</span><span class="loss">1, 2, 3: Events on page 3</span><span>US$ billions</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Red numbers mark March 2021, January 2022 and October 2022. See the dated events on page 3. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot wide" viewBox="0 0 712 380">
 <g class="bank" style="--market:#002060;--book:#b4c7e7;--label:#002060;--opacity:0.75">
 <text x="0" y="16" class="mark" text-anchor="start" style="font-size:16px">Credit Suisse</text>
 <text x="338" y="16" class="focus" text-anchor="end" style="font-size:14px">0.25&times; book</text>
@@ -214,7 +239,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <circle cx="688" cy="331.5" r="4" stroke-width="1.5"/>
 </g>
 </svg>
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Red numbers mark March 2021, January 2022 and October 2022. See the dated events on page 2. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot compact" viewBox="0 0 340 680">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monthly market value over book equity, USD billions, December 2019 to December 2022. Credit Suisse had the largest book equity throughout. Red numbers mark March 2021, January 2022 and October 2022. See the dated events on page 3. Year-end 2022 market to book: Credit Suisse 0.25, First Republic 1.28, SVB 0.83 and Signature 0.91." class="plot compact" viewBox="0 0 340 680">
 <g class="bank" style="--market:#002060;--book:#b4c7e7;--label:#002060;--opacity:0.75">
 <text x="0" y="16" class="mark" text-anchor="start" style="font-size:16px">Credit Suisse</text>
 <text x="337" y="16" class="focus" text-anchor="end" style="font-size:14px">0.25&times; book</text>
@@ -305,13 +330,46 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <circle cx="317" cy="634.14" r="4" stroke-width="1.5"/>
 </g>
 </svg>
-<p class="caption">All panels use the same scale. Dots mark December. Multiples show market value divided by book equity at year-end 2022. Red markers identify months, not daily share prices.</p>
+<p class="caption">Dots mark December. Year-end 2022 multiples use the original chart&rsquo;s broad book equity. Page 2 isolates common equity. Red markers identify months, not daily share prices.</p>
 </figure>
 <h3>The bank with the most equity traded at the largest discount</h3>
-<p>At year-end 2021, Credit Suisse had roughly $48 billion in book equity, nearly three times SVB Financial&rsquo;s $17 billion. Yet the market valued Credit Suisse at $23 billion and SVB at nearly $40 billion. By the end of 2022, only First Republic still traded above book.</p>
+<p>At year-end 2021, Credit Suisse had roughly $48 billion in book equity, nearly three times SVB Financial&rsquo;s $17 billion. Yet the market valued Credit Suisse at $23 billion and SVB at nearly $40 billion. Only First Republic ended 2022 above book on this measure.</p>
 <div class="conclusion"><strong class="label">Repeated scandals weakened Credit Suisse</strong>
 <p>The spying scandal, the closure of four Greensill funds and losses on Archegos eroded trust in Credit Suisse. Two divisions remained profitable in 2022, but the bank lost <strong>CHF 138 billion in deposits in the fourth quarter alone</strong>.</p></div>
-<footer><div><b>Sources:</b> Christopher M. Struck, March 2026, slide 12. Approximate monthly values reconstructed from the original chart, without accounting or currency adjustments. <a href="https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/finma-publikationen/cs-bericht/20231219-finma-bericht-cs.pdf?hash=3F13A6D9398F2F55B90347A64E269F44&amp;sc_lang=en#page=6">FINMA crisis review</a>, pp. 6-7, 29, 63 &middot; <a href="https://www.ubs.com/global/en/investor-relations/complementary-financial-information/disclosure-legal-entities/archive-credit-suisse/_jcr_content/root/contentarea/mainpar/toplevelgrid_1145414446/col_1/accordionbox/accordionsplit_1343042181/innergrid/col_1/table.616503185.file/dGFibGVUZXh0PS9jb250ZW50L2RhbS9hc3NldHMvY2MvaW52ZXN0b3ItcmVsYXRpb25zL2NvbXBsZW1lbnRhcnktZmluYW5jaWFsLWluZm9ybWF0aW9uL2FyY2hpdmUvMjAyMi9jc2dhZy1jc2FnLWFyLWVuLTIwMjIucGRm/csgag-csag-ar-en-2022.pdf#page=65">Credit Suisse results</a>.</div><span>01 / 03</span></footer>
+<footer><div><b>Sources:</b> Christopher M. Struck, March 2026, slide 12. Approximate monthly values reconstructed from the original chart, without accounting or currency adjustments. <a href="https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/finma-publikationen/cs-bericht/20231219-finma-bericht-cs.pdf?hash=3F13A6D9398F2F55B90347A64E269F44&amp;sc_lang=en#page=6">FINMA crisis review</a>, pp. 6-7, 29, 63 &middot; <a href="https://www.ubs.com/global/en/investor-relations/complementary-financial-information/disclosure-legal-entities/archive-credit-suisse/_jcr_content/root/contentarea/mainpar/toplevelgrid_1145414446/col_1/accordionbox/accordionsplit_1343042181/innergrid/col_1/table.616503185.file/dGFibGVUZXh0PS9jb250ZW50L2RhbS9hc3NldHMvY2MvaW52ZXN0b3ItcmVsYXRpb25zL2NvbXBsZW1lbnRhcnktZmluYW5jaWFsLWluZm9ybWF0aW9uL2FyY2hpdmUvMjAyMi9jc2dhZy1jc2FnLWFyLWVuLTIwMjIucGRm/csgag-csag-ar-en-2022.pdf#page=65">Credit Suisse results</a>.</div><span>01 / 04</span></footer>
+</section>
+<section aria-labelledby="balance">
+<header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
+<h2 id="balance">What stood behind the book value?</h2>
+<p class="intro">At the end of 2022, Credit Suisse still held <strong>CHF 531 billion in assets</strong>, including CHF 264 billion in net loans. Its assets exceeded its liabilities by CHF 45 billion. The market valued its common shares at just CHF 11 billion.</p>
+<table class="funding" aria-label="Consolidated year-end balances in billions of each bank&rsquo;s own currency">
+<thead><tr><th></th><th scope="colgroup" colspan="2" class="cs-name">Credit Suisse (CHF)</th><th scope="colgroup" colspan="2" class="svb-name">SVB Financial (US$)</th></tr>
+<tr><th scope="col">Billions</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2021</th><th scope="col">2022</th></tr></thead>
+<tbody>
+<tr><th scope="row">Total assets</th><td>755.83</td><td>531.36</td><td>211.31</td><td>211.79</td></tr>
+<tr><th scope="row">Total liabilities</th><td>711.60</td><td>486.03</td><td>194.70</td><td>195.50</td></tr>
+<tr class="total"><th scope="row">Total equity</th><td>44.23</td><td>45.33</td><td>16.61</td><td>16.30</td></tr>
+</tbody></table>
+<figure class="leverage-figure">
+<figcaption>Equity as a share of total assets</figcaption>
+<div class="legend"><span class="cs"><i></i>Credit Suisse</span><span class="svb"><i></i>SVB Financial</span></div>
+<div class="leverage-bars" role="img" aria-label="In 2021, equity funded 5.85% of Credit Suisse assets versus 7.86% at SVB Financial. In 2022, Credit Suisse rose to 8.53% and SVB Financial fell to 7.69%.">
+<span class="year">2021</span>
+<span class="rail cs"><i style="width:58.52%"></i></span><strong>5.85%</strong>
+<span class="rail svb"><i style="width:78.60%"></i></span><strong>7.86%</strong>
+<span class="year">2022</span>
+<span class="rail cs"><i style="width:85.31%"></i></span><strong>8.53%</strong>
+<span class="rail svb"><i style="width:76.94%"></i></span><strong>7.69%</strong>
+</div>
+<p class="caption">Scale: 0 to 10%. Year-end ratios use unrounded total equity, including noncontrolling interests. This measures accounting leverage, not risk-weighted capital or liquidity.</p>
+</figure>
+<h3>Why leverage fell at Credit Suisse</h3>
+<p>Assets shrank 30% while total equity rose 2%. In 2022, liabilities funded <strong>91.47%</strong> of assets at Credit Suisse versus <strong>92.31%</strong> at SVB. Liabilities include deposits. Long-term debt alone rose from 22.1% to 29.6% of Credit Suisse assets as the balance sheet shrank.</p>
+<h3>Price-to-book for common shareholders</h3>
+<p>At year-end 2022, Credit Suisse traded at <strong>0.25&times;</strong> common book value (CHF 11.06B / CHF 45.13B). SVB traded at <strong>1.10&times;</strong> ($13.62B / $12.36B), versus 0.83&times; on page 1. Common equity excludes preferred stock ($3.65B at SVB) and noncontrolling interests.</p>
+<div class="conclusion"><strong class="label">A discount to book and a run on deposits can coexist</strong>
+<p>Credit Suisse had more equity per dollar of assets than SVB by year-end 2022. The immediate question was how much cash the bank could raise against those assets as deposits left.</p></div>
+<footer><div><b>Sources:</b> <a href="https://www.ubs.com/global/en/investor-relations/complementary-financial-information/disclosure-legal-entities/archive-credit-suisse/_jcr_content/root/contentarea/mainpar/toplevelgrid_1145414446/col_1/accordionbox/accordionsplit_1343042181/innergrid/col_1/table.616503185.file/dGFibGVUZXh0PS9jb250ZW50L2RhbS9hc3NldHMvY2MvaW52ZXN0b3ItcmVsYXRpb25zL2NvbXBsZW1lbnRhcnktZmluYW5jaWFsLWluZm9ybWF0aW9uL2FyY2hpdmUvMjAyMi9jc2dhZy1jc2FnLWFyLWVuLTIwMjIucGRm/csgag-csag-ar-en-2022.pdf#page=168">Credit Suisse Group 2022 annual report</a>, key figures and balance sheet; <a href="https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm">SVB Financial 2022 Form 10-K</a>, consolidated balance sheets and stock options. SVB market value = 59.17M shares &times; $230.14. Common equity = $16.004B of parent equity less $3.646B of preferred stock. Figures may not add due to rounding.</div><span>02 / 04</span></footer>
 </section>
 <section aria-labelledby="swiss">
 <header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
@@ -376,7 +434,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <p>FINMA found that repeated scandals eroded trust. In October 2022, rumors about the bank&rsquo;s finances accelerated withdrawals. Credit Suisse still managed CHF 1.29 trillion at year-end, but client assets under management were not a cash reserve for the bank.</p>
 <div class="conclusion"><strong class="label">Why the bank failed</strong>
 <p>Credit Suisse risked running out of cash as deposits left. Its profitable businesses retained value, but the bank could not survive independently. UBS agreed to buy it on March 19, 2023.</p></div>
-<footer><div><b>Sources:</b> <a href="https://www.ubs.com/global/en/investor-relations/complementary-financial-information/disclosure-legal-entities/archive-credit-suisse/_jcr_content/root/contentarea/mainpar/toplevelgrid_1145414446/col_1/accordionbox/accordionsplit_1343042181/innergrid/col_1/table.616503185.file/dGFibGVUZXh0PS9jb250ZW50L2RhbS9hc3NldHMvY2MvaW52ZXN0b3ItcmVsYXRpb25zL2NvbXBsZW1lbnRhcnktZmluYW5jaWFsLWluZm9ybWF0aW9uL2FyY2hpdmUvMjAyMi9jc2dhZy1jc2FnLWFyLWVuLTIwMjIucGRm/csgag-csag-ar-en-2022.pdf#page=2">Credit Suisse 2022 annual report</a>, p. 63 &middot; <a href="https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/finma-publikationen/cs-bericht/20231219-finma-bericht-cs.pdf?hash=3F13A6D9398F2F55B90347A64E269F44&amp;sc_lang=en#page=63">FINMA review</a>. Share prices: <a href="https://za.investing.com/news/stock-market-news/update-2european-stocks-edge-higher-credit-suisse-tumbles-2283385">1 Reuters</a> &middot; <a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2022/1/credit-suisse-underperformed-wider-bank-index-by-nearly-19-under-horta-os-243-rio-68445902">2 S&amp;P Global</a> &middot; <a href="https://www.investing.com/news/stock-market-news/credit-suisse-says-to-raise-4-billion-francs-of-capital-2923051">3 Reuters</a>.<br><a href="https://www.snb.ch/public/asset/en/www-snb-ch/publications/financial-stability-report/2023/stabrep_2023/publications0_en/stabrep_2023.en.pdf#page=25">Swiss National Bank</a> &middot; <a href="https://www.finma.ch/en/news/2023/03/20230319-mm-cs-ubs/">FINMA</a>. UBS bought the group on <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20230612-ubs-credit-suisse-acquisition.html">June 12, 2023</a>. Credit Suisse AG merged into UBS AG on <a href="https://www.ubs.com/global/en/investor-relations/press-releases/overview-news-display-ndp/en-20240531-pbm.html">May 31, 2024</a>.</div><span>02 / 03</span></footer>
+<footer><div><b>Sources:</b> <a href="https://www.ubs.com/global/en/investor-relations/complementary-financial-information/disclosure-legal-entities/archive-credit-suisse/_jcr_content/root/contentarea/mainpar/toplevelgrid_1145414446/col_1/accordionbox/accordionsplit_1343042181/innergrid/col_1/table.616503185.file/dGFibGVUZXh0PS9jb250ZW50L2RhbS9hc3NldHMvY2MvaW52ZXN0b3ItcmVsYXRpb25zL2NvbXBsZW1lbnRhcnktZmluYW5jaWFsLWluZm9ybWF0aW9uL2FyY2hpdmUvMjAyMi9jc2dhZy1jc2FnLWFyLWVuLTIwMjIucGRm/csgag-csag-ar-en-2022.pdf#page=2">Credit Suisse 2022 annual report</a>, p. 63 &middot; <a href="https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/finma-publikationen/cs-bericht/20231219-finma-bericht-cs.pdf?hash=3F13A6D9398F2F55B90347A64E269F44&amp;sc_lang=en#page=63">FINMA review</a>. Share prices: <a href="https://za.investing.com/news/stock-market-news/update-2european-stocks-edge-higher-credit-suisse-tumbles-2283385">1 Reuters</a> &middot; <a href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2022/1/credit-suisse-underperformed-wider-bank-index-by-nearly-19-under-horta-os-243-rio-68445902">2 S&amp;P Global</a> &middot; <a href="https://www.investing.com/news/stock-market-news/credit-suisse-says-to-raise-4-billion-francs-of-capital-2923051">3 Reuters</a>.<br><a href="https://www.snb.ch/public/asset/en/www-snb-ch/publications/financial-stability-report/2023/stabrep_2023/publications0_en/stabrep_2023.en.pdf#page=25">Swiss National Bank</a> &middot; <a href="https://www.finma.ch/en/news/2023/03/20230319-mm-cs-ubs/">FINMA</a>. UBS bought the group on <a href="https://www.ubs.com/global/en/media/display-page-ndp/en-20230612-ubs-credit-suisse-acquisition.html">June 12, 2023</a>. Credit Suisse AG merged into UBS AG on <a href="https://www.ubs.com/global/en/investor-relations/press-releases/overview-news-display-ndp/en-20240531-pbm.html">May 31, 2024</a>.</div><span>03 / 04</span></footer>
 </section>
 <section aria-labelledby="deposits">
 <header><b>Banking case study &nbsp;/&nbsp; 2023 crisis</b><span>Christopher M. Struck</span></header>
@@ -453,7 +511,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <p>At First Republic, consumer deposits fell 34%, yet fully insured retail balances, a category that also includes some small businesses and trusts, rose 8%. Large accounts drove much of the U.S. outflow.</p>
 <div class="conclusion"><strong class="label">What the comparison establishes</strong>
 <p>Uninsured balances fell faster at all three banks. The figures cannot identify each depositor&rsquo;s motive or show that Credit Suisse triggered the U.S. runs. Those runs began before the UBS agreement. Swiss regulators concluded that U.S. turmoil intensified the crisis at Credit Suisse.</p></div>
-<footer><div><b>Sources:</b> <a href="https://www.bls.gov/news.release/archives/cpi_07132022.htm">U.S. CPI</a> &middot; <a href="https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm">SVB</a> &middot; <a href="https://www.fdic.gov/news/press-releases/2023/pr23033a.pdf">Signature</a> &middot; <a href="https://archive.fdic.gov/view/fdic/14605/fdic_14605_DS1.pdf#page=15">First Republic</a> &middot; <a href="https://www.fdic.gov/center-financial-research/staff-studies-may-2026.pdf#page=35">FDIC depositor study</a> &middot; <a href="https://www.newyorkfed.org/research/staff_reports/sr1104.html">New York Fed</a> &middot; <a href="https://www.finma.ch/en/news/2023/03/20230319-mm-cs-ubs/">FINMA</a>.</div><span>03 / 03</span></footer>
+<footer><div><b>Sources:</b> <a href="https://www.bls.gov/news.release/archives/cpi_07132022.htm">U.S. CPI</a> &middot; <a href="https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm">SVB</a> &middot; <a href="https://www.fdic.gov/news/press-releases/2023/pr23033a.pdf">Signature</a> &middot; <a href="https://archive.fdic.gov/view/fdic/14605/fdic_14605_DS1.pdf#page=15">First Republic</a> &middot; <a href="https://www.fdic.gov/center-financial-research/staff-studies-may-2026.pdf#page=35">FDIC depositor study</a> &middot; <a href="https://www.newyorkfed.org/research/staff_reports/sr1104.html">New York Fed</a> &middot; <a href="https://www.finma.ch/en/news/2023/03/20230319-mm-cs-ubs/">FINMA</a>.</div><span>04 / 04</span></footer>
 </section>
 </article>
 </main>
