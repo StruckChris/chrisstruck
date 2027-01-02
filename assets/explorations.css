@@ -1,7 +1,6 @@
 /* Shared by the experiments and the paper network. */
 .charts, .network {
   --blue:#075f94;
-  --teal:#00745f;
   --rust:#ad431a;
   --rule:#d6dee5;
   --quiet:#40596b;
@@ -86,7 +85,7 @@
 .experiment {margin:18px 0;scroll-margin-top:130px}
 .plot-key {display:flex;justify-content:center;gap:14px;font-size:14px;flex-wrap:wrap}
 .plot-key span::before {content:"";display:inline-block;width:13px;height:9px;background:var(--blue);margin-right:6px}
-.plot-key span:nth-child(2)::before {background:var(--teal)}
+.plot-key span:nth-child(2)::before {background:var(--forest)}
 .plot-key span:nth-child(3)::before {background:transparent;border-left:2px dashed var(--rust);width:2px;height:14px}
 
 /* The five-body study keeps the experiment and the view independently selectable. */
@@ -111,7 +110,7 @@
 .fit-comparison tbody th {font-weight:500}
 .fit-comparison td {font-weight:650}
 .fit-comparison p {font-size:16px;line-height:1.55;margin:10px 0 0}
-.fit-comparison strong {color:var(--teal)}
+.fit-comparison strong {color:var(--forest)}
 @media (max-width:900px) {
   .fit-comparison {grid-template-columns:1fr;gap:22px}
 }
@@ -123,11 +122,9 @@
 .five-method summary {cursor:pointer;font-weight:650;color:var(--blue)}
 .five-method p,.five-reference {max-width:none}
 @media(max-width:960px){
-  .chart-nav {gap:4px}
+  .chart-nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px}
 }
 @media(max-width:750px){
-  .chart-nav {grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px}
-  .chart-nav a:last-child {grid-column:span 2}
   #five-body .study-switches {padding:12px;gap:8px}
   #five-body .study-switches .switches {flex:1 1 245px}
   #five-body .study-switches button {min-width:0}
@@ -135,9 +132,33 @@
   #five-body .plot svg {height:274px}
 }
 @media(max-width:390px){
-  .chart-nav {grid-template-columns:repeat(6,minmax(0,1fr))}
-  .chart-nav a {grid-column:span 2}
-  .chart-nav a:nth-child(n+4) {grid-column:span 3}
+  .chart-nav {grid-template-columns:1.18fr 1fr 1fr 1fr}
+  .chart-nav a {padding:4px 0}
+}
+
+/* Two admissible solids and the area allowance share a height axis. */
+#geometry .geometry-intro {margin:0 0 16px}
+#geometry .plot {position:relative;padding:0;cursor:ns-resize;touch-action:pan-y pinch-zoom}
+#geometry .plot svg {height:364px;position:relative;pointer-events:none}
+#geometry canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#geometry .params [hidden] {display:none}
+#geometry .params {gap:6px}
+#geometry .instruments {gap:8px}
+#geometry .instruments output {white-space:nowrap}
+#geometry .reading-list dd {color:var(--forest)}
+#geometry .outcome {min-height:3em;text-wrap:pretty}
+#geometry button:disabled {opacity:.6;cursor:default}
+#geometry .plot text {font-weight:600}
+#geometry .plot .minor {font-weight:500}
+@media(max-width:750px){
+  #geometry .plot svg {height:296px}
+  #geometry .instruments {padding-block:10px}
+  #geometry .instruments .switches button {min-width:0}
+}
+@media(max-width:390px){
+  #geometry {padding:14px 10px}
+  #geometry .instruments {padding-inline:4px}
+  #geometry .reading-list div {gap:4px}
 }
 
 /* Fixed node positions keep the branches in place as the selection changes. */
@@ -162,7 +183,7 @@
   color:var(--branch);text-decoration:none;line-height:1.2;font-size:16px;font-weight:700;
   width:44px;height:44px;border-radius:50%;border:2px solid var(--branch);background:white;
 }
-.node[data-area="binary"] {--branch:var(--teal)}
+.node[data-area="binary"] {--branch:var(--forest)}
 .node[data-area="fluid"] {--branch:var(--blue)}
 .node[data-area="field"] {--branch:var(--rust)}
 .node[data-area="physical"] {--branch:#7f570c}

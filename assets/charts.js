@@ -3,7 +3,7 @@
   const all = sel => [...document.querySelectorAll(sel)];
   const experiments = all('.experiment');
   const tabs = all('.chart-nav a');
-  const blue='#075f94', teal='#00745f', rust='#ad431a', ink='#172a3b', muted='#536879', grid='#d6e2e8';
+  const blue='#075f94', forest='var(--forest)', rust='#ad431a', ink='#172a3b', muted='#536879', grid='#d6e2e8';
   const tau=Math.PI*2, fixed=(x,n=2)=>Number(x.toFixed(n)).toString();
   const signed=x=>(x>0?'+':'')+fixed(x);
   const button=(id,name,cls='')=>'<button type="button" class="'+cls+'" data-key="'+id+'">'+name+'</button>';
@@ -172,7 +172,7 @@
       const r=time=>1/Math.sqrt(1+(1/(radius*radius)-1)*Math.exp(-2*k*time));
       const current=r(t);
       [w*.25,w*.75].forEach((cx,i)=>{
-        const col=i?teal:blue;
+        const col=i?forest:blue;
         const point=u=>{
           const distance=R*(i?r(u):radius);
           return [cx+distance*Math.cos(u),cy-distance*Math.sin(u)];
@@ -217,7 +217,7 @@
           label(x,h-9,signed(n),muted,'middle',true);
         }
         [stretch,-loss,stretch-loss].forEach((v,i)=>{
-          const y=68+(h-122)*i/2,col=[blue,rust,teal][i];
+          const y=68+(h-122)*i/2,col=[blue,rust,forest][i];
           rect(mid+Math.min(v,0)*scale,y,Math.abs(v)*scale,15,col);
           label(mid,y-8,['Stretching','Viscous loss','Net rate'][i]+': '+signed(v),col);
         });
@@ -240,7 +240,7 @@
       label(w/2,h-8,'Fraction of the full interval',ink,'middle',true);
       line(X(T),Y(0),X(T),Y(4),muted,1.3);
       [1,2].forEach(m=>{
-        const col=m===1?blue:teal;
+        const col=m===1?blue:forest;
         trace(x=>[X(x),Y(j(m,x))],col,2.5,m===1?'6 3':'');
         circle(X(T),Y(j(m,T)),5,col);
         label(X(.5),Y(j(m,.5))+(m===1?-9:21),m===1?'1 wave':'2 waves',col);
@@ -307,7 +307,7 @@
         const end=u+v;
         rect(X(0),y,X(u)-X(0),12,blue);
         line(X(u),y+12,X(u),y+22,muted,1.2);
-        rect(X(Math.min(u,end)),y+22,Math.abs(X(end)-X(u)),12,teal);
+        rect(X(Math.min(u,end)),y+22,Math.abs(X(end)-X(u)),12,forest);
         line(X(reading),y-4,X(reading),y+43,rust,2.5,'4 2');
         line(X(end),y+43,X(reading),y+43,rust,2);
         label(X(reading),y+59,signed(reading),rust,'middle',true);
@@ -599,7 +599,174 @@
     };
   }
 
-  const builders={mercury,detection,attraction,flow,grid:refinement,matrix,'five-body':fiveBodies};
+  // Paper 14, Section 4, in centimetres. With equal readings, both
+  // 12 - d(z) and 12 + d(z) attain the bound, including with noisy cuts.
+  function sectionBounds(cuts,epsilon){
+    const height=12, slope=.5, threshold=epsilon/slope;
+    const d=z=>Math.min(slope*z,...cuts.map(s=>epsilon+slope*Math.abs(z-s)));
+    const sites=[...new Set(cuts)].sort((a,b)=>a-b).filter(s=>s>threshold);
+    // The allowance is linear between a site and the point where
+    // the next site becomes more informative. Trapezoids here are exact.
+    const knots=[0];
+    sites.forEach((s,i)=>knots.push((s+(i?sites[i-1]:threshold))/2,s));
+    knots.push(height);
+    const error=knots.slice(1).reduce((sum,z,i)=>
+      sum+(d(z)+d(knots[i]))*(z-knots[i])/2,0);
+    const n=cuts.length,step=(height-threshold)/(2*n+1);
+    const best=cuts.map((_,i)=>threshold+2*(i+1)*step);
+    const minimum=slope*(height*height/2-n*(height-threshold)**2/(2*n+1));
+    return {height,d,knots,error,best,minimum};
+  }
+
+  function geometry({controls,press,key,slider,report,find,paint}){
+    let count=1,epsilon,drag=null,axis;
+    const heights=[6,10],gold='#a4600a';
+    controls.innerHTML=group('Additional measurements',button('one','One cut'),button('two','Two cuts'))+
+      range('cut-a','Cut height',0,12,.1,6)+range('cut-b','Cut B',0,12,.1,10)+
+      range('area-error','Instrument error',0,6,.75,0)+button('optimum','Use best height','act');
+    const inputs=heights.map((_,i)=>slider(i?'cut-b':'cut-a',v=>fixed(v,1)+' cm',v=>heights[i]=v));
+    slider('area-error',v=>v?'±'+fixed(v)+' cm²':'Exact',v=>epsilon=v);
+    const plot=find('.plot'),canvas=document.createElement('canvas');
+    canvas.setAttribute('aria-hidden','true');
+    plot.prepend(canvas);
+    const ctx=canvas.getContext('2d');
+    const camera=new Section3D.OrthographicCamera(-1,1,1,-1,.1,100);
+    const point=new Section3D.Vector3();
+    camera.position.set(0,15,40);
+    camera.lookAt(0,0,0);
+    camera.updateMatrixWorld();
+    function setCount(n){
+      count=n;
+      press('one',n===1);press('two',n===2);
+      inputs[1].parentElement.hidden=n===1;
+      find('label[for="cut-a"]').firstChild.nodeValue=n===1?'Cut height':'Cut A';
+      key('optimum').textContent=n===1?'Use best height':'Use best heights';
+    }
+    setCount(1);
+    key('one').onclick=()=>{setCount(1);paint()};
+    key('two').onclick=()=>{setCount(2);paint()};
+    key('optimum').onclick=()=>{
+      const {best}=sectionBounds(heights.slice(0,count),epsilon);
+      if(epsilon===6)return;
+      best.forEach((z,i)=>{inputs[i].value=z;inputs[i].oninput()});
+    };
+
+    // A pointer on the illustration moves the nearer cut. The range
+    // controls also allow coincident cuts to be moved independently.
+    function moveCut(e){
+      if(!axis)return;
+      const y=e.clientY-plot.getBoundingClientRect().top;
+      const z=Math.max(0,Math.min(12,(axis.bottom-y)/axis.unit));
+      if(drag===null)drag=count===2&&Math.abs(heights[1]-z)<Math.abs(heights[0]-z)?1:0;
+      inputs[drag].value=z;inputs[drag].oninput();
+    }
+    plot.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0||e.pointerType==='touch')return;
+      plot.setPointerCapture(e.pointerId);
+      moveCut(e);
+    };
+    plot.onpointermove=e=>{if(drag!==null&&plot.hasPointerCapture(e.pointerId))moveCut(e)};
+    plot.onlostpointercapture=()=>{drag=null};
+    plot.onclick=e=>{if(e.pointerType==='touch'){moveCut(e);drag=null}};
+
+    return ({w,h,line,label,circle,finish})=>{
+      const cuts=heights.slice(0,count);
+      const {height,d,knots,error,best,minimum}=sectionBounds(cuts,epsilon);
+      const volume=12*height,low=volume-error,high=volume+error;
+      const graph=w>=460,margin=34,leftWidth=graph?w*.65:w-3;
+      const column=(leftWidth-margin)/2,top=62,bottom=h-28,unit=(bottom-top)/height;
+      const Y=z=>bottom-unit*z;
+      axis={bottom,unit};
+      const ratio=Math.min(3,window.devicePixelRatio||1);
+      const cw=Math.round(w*ratio),ch=Math.round(h*ratio);
+      if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      ctx.clearRect(0,0,w,h);
+      const scale=unit/point.set(0,1,0).project(camera).y;
+      const radiusScale=Math.min(scale,(column-10)/5);
+      const center=i=>margin+column*(i+.5);
+
+      // Orthographic section rings, viewed slightly from above. Project
+      // the radius and depth of each ring at the same scale for both solids.
+      function solid(i,sign,color,light){
+        const cx=center(i);
+        function ring(z){
+          const r=Math.sqrt((12+sign*d(z))/Math.PI);
+          const rx=point.set(r,0,0).project(camera).x*radiusScale;
+          const ry=-point.set(0,0,r).project(camera).y*radiusScale;
+          return [cx,Y(z),rx,ry,0,0,tau];
+        }
+        const shade=ctx.createLinearGradient(cx-column*.46,0,cx+column*.46,0);
+        shade.addColorStop(0,color);shade.addColorStop(.38,light);
+        shade.addColorStop(.68,light);shade.addColorStop(1,color);
+        const levels=[...new Set([...knots,...cuts,...Array.from({length:13},(_,j)=>j)])].sort((a,b)=>a-b);
+        // A stack of discs fills the silhouette; the highlighted sections
+        // are drawn over it so even an interior measurement stays visible.
+        ctx.fillStyle=shade;
+        for(let j=0;j<=bottom-top;j++){
+          ctx.beginPath();ctx.ellipse(...ring(j/unit));ctx.fill();
+        }
+        ctx.strokeStyle=color;ctx.lineWidth=1.2;
+        for(const side of [-1,1]){
+          ctx.beginPath();
+          for(let j=0;j<=bottom-top;j++){
+            const [x,y,rx]=ring(j/unit);
+            ctx.lineTo(x+side*rx,y);
+          }
+          ctx.stroke();
+        }
+        levels.forEach(z=>{
+          ctx.beginPath();ctx.ellipse(...ring(z));
+          ctx.globalAlpha=z===0||z===height?1:.27;
+          if(z===height){ctx.fillStyle=light;ctx.fill()}
+          ctx.stroke();
+        });
+        ctx.globalAlpha=1;
+        cuts.forEach(z=>{
+          ctx.beginPath();ctx.ellipse(...ring(z));
+          ctx.fillStyle='rgba(255,206,90,.88)';ctx.fill();
+          ctx.strokeStyle=gold;ctx.lineWidth=1.8;ctx.stroke();
+        });
+        label(cx,18,i?'Larger':'Smaller',color);
+        label(cx,38,fixed(i?high:low,5)+' cm³',ink,'middle',w<380);
+      }
+      solid(0,-1,blue,'#bee2fa');
+      solid(1,1,'#285b32','#c3e6ce');
+      label(26,38,'cm',muted,'end',true);
+      line(28,top,28,bottom,muted);
+      for(let z=0;z<=height;z+=3){
+        line(23,Y(z),31,Y(z),muted);
+        label(18,Y(z)+4,z,muted,'end',true);
+      }
+      if(graph){
+        const x0=leftWidth+22,x1=w-19,X=z=>x0+(x1-x0)*d(z)/6;
+        label((x0+x1)/2,18,'Area allowance',ink);
+        label((x0+x1)/2,38,'cm²',muted,'middle',true);
+        for(const a of [0,3,6]){
+          const x=x0+(x1-x0)*a/6;
+          line(x,top,x,bottom,grid);
+          label(x,bottom+19,a,muted,'middle',true);
+        }
+        for(let z=0;z<=height;z+=3)line(x0,Y(z),x1,Y(z),grid);
+        ctx.fillStyle='#dcecf8';ctx.beginPath();ctx.moveTo(x0,bottom);
+        knots.forEach(z=>ctx.lineTo(X(z),Y(z)));ctx.lineTo(x0,top);ctx.fill();
+        knots.slice(1).forEach((z,i)=>line(X(knots[i]),Y(knots[i]),X(z),Y(z),blue,2.5));
+        cuts.forEach(z=>circle(X(z),Y(z),4,gold));
+      }
+      cuts.forEach(z=>line(28,Y(z),graph?w-19:leftWidth,Y(z),gold,1.4,'4 4'));
+      const atBest=Math.abs(error-minimum)<1e-8;
+      const locations=best.map(z=>fixed(z,1)).join(' and ')+' cm';
+      key('optimum').disabled=epsilon===6;
+      const summary=epsilon===6?'The exact base is at least as informative as every cut. No placement improves this bound.':
+        atBest?'Best placement: '+locations+'. This gives the smallest possible error bound.':
+        'Best placement: '+locations+'. Minimum bound: '+fixed(minimum,4)+'\u00a0cm³.';
+      report([['Volume estimate',volume+' cm³'],['Worst-case error','±'+fixed(error,5)+' cm³']],summary);
+      finish('Two solids with volumes '+fixed(low,5)+' and '+fixed(high,5)+' cubic centimeters. Cuts at '+
+        cuts.map(v=>fixed(v)).join(' and ')+' cm. '+summary);
+    };
+  }
+
+  const builders={mercury,detection,attraction,flow,grid:refinement,matrix,'five-body':fiveBodies,geometry};
   function select(){
     const hash=location.hash==='#robotics'?'#five-body':location.hash;
     const section=experiments.find(el=>'#'+el.id===hash)||experiments[0];
