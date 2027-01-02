@@ -149,11 +149,6 @@
       line-height: 1.45;
       white-space: nowrap;
     }
-    .tour-pin-label small {
-      display: block;
-      color: var(--tour-gold);
-      font-size: 0.78rem;
-    }
     .tour-pin[data-label-left] .tour-pin-label {
       inset-inline: auto calc(100% + 0.33rem);
     }
@@ -496,15 +491,15 @@
               </div>
             </details>
           </li>
-          <li class="tour-stop" id="athens" data-pin="30,13" data-location="26.25,32" data-map-label="Athens" data-map-note="Role TBD">
+          <li class="tour-stop" id="athens" data-pin="30,13" data-location="26.25,32" data-map-label="Athens">
             <details>
-              <summary><span class="tour-city">Athens, Georgia</span> <span class="tour-conference">Waves</span> <time class="tour-month" datetime="2027-03">March 29–31, 2027</time> <span class="tour-status">Role TBD</span></summary>
+              <summary><span class="tour-city">Athens, Georgia</span> <span class="tour-conference">Waves</span></summary>
               <div class="tour-stop-panel">
                 <img class="tour-art" src="assets/math-on-tour/athens-poster.webp" alt="Athens, Georgia, Waves tour artwork with a gold arch, a red and gold wave, and a domed building" width="1024" height="1536" loading="lazy">
                 <div class="tour-stop-copy">
-                  <p class="tour-event">Athens, Georgia &middot; March 29–31, 2027</p>
-                  <h3>Waves</h3>
-                  <p class="tour-role">Planning to attend &middot; <strong>Role TBD</strong></p>
+                  <p class="tour-event">Waves</p>
+                  <h3>Conference details</h3>
+                  <p class="tour-role">Athens, Georgia &middot; Role TBD</p>
                   <p><a href="millennium-problems.html#paper-8">Explore the links in Research Connections</a></p>
                 </div>
               </div>
@@ -690,13 +685,6 @@
         const label = document.createElement("span");
         label.className = "tour-pin-label";
         label.textContent = mapLabel;
-        const note = stop.dataset.mapNote;
-        const cityLabel = note ? mapLabel + " · " + note : mapLabel;
-        if (note) {
-          const detail = document.createElement("small");
-          detail.textContent = note;
-          label.append(detail);
-        }
         label.setAttribute("aria-hidden", "true");
 
         const emblem = document.createElement("img");
@@ -714,11 +702,11 @@
         } else {
           pin.type = "button";
           pin.setAttribute("aria-haspopup", "dialog");
-          pin.setAttribute("aria-label", cityLabel);
+          pin.setAttribute("aria-label", mapLabel);
           pin.addEventListener("click", () => openStop(stop, pin));
           const cityButton = document.createElement("button");
           cityButton.type = "button";
-          cityButton.textContent = cityLabel;
+          cityButton.textContent = mapLabel;
           cityButton.setAttribute("aria-haspopup", "dialog");
           cityButton.addEventListener("click", () => openStop(stop, cityButton));
           menu.append(cityButton);
