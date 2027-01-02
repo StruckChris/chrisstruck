@@ -37,11 +37,11 @@ Each of the seven interactive charts connects a research question to a paper and
 
 ## The Research Program
 
-The research develops through thirteen connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field. Paper 11 returns to Navier–Stokes and proves finite-window guarantees for specified families of flows. Paper 12 strengthens the Yang–Mills lattice bound and compares grids under spatial refinement. Paper 13 introduces Function Theory and uses worked examples to ask what information a representation preserves.
+The research develops through fourteen connected papers. The earlier studies establish the probability, integration, fluid-dynamics, and relativistic foundations. Paper 8 brings those studies together as a practical methods guide. Paper 9 applies and develops the methods through rigidity, the Navier–Stokes envelope, solid deformation, and multibody dynamics. Paper 10 applies the framework to the excitation energy of a quantum color field. Paper 11 returns to Navier–Stokes and proves finite-window guarantees for specified families of flows. Paper 12 strengthens the Yang–Mills lattice bound and compares grids under spatial refinement. Paper 13 introduces Function Theory and uses worked examples to ask what information a representation preserves. Paper 14 shows how to choose and weight measurements to minimize the worst-case error in recovering a quantity of interest.
 
 **Mᵢ ≈ 5.79 GeV/c²** is the strengthened lower endpoint from [Paper 12](papers/12-yang-mills-spatial-refinement/index.html) for the continuum mass estimate in [Paper 10](papers/10-yang-mills-mass-gap/index.html).
 
-The [thirteen preprint pages](https://struckchris.github.io/chrisstruck/index.html#preprints-heading) include the abstracts, PDFs, Zenodo records and related demonstrations. The [World Modeling and Physics AI selection](https://struckchris.github.io/chrisstruck/index.html?topic=world-modeling#preprints-heading) groups the papers on dynamics, physical representation and model evaluation.
+The [fourteen preprint pages](https://struckchris.github.io/chrisstruck/index.html#preprints-heading) include the abstracts, PDFs, Zenodo records and related demonstrations. The [World Modeling and Physics AI selection](https://struckchris.github.io/chrisstruck/index.html?topic=world-modeling#preprints-heading) groups the papers on dynamics, physical representation and model evaluation.
 
 [Millennium Problems Across the Research Program](https://struckchris.github.io/chrisstruck/millennium-problems.html)
 
@@ -70,6 +70,7 @@ This free textbook draws on published mathematics and physics from many authors 
 | 11 | Finite-window guarantees and certification for Navier–Stokes flow families | [10.5281/zenodo.25643356](https://doi.org/10.5281/zenodo.25643356) |
 | 12 | Yang–Mills lattice bounds and spatial refinement | [10.5281/zenodo.25643468](https://doi.org/10.5281/zenodo.25643468) |
 | 13 | Function Theory, representations, and information recovery | [10.5281/zenodo.25648015](https://doi.org/10.5281/zenodo.25648015) |
+| 14 | Function Theory, measurement placement, and optimal recovery | [10.5281/zenodo.25891465](https://doi.org/10.5281/zenodo.25891465) |
 
 ## The Matrix of Error and Nonlinear Integration
 
@@ -215,6 +216,18 @@ Worked examples show how to choose an observation that separates possibilities. 
 
 [Read original post on Zenodo](https://doi.org/10.5281/zenodo.25648015) · [Read Local PDF](papers/13-function-theory/An_Introduction_to_Function_Theory.pdf) · [Paper 13 page](https://struckchris.github.io/chrisstruck/papers/13-function-theory/index.html)
 
+### Paper 14: An Expansion of Function Theory
+
+**[An Expansion of Function Theory: The Conditions for Information Recovery](https://doi.org/10.5281/zenodo.25891465)**
+
+Suppose we know the height of a solid and the area of its base. We can measure one more cross section. Where should we take it to estimate the volume? For the class of solids in Section 4, the best place for one more exact measurement is two thirds of the way up from the base. The calculation uses a known bound on how quickly the cross-sectional area can change. Theorem 4.2 gives the optimal heights and the smallest possible worst-case error for any number of additional readings with bounded error.
+
+Paper 8 uses weighted integrals to separate signed contributions to a measured change. When several sets of weights recover the same combination of contributions, Proposition 5.1 shows how to choose the weights that minimize the worst-case effect of measurement error.
+
+Paper 13 asks how a push can reveal the strength of attraction to a known circle. Paper 14 asks what we can learn if we have never seen the circle. Under the return law in Section 6, three exact radius readings taken at equal time intervals after a displacement determine both the reference radius and the return strength. A fourth reading can then test the prediction.
+
+[Read original post on Zenodo](https://doi.org/10.5281/zenodo.25891465) · [Read Local PDF](papers/14-information-recovery/An_Expansion_of_Function_Theory.pdf) · [Paper 14 page](https://struckchris.github.io/chrisstruck/papers/14-information-recovery/index.html)
+
 ## Futures Forecasting Dashboard
 
 This seven-stage study tests whether PCA, ARIMA, and weak-form integration can improve rolling forecasts for five futures markets. The dashboard compares forecasts with carrying the last settlement forward and shows where the methods helped and where they fell short.
@@ -239,7 +252,7 @@ Throughout the series, analytical identities, numerical examples, conditional re
 
 ## Where to Begin
 
-Start with Paper 8 for the practical method and its connections across the earlier research. Continue to Paper 9 for the mathematical developments and worked applications. Read Paper 13 for an introduction to choosing representations and observations that make each contribution recoverable. Read Paper 10 for the quantum color-field calculation and its fixed-spacing mass-gap estimate. Continue with Paper 12 for the stronger lattice bound and the comparison across spatial resolutions.
+Start with Paper 8 for the practical method and its connections across the earlier research. Continue to Paper 9 for the mathematical developments and worked applications. Read Paper 13 for an introduction to choosing representations and observations that make each contribution recoverable. [Paper 14](https://struckchris.github.io/chrisstruck/papers/14-information-recovery/index.html) shows how to recover an unknown reference and choose measurements for a specified accuracy. Read Paper 10 for the quantum color-field calculation and its fixed-spacing mass-gap estimate. Continue with Paper 12 for the stronger lattice bound and the comparison across spatial resolutions.
 
 For the original three-dimensional fluid treatment, read Paper 4, followed by Paper 5 on continuation control. Paper 11 proves finite-window guarantees from initial data and develops the certification question for flow families.
 
