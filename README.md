@@ -21,7 +21,7 @@ In [Paper 9](https://struckchris.github.io/chrisstruck/papers/09-rigidity-and-mu
 
 ## Explore the Research
 
-Each of the seven interactive charts connects a research question to a paper and a playable example. The [Math Arcade](https://struckchris.github.io/chrisstruck/math-arcade/index.html) includes twelve browser games.
+Each of the eight interactive charts connects a research question to a paper and a playable example. The [Math Arcade](https://struckchris.github.io/chrisstruck/math-arcade/index.html) includes twelve browser games.
 
 | Research question | Papers | Interactive chart | Game |
 | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ Each of the seven interactive charts connects a research question to a paper and
 | How do stretching and viscous loss affect rotation over time? | 4, 5, 9, 11 | [Fluid flow](https://struckchris.github.io/chrisstruck/interactive-charts.html#flow) | [Escape the Vortex](https://struckchris.github.io/chrisstruck/math-arcade/escape-the-vortex/index.html) |
 | Can a finer grid reveal an excitation that costs less energy? | 10, 12 | [Refinement](https://struckchris.github.io/chrisstruck/interactive-charts.html#grid) | [Flux Runner](https://struckchris.github.io/chrisstruck/math-arcade/flux-runner/index.html) |
 | How do individual detections build a probability record? | 1, 2, 3 | [Detection](https://struckchris.github.io/chrisstruck/interactive-charts.html#detection) | [Dead Reckoning](https://struckchris.github.io/chrisstruck/math-arcade/dead-reckoning/index.html) |
+| Where should we measure a solid to minimize the worst-case error in its volume? | 14 | [Geometry](https://struckchris.github.io/chrisstruck/interactive-charts.html#geometry) | [Space Salvage](https://struckchris.github.io/chrisstruck/math-arcade/space-salvage/index.html) |
 
 [Research questions and contributions](https://struckchris.github.io/chrisstruck/about.html#world-modeling) · [Research connections map](https://struckchris.github.io/chrisstruck/millennium-problems.html#research-network) · [Computational efficiency in simulation](https://struckchris.github.io/chrisstruck/about.html#computational-efficiency)
 

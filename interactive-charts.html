@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interactive Charts | Christopher M. Struck</title>
-  <meta name="description" content="Seven interactive experiments connect Christopher M. Struck’s mathematics preprints with the Math Arcade, from Mercury’s orbit to five-body gravity and robotics.">
+  <meta name="description" content="Eight interactive experiments connect Christopher M. Struck’s mathematics preprints with the Math Arcade, from Mercury’s orbit to choosing where to measure a solid.">
   <link rel="canonical" href="https://struckchris.github.io/chrisstruck/interactive-charts.html">
   <link rel="stylesheet" href="assets/site.css?v=20261229-5">
-  <link rel="stylesheet" href="assets/explorations.css">
-  <script defer src="assets/charts.js"></script>
+  <link rel="stylesheet" href="assets/explorations.css?v=8">
+  <script defer src="assets/three-section.min.js"></script>
+  <script defer src="assets/charts.js?v=8"></script>
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -34,6 +35,7 @@
       <a href="#grid">Refinement</a>
       <a href="#matrix">Matrix of Error</a>
       <a href="#five-body">Five bodies</a>
+      <a href="#geometry">Geometry</a>
     </nav>
     <noscript>Enable JavaScript to change the experiments. The explanations, games and papers are available below.</noscript>
     <section id="mercury" class="experiment card-accent" aria-labelledby="mercury-question">
@@ -146,6 +148,25 @@
       <aside class="game-bridge" aria-label="Related game">
         <img width="600" height="320" data-arcade data-preview="math-arcade/space-salvage/preview.png" alt="" hidden>
         <p>The hook lines up from one angle. Turn the cargo. Does the same mass still explain the pull?</p>
+        <a class="button" data-arcade href="math-arcade/space-salvage/index.html">Play Space Salvage</a>
+      </aside>
+    </section>
+    <section id="geometry" class="experiment card-accent" aria-labelledby="geometry-question">
+      <h2 id="geometry-question">Where should we take the next measurement?</h2>
+      <p class="geometry-intro">Both solids are 12 cm tall. The base area is exactly 12 cm² and every gold cut reads 12 cm². How different could their volumes still be?</p>
+      <div class="lab" hidden></div>
+      <p class="meaning">The cross-sectional area can change by at most 0.5 cm² per centimeter of height. The two solids show the smallest and largest volumes consistent with that limit and the readings. Half the difference is the worst-case error in the midpoint estimate.</p>
+      <details class="five-method">
+        <summary>From geometry to calculus: why two thirds?</summary>
+        <p>With exact measurements, each height is closest to either the base or a cut. The farther it is from the nearest measurement, the more the area can vary. Integrating that allowance over the height gives the volume error bound.</p>
+        <p>One cut at 8 cm leaves the base responsible for the first 4 cm and the cut responsible for 4 cm on either side. Moving the cut halfway up instead raises the bound from 12 to 13.5 cm³. Two exact cuts at 4.8 and 9.6 cm bring it down to 7.2 cm³.</p>
+        <p>When a cut can be off by 1.5 cm², the exact base is already as informative as that reading for the first 3 cm. The best single cut moves to 9 cm. The smallest guaranteed error is then 22.5 cm³.</p>
+        <p>At each height, the allowance is the smallest of the base’s distance penalty and each cut’s distance penalty plus its instrument error. The two profiles add and subtract this allowance from 12 cm². They give the sharp guarantee for these heights. Other readings can narrow the range for a particular solid.</p>
+      </details>
+      <div class="research-links">Related research: <a href="papers/14-information-recovery/index.html">Paper 14, Section 4</a> · <a href="papers/14-information-recovery/An_Expansion_of_Function_Theory.pdf#page=13">Theorem 4.2</a> · <a href="millennium-problems.html#paper-14">Research network</a></div>
+      <aside class="game-bridge" aria-label="Related game">
+        <img width="600" height="320" data-arcade data-preview="math-arcade/space-salvage/preview.png" alt="" hidden>
+        <p>Two loads can look alike from one angle. Which turn will reveal the difference?</p>
         <a class="button" data-arcade href="math-arcade/space-salvage/index.html">Play Space Salvage</a>
       </aside>
     </section>
