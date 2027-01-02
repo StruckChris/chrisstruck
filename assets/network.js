@@ -44,7 +44,7 @@
     {id:'paper-8', name:'Integration', x:46, y:55, area:'method', number:8,
       title:'Nonlinear Calculus', text:'Start with reference behavior. Integrate the departures over different windows. Which signed contributions together explain the observed change?',
       href:'papers/08-nonlinear-calculus-in-practice/index.html', chart:'matrix'},
-    {id:'paper-9', name:'Rigidity', x:64, y:38, area:'fluid', number:9,
+    {id:'paper-9', name:'Rigidity', x:69, y:38, area:'fluid', number:9,
       title:'What does a model leave out?', text:'Rigidity asks when a bound becomes exact. In a separate five-body test, treating each block as a point shifts the fitted masses. New poses and motions reveal what the fit missed.',
       href:'papers/09-rigidity-and-multibody-dynamics/index.html', chart:'flow'},
     {id:'paper-10', name:'Mass gap', x:48, y:73, area:'field', number:10,
@@ -56,9 +56,12 @@
     {id:'paper-12', name:'Refinement', x:81, y:74, area:'field', number:12,
       title:'Following the bound across grids', text:'At the same assumed 1 fm spacing, the stronger lower endpoint is 5.79 GeV/c². Following one loop across grids and controlling every excitation are distinct tests.',
       href:'papers/12-yang-mills-spatial-refinement/index.html', chart:'grid'},
-    {id:'paper-13', name:'Recovery', x:39, y:38, area:'method', number:13,
+    {id:'paper-13', name:'Recovery', x:33, y:38, area:'method', number:13,
       title:'Function Theory', text:'Which questions can a record answer? Two systems can trace the same circle indefinitely. A push off the circle reveals a restoring interaction that the original paths concealed.',
       href:'papers/13-function-theory/index.html', chart:'attraction'},
+    {id:'paper-14', name:'Readings', x:51, y:38, area:'method', number:14,
+      title:'The conditions for information recovery', text:'Can we recover a circle we never observed? Under the return law in Paper 14, three exact radius readings at equal time intervals after a displacement reveal both the reference radius and the strength of the restoring interaction.',
+      href:'papers/14-information-recovery/index.html', chart:'attraction'},
     {id:'textbook', name:'F9', x:30, y:91, area:'field', book:true,
       title:'Modern Mathematics · F9', text:'Modern Mathematics covers topics relevant to every branch of this network. Reading the book in full is recommended here as preparation for the Yang–Mills mass gap problem.',
       href:'Modern_Mathematics_v5.pdf', chart:'grid'}
@@ -72,14 +75,16 @@
     ['paper-1','paper-3','step','Study how a record settles on one outcome.'],
     ['paper-2','paper-3','idea','Contrast finite samples with a limiting outcome.'],
     ['paper-3','paper-13','idea','Which observations distinguish the possible outcomes?'],
-    ['paper-1','paper-8','idea','Lebesgue measure connects the binary construction to integration.','C 26 28 26 51'],
+    ['paper-1','paper-8','idea','Lebesgue measure connects the binary construction to integration.','C 20 28 23 51'],
     ['paper-4','paper-13','idea','Mercury’s orbit reveals a correction to a reference ellipse.'],
     ['paper-8','paper-13','idea','Which records separate the terms in a balance?'],
+    ['paper-13','paper-14','step','Paper 13 starts with a known circle. Paper 14 recovers its radius from the return motion.'],
+    ['paper-8','paper-14','step','How should we weight measurements to minimize the worst-case error in a chosen combination of signed contributions?'],
     ['navier-stokes','paper-4','step','Separate stretching from viscous loss.'],
     ['navier-stokes','paper-5','step','Include a source in the balance.'],
     ['navier-stokes','paper-11','step','Certify a common window for a family.','C 71 23 71 27'],
     ['paper-4','paper-5','step','Extend continuation control to smooth forcing.'],
-    ['paper-4','paper-8','step','Develop a method across different physical systems.','C 54 31 55 46'],
+    ['paper-4','paper-8','step','Develop a method across different physical systems.','C 62 34 60 44'],
     ['paper-5','paper-11','step','Distinguish forced from unforced breakdown.'],
     ['paper-8','paper-9','step','Determine when a bound becomes an equality.'],
     ['paper-9','paper-11','step','Identify what makes the lower bound strict.'],
@@ -130,7 +135,7 @@
       ['paper-11','How does a flow become a question about certificates?'],
       ['paper-10','Where does the mass estimate come from?']
     ];
-    detail.innerHTML='<p class="detail-label">13 papers · 4 problems · 1 textbook</p>'+
+    detail.innerHTML='<p class="detail-label">'+entries.filter(n=>n.number).length+' papers · 4 problems · 1 textbook</p>'+
       '<h3>Where the questions meet</h3>'+
       '<p>The same record can answer one question and leave another open. Which extra observation makes the difference?</p>'+
       '<ul>'+leads.map(([id,ask])=>'<li><a href="#'+id+'">'+name(nodes.get(id))+'</a><br>'+ask+'</li>').join('')+'</ul>'+
