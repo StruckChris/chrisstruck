@@ -1,7 +1,7 @@
 # Nonlinear Calculus and the Navier–Stokes Equations: From Solving Individual Flows to Certifying Entire Families
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 11 of 13  
+**Paper:** 11 of 14  
 **Document date:** 26 December 2026  
 **PDF length:** 16 pages  
 **Zenodo DOI:** [10.5281/zenodo.25643356](https://doi.org/10.5281/zenodo.25643356)

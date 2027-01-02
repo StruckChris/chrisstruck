@@ -1,7 +1,7 @@
 # An Introduction to Function Theory: Nonlinear Calculus, Dimensional Representations, Reference Behavior, and the Recovery of Information
 
 **Author:** [Christopher M. Struck](https://orcid.org/0009-0009-4291-6782)  
-**Paper:** 13 of 13  
+**Paper:** 13 of 14  
 **Document date:** 26 December 2026  
 **PDF length:** 22 pages  
 **Zenodo DOI:** [10.5281/zenodo.25648015](https://doi.org/10.5281/zenodo.25648015)
@@ -21,6 +21,7 @@ Worked examples show how to choose an observation that separates possibilities. 
 - [Paper 8: The Matrix of Error and cross-system integration](../08-nonlinear-calculus-in-practice/README.md)
 - [Paper 4: The Mercury example and the Matrix of Error](../04-nonlinear-calculus-and-navier-stokes/README.md)
 - [Paper 9: Lebesgue integration, rigidity, and worked applications](../09-rigidity-and-multibody-dynamics/README.md)
+- [Paper 14: An Expansion of Function Theory: The Conditions for Information Recovery](../14-information-recovery/README.md)
 
 ## Cite this preprint
 
