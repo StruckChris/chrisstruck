@@ -9,8 +9,47 @@
   <link rel="stylesheet" href="../league.css">
   <script defer src="../league.js"></script>
   <script defer src="../worlds.js"></script>
-  <script defer src="game.js"></script>
+  <script defer src="game.js?v=2"></script>
   <script defer src="../cabinet.js"></script>
+  <style>
+    #signal[data-status="miss"]{color:#ff929f}
+    #signal[data-status="locked"]{color:var(--aqua)}
+    #controls .selected{border-color:var(--gold)}
+    #controls .bank output{min-width:66px;font-size:20px}
+    #controls .bank button.step{width:42px;height:44px;padding:0}
+    #controls .bank{gap:3px;padding:4px}
+    .extra #controls{gap:10px}
+    #controls #model{min-width:166px}
+    #controls #rotate{min-width:123px}
+    #panel{padding-inline:10px}
+    @media(max-width:860px){
+      .extra #controls{gap:9px 6px}
+      #controls #model{min-width:132px}
+      #controls #rotate{min-width:100px}
+      #controls button,.extra #controls #go{padding:0 8px;font-size:14px}
+    }
+    @media(max-width:680px){
+      #signal{font-size:14px;padding:6px 10px}
+      #controls .bank button.step{width:39px;height:40px}
+      #controls .bank output{font-size:17px;min-width:48px}
+      #controls .bank{padding:3px 2px}
+      .extra #controls{max-width:476px}
+      #controls #model{min-width:126px}
+      #controls #rotate{min-width:88px}
+      .extra #controls #go{min-width:88px}
+    }
+    @media(max-height:500px){
+      #controls .bank button.step{height:32px;min-width:31px;width:31px}
+      #controls .bank{padding:2px;gap:1px}
+      #controls .bank output{font-size:14px;min-width:44px}
+      #controls .bank small{font-size:10px;margin-bottom:2px}
+      #controls #model,#controls #rotate,.extra #controls #go{min-width:0}
+      .extra #controls button,.extra #controls #go{font-size:12px;padding:0 5px}
+      .extra #controls{max-width:100%}
+      #signal{padding:3px 7px;font-size:12px}
+      #panel{gap:6px}
+    }
+  </style>
 </head>
 <body class="extra" data-game="space-salvage">
   <main>
