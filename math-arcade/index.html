@@ -95,5 +95,11 @@ function night(){
 document.getElementById('showBook').onclick=()=>document.getElementById('book').showModal();
 night();addEventListener('resize',night);
 </script>
+<script>
+  // Follow the site page even when the local preview uses a separate game asset base.
+  const guideScript = document.createElement('script');
+  guideScript.src = new URL('../assets/librarian.js', location.href).href;
+  document.body.append(guideScript);
+</script>
 </body>
 </html>
